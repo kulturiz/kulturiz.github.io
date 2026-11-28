@@ -768,8 +768,9 @@ a { color: var(--accent); }
 .wordmark { margin: 0; font-family: var(--font-display); font-weight: 400; font-size: clamp(2.7rem, 13vw, 3.8rem); line-height: 1; letter-spacing: -.01em; text-shadow: 0 2px 20px rgba(0,0,0,.5); }
 .tagline { margin: 12px 0 0; font-size: 1.02rem; opacity: .92; text-shadow: 0 1px 10px rgba(0,0,0,.6); }
 .login-actions { display: grid; gap: 12px; width: min(100%, 300px); }
-.login-kvkk { justify-self: center; margin-top: 2px; color: rgba(255,255,255,.85); font-size: .82rem; text-decoration: underline; text-underline-offset: 3px; text-shadow: 0 1px 6px rgba(0,0,0,.5); }
-.login-kvkk:hover { color: #fff; }
+.login-kvkk { justify-self: center; margin-top: 2px; display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 12px; max-width: 320px; }
+.login-kvkk a { color: rgba(255,255,255,.88); font-size: .78rem; text-decoration: underline; text-underline-offset: 3px; text-shadow: 0 1px 6px rgba(0,0,0,.5); }
+.login-kvkk a:hover { color: #fff; }
 @media (orientation: portrait) {
   .login-center .login-mark { width: 76px; height: 76px; border-radius: 22px; margin-bottom: 12px; }
   .login-center .wordmark { font-size: clamp(2.3rem, 11vw, 3.2rem); }
@@ -1068,6 +1069,8 @@ img.ev-ic { width: 18px; height: 18px; vertical-align: -4px; margin-right: 4px; 
 .menu .share-btn { background: var(--accent); color: var(--accent-ink); justify-content: center; margin-bottom: 8px; }
 .menu .share-btn:hover { background: var(--accent); filter: brightness(1.07); }
 .me { margin: auto 12px 0; border-top: 1px solid var(--line); padding: 14px 8px 2px; display: grid; gap: 12px; }
+.menu-alt { margin: 10px 20px 0; font-size: .74rem; color: var(--muted); line-height: 1.6; }
+.menu-alt a { color: var(--muted); }
 .me-row { display: flex; align-items: center; gap: 12px; min-width: 0; }
 .me-row .avatar { width: 48px; height: 48px; font-size: .95rem; }
 .me-id { min-width: 0; display: flex; flex-direction: column; line-height: 1.35; }
@@ -1173,6 +1176,12 @@ img.ev-ic { width: 18px; height: 18px; vertical-align: -4px; margin-right: 4px; 
 /* Oyun: Haritada Bul */
 .gm-banner { display: flex; align-items: center; gap: 12px; width: 100%; margin: 12px 0 2px; padding: 12px 14px; border: 1.5px solid var(--line); border-radius: 14px; background: var(--surface); color: var(--fg); text-align: left; }
 .gm-banner:hover { border-color: var(--accent); }
+.hak-onay { display: flex; gap: 10px; align-items: flex-start; font-size: .88rem; line-height: 1.45; padding: 12px; border: 1.5px solid var(--line); border-radius: 12px; background: var(--surface); }
+.hak-onay input { flex: none; width: 20px; height: 20px; margin-top: 1px; accent-color: var(--accent); }
+.kaynak-satir { margin: 0; padding: 4px 16px 10px; color: var(--muted); font-size: .82rem; }
+.gizli-serit { display: grid; gap: 4px; padding: 10px 14px; background: color-mix(in srgb, var(--like) 12%, var(--surface)); border-bottom: 1px solid var(--line); font-size: .85rem; }
+.gizli-serit strong { color: var(--like); }
+.gizli-serit .btn-sec { justify-self: start; margin-top: 4px; }
 .yr-ic { display: grid; place-items: center; background: linear-gradient(135deg, #8a5a2b, #c9971a) !important; color: #fff; font-family: var(--font-display); font-size: 1.6rem; }
 .yr-ic::after { display: none; }
 .yr-katlar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 4px; }
@@ -1495,7 +1504,7 @@ img.ev-ic { width: 18px; height: 18px; vertical-align: -4px; margin-right: 4px; 
     <div class="login-actions">
       <button class="btn btn-light" id="btn-signup" type="button">Kayıt Ol</button>
       <button class="btn btn-outline" id="btn-signin" type="button">Giriş Yap</button>
-      <a class="login-kvkk" href="gizlilik.html" target="_blank" rel="noopener">KVKK Aydınlatma Metni ve Gizlilik</a>
+      <nav class="login-kvkk" aria-label="Yasal bilgiler"><a href="gizlilik.html" target="_blank" rel="noopener">KVKK Aydınlatma Metni</a><a href="kosullar.html" target="_blank" rel="noopener">Kullanım Koşulları</a><a href="telif.html" target="_blank" rel="noopener">Telif Bildirimi</a><a href="lisanslar.html" target="_blank" rel="noopener">Lisanslar</a></nav>
     </div>
   </div>
   <div class="version">1.1.2</div>
@@ -1533,6 +1542,7 @@ img.ev-ic { width: 18px; height: 18px; vertical-align: -4px; margin-right: 4px; 
     </div>
     <ul class="menu" id="menu-list"></ul>
     <div class="me" id="me"></div>
+    <p class="menu-alt"><a href="gizlilik.html" target="_blank" rel="noopener">KVKK</a> · <a href="kosullar.html" target="_blank" rel="noopener">Koşullar</a> · <a href="telif.html" target="_blank" rel="noopener">Telif bildirimi</a> · <a href="lisanslar.html" target="_blank" rel="noopener">Lisanslar</a></p>
   </nav>
 </div>
 
@@ -1580,7 +1590,7 @@ img.ev-ic { width: 18px; height: 18px; vertical-align: -4px; margin-right: 4px; 
       <button type="button" class="link-btn forgot" id="btn-resend" hidden>Kodu tekrar gönder</button>
       <p class="form-error" id="auth-error" role="alert" hidden></p>
       <p class="form-info" id="auth-info" role="status" hidden></p>
-      <p class="hint kvkk" id="auth-kvkk" hidden>Kayıt olarak <a href="gizlilik.html" target="_blank" rel="noopener">Gizlilik ve kurallar</a> metnini kabul etmiş olursun.</p>
+      <p class="hint kvkk" id="auth-kvkk" hidden>Kayıt olarak <a href="kosullar.html" target="_blank" rel="noopener">Kullanım Koşulları</a>'nı kabul etmiş ve <a href="gizlilik.html" target="_blank" rel="noopener">KVKK Aydınlatma Metni</a>'ni okumuş olursun.</p>
       <button class="btn btn-primary" id="auth-submit" type="submit">Giriş Yap</button>
     </form>
     <p class="modal-foot" id="auth-switch"></p>
@@ -1606,7 +1616,10 @@ img.ev-ic { width: 18px; height: 18px; vertical-align: -4px; margin-right: 4px; 
     <p class="set-label">Gizlilik</p>
     <label class="set-row anahtar"><span><strong>Gizli hesap</strong><small>Gönderilerini yalnızca onayladığın takipçiler görür.</small></span><input type="checkbox" id="set-gizli" role="switch"></label>
     <button class="set-row" type="button" id="set-engeller"><span><strong>Engellenen kişiler</strong></span><span aria-hidden="true">›</span></button>
-    <a class="set-row" href="gizlilik.html" target="_blank" rel="noopener"><span><strong>Gizlilik ve kurallar</strong></span><span aria-hidden="true">›</span></a>
+    <a class="set-row" href="gizlilik.html" target="_blank" rel="noopener"><span><strong>KVKK Aydınlatma Metni</strong></span><span aria-hidden="true">›</span></a>
+    <a class="set-row" href="kosullar.html" target="_blank" rel="noopener"><span><strong>Kullanım koşulları</strong></span><span aria-hidden="true">›</span></a>
+    <a class="set-row" href="telif.html" target="_blank" rel="noopener"><span><strong>Telif / içerik kaldırma bildirimi</strong></span><span aria-hidden="true">›</span></a>
+    <a class="set-row" href="lisanslar.html" target="_blank" rel="noopener"><span><strong>Kaynaklar ve lisanslar</strong><small>Yapay zekâ kullanım beyanı dahil</small></span><span aria-hidden="true">›</span></a>
     <div id="set-yukle-wrap" hidden>
       <p class="set-label">Uygulama</p>
       <button class="set-row" type="button" id="set-yukle"><span><strong>Ana ekrana ekle</strong><small id="set-yukle-not">Kültürİz telefonunda uygulama gibi açılır.</small></span><span aria-hidden="true">›</span></button>
@@ -1785,6 +1798,7 @@ var ORNEK_GONDERILER = true;  // Ayşe, Mehmet ve Elif'in örnek gönderileri ak
   ERR["tg/ayni-sifre"] = "Yeni şifren eski şifrenden farklı olmalı.";
   ERR["tg/kurtarma-yok"] = "Şifre sıfırlama oturumu bulunamadı. Şifremi unuttum'dan yeni bağlantı iste ve e-postadaki bağlantıyı bu tarayıcıda aç.";
   ERR["tg/tarih-yok"] = "Yarışma sıralaması için yönetici veritabanı güncellemesini (güncelleme-11) çalıştırmalı.";
+  ERR["tg/telif-yok"] = "Bu özellik için yönetici veritabanı güncellemesini (güncelleme-12) çalıştırmalı.";
   ERR["tg/sosyal-yok"] = "Bu özellik için yönetici veritabanı güncellemesini (güncelleme-10) çalıştırmalı.";
   ERR["tg/engel-mesaj"] = "Bu kişiyle mesajlaşamazsın.";
   ERR["tg/yasak-yok"] = "IP yasağı için yönetici veritabanı güncellemesini (güncelleme-9) çalıştırmalı.";
@@ -1826,6 +1840,7 @@ var ORNEK_GONDERILER = true;  // Ayşe, Mehmet ve Elif'in örnek gönderileri ak
       else if (/oyun_/i.test(m) && /schema cache|does not exist|could not find/i.test(m)) c = "tg/oyun-yok";
       else if (/yonetici_(yasakla|yasak_kaldir|ip_listesi|yasakli_ipler|ip_kaldir)/i.test(m) && /schema cache|does not exist|could not find/i.test(m)) c = "tg/yasak-yok";
       else if (/takipler|engellemeler|bildirimler|yorum_begenileri|hesabimi_sil|gizli|ust_id|icerik|sikayetler\.tur|column "tur"/i.test(m) && /schema cache|does not exist|could not find/i.test(m)) c = "tg/sosyal-yok";
+      else if (/telif_bildirimleri|gizlendi|gizlenme_nedeni/i.test(m) && /schema cache|does not exist|could not find/i.test(m)) c = "tg/telif-yok";
       else if (/oyun_skorlari_mod_check|oyun_mod_gecerli|oyun_skorlari_puan_check/i.test(m)) c = "tg/tarih-yok";
       else if (/depolama_durumu/i.test(m) && /schema cache|does not exist|could not find/i.test(m)) c = "tg/depo-yok";
       else if (/exceeded the maximum allowed size|payload too large|entity too large/i.test(m)) c = "tg/buyuk";
@@ -1945,15 +1960,20 @@ var ORNEK_GONDERILER = true;  // Ayşe, Mehmet ve Elif'in örnek gönderileri ak
       },
       listPosts: function (oncesi, kisi) {
         return ready.then(function () {
-          var q = sb.from("gonderiler").select("id,kullanici_id,yer,konum,kategori,enlem,boylam,notu,medya,olusturma,profiller(ad,foto_url)").order("olusturma", { ascending: false }).limit(SAYFA);
-          if (oncesi) q = q.lt("olusturma", new Date(oncesi).toISOString());
-          if (kisi) q = q.eq("kullanici_id", kisi);
-          return q;
+          function al(ek) {
+            var q = sb.from("gonderiler").select("id,kullanici_id,yer,konum,kategori,enlem,boylam,notu,medya,olusturma,profiller(ad,foto_url)" + ek).order("olusturma", { ascending: false }).limit(SAYFA);
+            if (oncesi) q = q.lt("olusturma", new Date(oncesi).toISOString());
+            if (kisi) q = q.eq("kullanici_id", kisi);
+            return q;
+          }
+          // güncelleme-12 çalıştırılmadıysa yeni sütunlar olmadan oku
+          return al(",kaynak,gizlendi,gizlenme_nedeni").then(function (r) { return r.error ? al("") : r; });
         }).then(chk).then(function (rows) {
           return rows.map(function (r) {
             var pr = r.profiller || {};
             return { id: r.id, uid: r.kullanici_id, yazarAd: pr.ad || "Gezgin", yazarFoto: pr.foto_url || "", t: Date.parse(r.olusturma), yer: r.yer, konum: r.konum, kategori: r.kategori,
-              koordinat: [r.enlem, r.boylam], not: r.notu, medya: (r.medya || []).map(function (m) { return { tur: m.tur, url: m.url, yol: m.yol }; }) };
+              koordinat: [r.enlem, r.boylam], not: r.notu, kaynak: r.kaynak || "", gizlendi: !!r.gizlendi, gizlenmeNedeni: r.gizlenme_nedeni || "",
+              medya: (r.medya || []).map(function (m) { return { tur: m.tur, url: m.url, yol: m.yol }; }) };
           });
         });
       },
@@ -1969,7 +1989,11 @@ var ORNEK_GONDERILER = true;  // Ayşe, Mehmet ve Elif'in örnek gönderileri ak
         });
         return seq.then(function () {
           progress && progress("Kaydediliyor…");
-          return sb.from("gonderiler").insert({ id: id, kullanici_id: current.uid, yer: d.yer, konum: d.konum, kategori: d.kategori, enlem: d.koordinat[0], boylam: d.koordinat[1], notu: d.not, medya: done });
+          var row = { id: id, kullanici_id: current.uid, yer: d.yer, konum: d.konum, kategori: d.kategori, enlem: d.koordinat[0], boylam: d.koordinat[1], notu: d.not, medya: done, kaynak: d.kaynak, hak_onayi: true };
+          return sb.from("gonderiler").insert(row).then(function (r) {
+            if (r.error && /kaynak|hak_onayi/.test(r.error.message || "")) { delete row.kaynak; delete row.hak_onayi; return sb.from("gonderiler").insert(row); }
+            return r;
+          });
         }).then(chk).then(function () { return id; }).catch(function (e) {
           if (done.length) sb.storage.from("medya").remove(done.map(function (m) { return m.yol; }));
           throw e;
@@ -2002,6 +2026,16 @@ var ORNEK_GONDERILER = true;  // Ayşe, Mehmet ve Elif'in örnek gönderileri ak
       markRead: function (uid) { return sb.from("mesajlar").update({ okundu: true }).eq("alici_id", current.uid).eq("gonderen_id", uid).eq("okundu", false).then(chk); },
       storage: function () { return sb.rpc("depolama_durumu").then(chk); },
       access: function () { return erisim(); },
+      hidePost: function (id, gizle, neden) {
+        return sb.from("gonderiler").update({ gizlendi: gizle, gizlenme_nedeni: gizle ? (neden || "Yönetici tarafından gizlendi.") : "" }).eq("id", id).select("id").then(chk)
+          .then(function (rows) { if (!rows || !rows.length) throw fail("tg/yetki"); });
+      },
+      telifList: function () {
+        return sb.from("telif_bildirimleri").select("*").order("olusturma", { ascending: false }).limit(200).then(chk).then(function (rows) {
+          return rows.map(function (r) { return { id: r.id, ad: r.ad, eposta: r.eposta, baglanti: r.baglanti, aciklama: r.aciklama, t: Date.parse(r.olusturma) }; });
+        });
+      },
+      deleteTelif: function (id) { return sb.from("telif_bildirimleri").delete().eq("id", id).then(chk); },
       followState: function (uid) {
         function say(sutun, deger) { return sb.from("takipler").select("onayli", { count: "exact", head: true }).eq(sutun, deger).eq("onayli", true).then(function (r) { if (r.error) throw sbErr(r.error); return r.count || 0; }); }
         return Promise.all([
@@ -2109,8 +2143,11 @@ var ORNEK_GONDERILER = true;  // Ayşe, Mehmet ve Elif'in örnek gönderileri ak
         return seq.then(function () {
           progress && progress("Kaydediliyor…");
           var medya = d.kalan.map(function (m) { return { tur: m.tur, yol: m.yol, url: m.url }; }).concat(yuklenen);
-          return sb.from("gonderiler").update({ yer: d.yer, konum: d.konum, kategori: d.kategori, enlem: d.koordinat[0], boylam: d.koordinat[1], notu: d.not, medya: medya })
-            .eq("id", p.id).select("id");
+          var row = { yer: d.yer, konum: d.konum, kategori: d.kategori, enlem: d.koordinat[0], boylam: d.koordinat[1], notu: d.not, medya: medya, kaynak: d.kaynak, hak_onayi: true };
+          return sb.from("gonderiler").update(row).eq("id", p.id).select("id").then(function (r) {
+            if (r.error && /kaynak|hak_onayi/.test(r.error.message || "")) { delete row.kaynak; delete row.hak_onayi; return sb.from("gonderiler").update(row).eq("id", p.id).select("id"); }
+            return r;
+          });
         }).then(chk).then(function (rows) {
           if (!rows || !rows.length) throw fail("tg/duzenle");
           var silinen = p.medya.filter(function (m) { return m.yol && !d.kalan.some(function (k) { return k.yol === m.yol; }); }).map(function (m) { return m.yol; });
@@ -2269,6 +2306,8 @@ var ORNEK_GONDERILER = true;  // Ayşe, Mehmet ve Elif'in örnek gönderileri ak
       markRead: function (uid) { var me = USER.uid, list = store.get("tg_mesajlar", []); list.forEach(function (m) { if (m.to === me && m.from === uid) m.okundu = true; }); store.set("tg_mesajlar", list); return Promise.resolve(); },
       storage: function () { return Promise.resolve(null); },
       access: function () { return Promise.resolve({ engelli: false }); },
+      hidePost: function () { return Promise.reject(fail("tg/telif-yok")); },
+      telifList: function () { return Promise.resolve([]); }, deleteTelif: function () { return Promise.resolve(); },
       followState: function () { return Promise.resolve({ ben: "yok", takipci: 0, takip: 0, engelledim: false }); },
       follow: function () { return Promise.reject(fail("tg/sosyal-yok")); },
       unfollow: function () { return Promise.resolve(); }, removeFollower: function () { return Promise.resolve(); }, approveFollow: function () { return Promise.resolve(); },
@@ -2627,9 +2666,13 @@ var ORNEK_GONDERILER = true;  // Ayşe, Mehmet ve Elif'in örnek gönderileri ak
       '<span class="when">' + esc(p.zaman) + '</span></header>';
   }
   var akisSekme = "herkes", feedIO = null;
+  function gizliSerit(p) {
+    return '<div class="gizli-serit"><strong>Bu gönderi gizlendi</strong><span>' + esc(p.gizlenmeNedeni || "Yönetici tarafından gizlendi.") + ' Yalnızca sen' + (USER.rol === "admin" ? " (yönetici olarak)" : "") + ' görebiliyorsun.</span>' +
+      (USER.rol === "admin" ? '<button class="btn-sec" type="button" data-gizle="' + esc(p.id) + '" data-deger="0">Yayına al</button>' : '') + '</div>';
+  }
   function postHTML(p) {
     var n = commentCount(p);
-    return '<article class="post" data-id="' + p.id + '">' + headHTML(p) + mediaHTML(p, false) + actionsHTML(p) +
+    return '<article class="post" data-id="' + p.id + '">' + (p.gizlendi ? gizliSerit(p) : '') + headHTML(p) + mediaHTML(p, false) + actionsHTML(p) +
       '<div class="post-meta"><span class="likes" data-likes>' + fmt(likeCount(p)) + ' beğenme</span>' +
       '<button class="more-comments" data-a="open-comments" type="button">' + (n ? n + " yorumun tümünü gör" : "Yorum yap") + '</button></div></article>';
   }
@@ -2758,12 +2801,13 @@ var ORNEK_GONDERILER = true;  // Ayşe, Mehmet ve Elif'in örnek gönderileri ak
       var c = DATA.kaynaklar && DATA.kaynaklar[m.kaynak]; if (!c) return "";
       return '<li>' + (m.tur === "video" ? "Video" : "Fotoğraf") + ': <a href="' + esc(c.page) + '" target="_blank" rel="noopener">' + esc(c.artist || c.title) + '</a>, ' + esc(c.license) + '</li>';
     }).join("");
-    var html = '<article class="detail" data-id="' + p.id + '">' + headHTML(p) + mediaHTML(p, true) + actionsHTML(p) +
+    var html = '<article class="detail" data-id="' + p.id + '">' + (p.gizlendi ? gizliSerit(p) : '') + headHTML(p) + mediaHTML(p, true) + actionsHTML(p) +
       '<div class="post-meta"><span class="likes" data-likes>' + fmt(likeCount(p)) + ' beğenme</span>' +
       (p.not ? '<p class="caption"><b>' + esc(a.ad) + '</b>' + esc(p.not) + '</p>' : '') +
       ((p.kendi || (USER.rol === "admin" && !p.ornek)) ? '<div class="own-acts"><button class="edit-btn" type="button" data-a="edit">Düzenle</button><button class="del-post" type="button" data-a="del-post">Gönderiyi sil</button></div>' : '') +
       (!p.kendi ? '<button class="report-btn" type="button" data-a="report">Şikayet et</button>' : '') + '</div>' +
       (credits ? '<details class="credits"><summary>Fotoğraf ve video kaynakları (Wikimedia Commons)</summary><ul>' + credits + '</ul></details>' : '') +
+      (!p.ornek && p.kaynak ? '<p class="kaynak-satir">' + (p.kaynak === "Kendi çekimim" ? "📷 Fotoğraflar paylaşan kişinin kendi çekimi" : "📷 " + esc(p.kaynak.replace(/^İzinli: /, "İzinle paylaşıldı, çeken: "))) + '</p>' : '') +
 
       '<section class="sec" aria-labelledby="h-about"><h2 id="h-about">' + esc(p.yer) + '</h2><p class="loc-line">' + esc(p.konum) + '</p>' +
       (p.bilgiler.length ? '<dl class="facts">' + p.bilgiler.map(function (f) { return '<div><dt>' + esc(f[0]) + '</dt><dd>' + esc(f[1]) + '</dd></div>'; }).join("") + '</dl>' : '') +
@@ -3078,6 +3122,7 @@ var ORNEK_GONDERILER = true;  // Ayşe, Mehmet ve Elif'in örnek gönderileri ak
     return {
       id: r.id, yazar: key, uid: r.uid, t: r.t, zaman: ago(r.t), begeni: c.begeni - (Veri.mode === "cloud" && ST.liked[r.id] ? 1 : 0), yorumSayisi: c.yorum, yer: r.yer, konum: r.konum || "", bolge: r.konum || "",
       koordinat: r.koordinat, not: r.not || "", kategori: r.kategori || "Diğer", kendi: me, kayitId: r.kayitId, yakin: !src,
+      kaynak: r.kaynak || "", gizlendi: !!r.gizlendi, gizlenmeNedeni: r.gizlenmeNedeni || "",
       medya: r.medya.map(function (m) { return { tur: m.tur, url: m.url, yol: m.yol, idx: m.idx, alt: r.yer + (m.tur === "video" ? " videosu" : " fotoğrafı") }; }),
       bilgiler: src ? src.bilgiler : [], hakkinda: src ? src.hakkinda : "", tarihce: src ? src.tarihce : [], yorumlar: [],
       benzer: src ? src.benzer : nearest(r.koordinat, 6, r.yer)
@@ -3189,9 +3234,20 @@ var ORNEK_GONDERILER = true;  // Ayşe, Mehmet ve Elif'in örnek gönderileri ak
       '<div class="map-actions"><button type="button" class="pill-link" id="sh-geo">' + ICON.pin + 'Konumumu kullan</button><span class="coords" id="sh-coords">Konum seçilmedi</span></div></div>' +
       '</div></section>' +
       '<section class="sec"><div class="form"><div class="field"><label for="sh-not">Açıklama</label><textarea id="sh-not" maxlength="5000"></textarea><span class="counter" id="sh-count">0/700 kelime</span></div></div></section>' +
+      '<section class="sec"><h3>Kaynak ve haklar</h3><div class="form">' +
+      '<div class="field"><label for="sh-kaynak-tur">Fotoğraf ve videolar kime ait?</label><select id="sh-kaynak-tur">' +
+        '<option value="Kendi çekimim">Kendi çekimim</option><option value="izin">Başkasının çekimi (izin aldım)</option><option value="acik">Açık lisanslı kaynak (ör. Wikimedia Commons)</option></select></div>' +
+      '<div class="field" id="sh-kaynak-wrap" hidden><label for="sh-kaynak">Kaynak / fotoğrafı çeken / lisans</label><input id="sh-kaynak" maxlength="150" placeholder="Örn. Ayşe Yılmaz ya da Wikimedia Commons, CC BY-SA 4.0"></div>' +
+      '<label class="hak-onay"><input type="checkbox" id="sh-hak"><span>Paylaştığım fotoğraf, video ve metinlerin bana ait olduğunu ya da kullanma hakkım olduğunu; başkalarının telif ve kişilik haklarına saygı gösterdiğimi onaylıyorum. <a href="kosullar.html" target="_blank" rel="noopener">Kullanım koşulları</a></span></label>' +
+      '</div></section>' +
       '<div class="share-foot page-pad"><p class="form-error" id="sh-err" role="alert" hidden></p><button class="btn btn-primary" id="sh-submit" type="submit"' + (USER.yasakli && !(ep && USER.rol === "admin") ? ' disabled' : '') + '>' + (ep ? "Kaydet" : "Paylaş") + '</button></div></form>';
     if (ep) {
       $("sh-yer").value = ep.yer; $("sh-konum").value = ep.konum || ""; $("sh-not").value = ep.not || "";
+      if (ep.kaynak && ep.kaynak !== "Kendi çekimim") {
+        var izinli = ep.kaynak.indexOf("İzinli: ") === 0;
+        $("sh-kaynak-tur").value = izinli ? "izin" : "acik"; $("sh-kaynak-wrap").hidden = false;
+        $("sh-kaynak").value = ep.kaynak.replace(/^(İzinli|Kaynak): /, "");
+      }
       if (KATEGORILER.indexOf(ep.kategori) < 0 && ep.kategori) $("sh-kat").insertAdjacentHTML("beforeend", "<option>" + esc(ep.kategori) + "</option>");
       $("sh-kat").value = ep.kategori || "Diğer";
       $("sh-count").textContent = kelimeSay(ep.not) + "/700 kelime";
@@ -3207,6 +3263,7 @@ var ORNEK_GONDERILER = true;  // Ayşe, Mehmet ve Elif'in örnek gönderileri ak
     form.addEventListener("dragover", function (e) { e.preventDefault(); });
     form.addEventListener("drop", function (e) { e.preventDefault(); if (e.dataTransfer && e.dataTransfer.files.length) addFiles(e.dataTransfer.files); });
     form.addEventListener("paste", function (e) { var f = e.clipboardData && e.clipboardData.files; if (f && f.length) { e.preventDefault(); addFiles(f); } });
+    $("sh-kaynak-tur").addEventListener("change", function () { $("sh-kaynak-wrap").hidden = this.value === "Kendi çekimim"; if (!$("sh-kaynak-wrap").hidden) $("sh-kaynak").focus(); });
     $("sh-not").addEventListener("input", function () { var n = kelimeSay(this.value); $("sh-count").textContent = n + "/700 kelime"; $("sh-count").classList.toggle("over", n > 700); });
 
     attachSuggest($("sh-yer"), ["mekan"], pickPlace);
@@ -3327,13 +3384,17 @@ var ORNEK_GONDERILER = true;  // Ayşe, Mehmet ve Elif'in örnek gönderileri ak
     if (!picks.length && !mevcut.length) return shErr("En az bir fotoğraf ya da video olmalı.");
     if (yer.length < 2) { $("sh-yer").focus(); return shErr("Mekânın adını yaz."); }
     if (!shPoint) { $("sh-map").scrollIntoView({ block: "center", behavior: "smooth" }); return shErr("Haritada konum seç."); }
+    var kTur = $("sh-kaynak-tur").value, kNot = sansurle($("sh-kaynak").value.trim());
+    if (kTur !== "Kendi çekimim" && kNot.length < 2) { $("sh-kaynak").focus(); return shErr("Fotoğrafın kaynağını ya da çekenin adını yaz."); }
+    if (!$("sh-hak").checked) { $("sh-hak").focus(); return shErr("Paylaşmadan önce içeriğin sana ait olduğunu ya da kullanma hakkın olduğunu onaylamalısın."); }
+    var kaynak = kTur === "Kendi çekimim" ? "Kendi çekimim" : (kTur === "izin" ? "İzinli: " : "Kaynak: ") + kNot.slice(0, 150);
     shErr(""); btn.disabled = true; btn.textContent = editPost ? "Kaydediliyor…" : "Paylaşılıyor…";
     var tur = picks.map(function (p) { return p.tur; });
     if (editPost) {
       var ep = editPost;
       Promise.all(picks.map(function (p) { return p.tur === "foto" ? shrinkImage(p.file, 1440, false) : Promise.resolve(p.file); }))
         .then(function (blobs) {
-          return Veri.updatePost(ep, { yer: yer, konum: sansurle($("sh-konum").value.trim()), kategori: $("sh-kat").value, koordinat: shPoint, not: sansurle($("sh-not").value.trim()),
+          return Veri.updatePost(ep, { yer: yer, konum: sansurle($("sh-konum").value.trim()), kategori: $("sh-kat").value, koordinat: shPoint, not: sansurle($("sh-not").value.trim()), kaynak: kaynak,
             kalan: mevcut, yeni: blobs.map(function (b, i) { return { tur: tur[i], blob: b }; }) }, function (msg) { btn.textContent = msg; });
         })
         .then(function () { return loadUserPosts(); })
@@ -3343,7 +3404,7 @@ var ORNEK_GONDERILER = true;  // Ayşe, Mehmet ve Elif'in örnek gönderileri ak
     }
     Promise.all(picks.map(function (p) { return p.tur === "foto" ? shrinkImage(p.file, 1440, false) : Promise.resolve(p.file); }))
       .then(function (blobs) {
-        return Veri.createPost({ yer: yer, konum: sansurle($("sh-konum").value.trim()), kategori: $("sh-kat").value, koordinat: shPoint, not: sansurle($("sh-not").value.trim()),
+        return Veri.createPost({ yer: yer, konum: sansurle($("sh-konum").value.trim()), kategori: $("sh-kat").value, koordinat: shPoint, not: sansurle($("sh-not").value.trim()), kaynak: kaynak,
           medya: blobs.map(function (b, i) { return { tur: tur[i], blob: b }; }) }, function (msg) { btn.textContent = msg; });
       })
       .then(function (id) { logEv("paylas", id); saveState(); return loadUserPosts(); })
@@ -4096,8 +4157,9 @@ var ORNEK_GONDERILER = true;  // Ayşe, Mehmet ve Elif'in örnek gönderileri ak
       b.innerHTML = (list.length ? '<ul class="ad-list">' + list.map(function (p) {
         var th = thumbOf(p);
         return '<li>' + (th ? '<img class="ev-thumb" src="' + th + '" alt="">' : '<span class="ev-thumb"></span>') +
-          '<div class="ad-main"><strong>' + esc(p.yer) + '</strong><small>' + esc(person(p.yazar).ad) + ' · ' + fmtDate(p.t) + ' · ' + p.medya.length + ' medya</small></div>' +
-          '<div class="ad-acts"><button class="btn-sec" type="button" data-open="' + p.id + '">Aç</button><button class="btn-sec danger-txt" type="button" data-ad="post" data-id="' + p.id + '">Sil</button></div></li>';
+          '<div class="ad-main"><strong>' + esc(p.yer) + (p.gizlendi ? ' <span class="badge-ban">Gizli</span>' : '') + '</strong><small>' + esc(person(p.yazar).ad) + ' · ' + fmtDate(p.t) + ' · ' + p.medya.length + ' medya</small>' +
+          '<small>' + esc(p.kaynak ? "Kaynak: " + p.kaynak : "Kaynak belirtilmemiş") + '</small></div>' +
+          '<div class="ad-acts"><button class="btn-sec" type="button" data-open="' + p.id + '">Aç</button><button class="btn-sec" type="button" data-gizle="' + p.id + '" data-deger="' + (p.gizlendi ? 0 : 1) + '">' + (p.gizlendi ? "Yayına al" : "Gizle") + '</button><button class="btn-sec danger-txt" type="button" data-ad="post" data-id="' + p.id + '">Sil</button></div></li>';
       }).join("") + '</ul>' : '<p class="empty">Henüz üyelerin paylaştığı bir gönderi yok.</p>') +
         (ORNEK_GONDERILER ? '<p class="hint">Örnek gönderiler bu listede yer almaz.</p>' : '');
     } else if (adTab === "sikayet") {
@@ -4109,9 +4171,11 @@ var ORNEK_GONDERILER = true;  // Ayşe, Mehmet ve Elif'in örnek gönderileri ak
           '<div class="ad-acts">' + (p ? '<button class="btn-sec" type="button" data-open="' + p.id + '">Aç</button>' : '') +
           (r.tur === "profil" ? '<button class="btn-sec" type="button" data-kisi="' + esc(r.postId) + '">Profili aç</button>' : '') +
           (r.tur === "yorum" ? '<button class="btn-sec danger-txt" type="button" data-ad="comment" data-id="' + esc(r.postId) + '">Yorumu sil</button>' : '') +
+          (p && !p.ornek ? '<button class="btn-sec" type="button" data-gizle="' + p.id + '" data-deger="' + (p.gizlendi ? 0 : 1) + '">' + (p.gizlendi ? "Yayına al" : "Gizle") + '</button>' : '') +
           (p && !p.ornek ? '<button class="btn-sec danger-txt" type="button" data-ad="post" data-id="' + p.id + '">Gönderiyi sil</button>' : '') +
           '<button class="btn-sec" type="button" data-ad="report" data-id="' + esc(r.id) + '">Yoksay</button></div></li>';
       }).join("") + '</ul>' : '<p class="empty">Şikayet yok.</p>';
+      b.insertAdjacentHTML("beforeend", '<div id="ad-telif"></div>'); telifCiz();
     } else if (adTab === "yorum") {
       b.innerHTML = adComments.length ? '<ul class="ad-list">' + adComments.map(function (c) {
         var p = postById(c.postId);
@@ -4171,7 +4235,21 @@ var ORNEK_GONDERILER = true;  // Ayşe, Mehmet ve Elif'in örnek gönderileri ak
       }).join("") + '</ul>' : '';
     }).catch(function () { k.innerHTML = ""; });
   }
+  function telifCiz() {
+    if (Veri.mode !== "cloud") return;
+    Veri.telifList().then(function (list) {
+      var k = $("ad-telif"); if (!k) return;
+      k.innerHTML = list.length ? '<h3 class="ad-ip-baslik">Telif / içerik kaldırma bildirimleri</h3><ul class="ad-list">' + list.map(function (r) {
+        return '<li><div class="ad-main"><strong>' + esc(r.ad) + '</strong><p>' + esc(r.aciklama) + '</p>' +
+          (r.baglanti ? '<small>İçerik: ' + (/^https:\/\//.test(r.baglanti) ? '<a href="' + esc(r.baglanti) + '" target="_blank" rel="noopener">' + esc(r.baglanti) + '</a>' : esc(r.baglanti)) + '</small>' : '') +
+          '<small>İletişim: ' + esc(r.eposta) + ' · ' + fmtDate(r.t) + '</small></div>' +
+          '<div class="ad-acts"><button class="btn-sec" type="button" data-telif-sil="' + esc(r.id) + '">Tamamlandı</button></div></li>';
+      }).join("") + '</ul>' : '';
+    }).catch(function () {});
+  }
   function adminClick(e) {
+    var ts = e.target.closest("[data-telif-sil]");
+    if (ts) { ts.disabled = true; Veri.deleteTelif(ts.dataset.telifSil).then(function () { toast("Bildirim kapatıldı."); telifCiz(); }).catch(function (err) { ts.disabled = false; toast(errText(err)); }); return; }
     var ipb = e.target.closest("[data-ipkaldir]");
     if (ipb) { ipb.disabled = true; Veri.unbanIp(ipb.dataset.ipkaldir).then(function () { toast("Bağlantı engeli kaldırıldı."); engelliIpCiz(); }).catch(function (err) { ipb.disabled = false; toast(errText(err)); }); return; }
     var b = e.target.closest("[data-ad]"); if (!b) return;
@@ -4415,6 +4493,17 @@ var ORNEK_GONDERILER = true;  // Ayşe, Mehmet ve Elif'in örnek gönderileri ak
       '<div class="me-id"><strong>' + esc(USER.name) + (USER.rol === "admin" ? ' <span class="badge-admin">Yönetici</span>' : '') + '</strong><span>' + esc(USER.email) + '</span><span>Giriş: ' + esc(USER.method) + '</span></div></div>' +
       '<div class="stats"><div><b>' + myPosts().length + '</b><span>Gönderi</span></div><div><b>' + Object.keys(ST.liked).length + '</b><span>Beğeni</span></div><div><b>' + Object.keys(ST.saved).length + '</b><span>Kayıtlı</span></div></div>';
   }
+  // Moderasyon: gönderiyi gizle / yayına al (yönetici)
+  document.addEventListener("click", function (e) {
+    var g = e.target.closest("[data-gizle]"); if (!g || !USER || USER.rol !== "admin") return;
+    e.preventDefault(); e.stopPropagation();
+    var id = g.dataset.gizle, gizle = g.dataset.deger === "1"; g.disabled = true;
+    Veri.hidePost(id, gizle).then(function () {
+      var p = postById(id); if (p) { p.gizlendi = gizle; p.gizlenmeNedeni = gizle ? "Yönetici tarafından gizlendi." : ""; }
+      toast(gizle ? "Gönderi gizlendi. Yalnızca sahibi ve yöneticiler görebilir." : "Gönderi yeniden yayında.");
+      router();
+    }).catch(function (err) { g.disabled = false; toast(errText(err)); });
+  }, true);
   document.addEventListener("click", function (e) {
     var k = e.target.closest("[data-kisi]"); if (!k || !USER) return;
     e.preventDefault(); e.stopPropagation(); closeAll(); go("kisi-" + k.dataset.kisi);

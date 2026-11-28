@@ -100,6 +100,9 @@ Oyundaki mekân fotoğrafları Wikimedia Commons'tandır (`assets/oyun/`, yazar 
 ### 14. Tarih Yarışması
 `supabase/guncelleme-11.sql` dosyasını SQL Editor'de çalıştır (sıralama tablosu için). Keşfet'te Haritada Bul'un altındadır: 10 soru, soru başına 20 saniye, doğru cevap 100 puan + hız bonusu (en fazla 1.500). Konular: 1. ve 2. Dünya Savaşı, Trablusgarp ve Balkan Savaşları, Çanakkale, Haçlılar/Sırpsındığı/Kosova, Türk tarihinin savaşları; "Karışık" her konudan dengeli soru getirir. Sorular `tools/sorular_uret.py` içindedir; değiştirince `python3 tools/sorular_uret.py` çalıştırılır (`data/sorular.json`).
 
+### 15. Telif ve içerik güvenliği
+`supabase/guncelleme-12.sql` dosyasını SQL Editor'de çalıştır. Gönderide kaynak bilgisi ve "içerik bana ait" onayı zorunlu; 3 farklı üyenin şikayet ettiği gönderi yönetici bakana kadar otomatik gizlenir; yönetici her gönderiyi gizleyip yayına alabilir; üye olmayanlar `telif.html` üzerinden telif/içerik kaldırma bildirimi gönderebilir. Yasal sayfalar: `gizlilik.html` (KVKK), `kosullar.html`, `telif.html`, `lisanslar.html` (kaynaklar ve yapay zekâ beyanı). TÜBİTAK 2204-A raporu için: `docs/TUBITAK-2204A-etik-telif-kvkk.md`.
+
 ### Ücretsiz sınırlar
 Supabase ücretsiz planında 500 MB veritabanı ve 1 GB dosya deposu vardır; video başına en fazla 50 MB yüklenebilir. Kullanılmayan ücretsiz projeler bir hafta hareketsiz kalınca duraklatılır, panelden tek tıkla yeniden açılır.
 

@@ -1,0 +1,27 @@
+:root { --bg: #f4f3f1; --surface: #fff; --fg: #1a1d20; --muted: #5d656d; --line: #e2e4e3; --accent: #1b5e8c; --like: #d6334f; }
+@media (prefers-color-scheme: dark) { :root { --bg: #0e1012; --surface: #16191c; --fg: #eceef0; --muted: #9aa2aa; --line: #282c31; --accent: #6fb1e0; --like: #ff5a72; } }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+main { max-width: 760px; margin: 0 auto; padding: 24px max(16px, env(safe-area-inset-left)) 48px; }
+header { display: flex; align-items: center; gap: 12px; margin-bottom: 8px; }
+header img { width: 44px; height: 44px; background: #fff; border-radius: 12px; padding: 4px; flex: none; }
+h1 { font-size: 1.55rem; line-height: 1.25; margin: 0; }
+h2 { font-size: 1.1rem; margin: 22px 0 6px; }
+.kucuk { color: var(--muted); font-size: .9rem; }
+section { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 4px 18px 14px; margin-top: 14px; }
+a { color: var(--accent); }
+li { margin: 4px 0; }
+nav.sayfalar { display: flex; flex-wrap: wrap; gap: 6px 14px; margin: 26px 0 0; font-size: .9rem; }
+form { display: grid; gap: 12px; margin-top: 10px; }
+label { display: grid; gap: 4px; font-weight: 600; font-size: .92rem; }
+input, textarea { font: inherit; font-weight: 400; padding: 10px 12px; border: 1.5px solid var(--line); border-radius: 10px; background: var(--bg); color: var(--fg); }
+textarea { min-height: 120px; resize: vertical; }
+.onay { display: flex; gap: 10px; align-items: flex-start; font-weight: 400; }
+.onay input { width: 20px; height: 20px; margin-top: 2px; flex: none; }
+button { font: inherit; font-weight: 700; padding: 12px 16px; border: 0; border-radius: 12px; background: var(--accent); color: #fff; cursor: pointer; }
+button:disabled { opacity: .5; }
+.durum { margin: 0; font-weight: 600; }
+.durum.hata { color: var(--like); }
+.durum.tamam { color: #2e8b57; }
+table { width: 100%; border-collapse: collapse; font-size: .88rem; }
+td, th { text-align: left; padding: 6px 4px; border-bottom: 1px solid var(--line); vertical-align: top; }

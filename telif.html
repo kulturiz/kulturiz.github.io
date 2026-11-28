@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; img-src 'self'; script-src 'self' 'unsafe-inline'; connect-src https://cvaihndqeigcjdldwmog.supabase.co">
+<title>Telif / İçerik Kaldırma Bildirimi · KültürİZ</title>
+<link rel="icon" type="image/png" sizes="32x32" href="assets/simge-32.png">
+<link rel="stylesheet" href="assets/sayfa.css">
+</head>
+<body>
+<main>
+  <header><img src="assets/logo-isaret.png" alt=""><h1>Telif Hakkı / İçerik Kaldırma Bildirimi</h1></header>
+  <p class="kucuk">Kültürİz'de size ait bir fotoğrafın, videonun ya da metnin izinsiz paylaşıldığını, ya da bir içeriğin kişilik haklarınızı ihlal ettiğini düşünüyorsanız bu formu doldurun. Üye olmanız gerekmez. Bildirimler yalnızca site yöneticisine iletilir ve incelenir; haklı bulunan içerikler kaldırılır.</p>
+  <section>
+    <h2>Bildirim formu</h2>
+    <form id="form" novalidate>
+      <label>Adınız soyadınız<input id="ad" maxlength="80" autocomplete="name" required></label>
+      <label>Size ulaşabileceğimiz e-posta adresi<input id="eposta" type="email" maxlength="120" autocomplete="email" required></label>
+      <label>İçeriğin bağlantısı ya da gönderinin adı/sahibi<input id="baglanti" maxlength="300" placeholder="Örn. https://kulturiz.github.io/#gonderi-… ya da &quot;Ayşe'nin Efes gönderisi&quot;"></label>
+      <label>Açıklama: içerik neden size ait, ne istiyorsunuz?<textarea id="aciklama" maxlength="2000" required></textarea></label>
+      <label class="onay"><input type="checkbox" id="hak"><span>Bildirdiğim içeriğin hak sahibi olduğumu ya da hak sahibi adına hareket ettiğimi, verdiğim bilgilerin doğru olduğunu beyan ederim.</span></label>
+      <p class="durum" id="durum" role="status"></p>
+      <button type="submit" id="gonder">Bildirimi gönder</button>
+    </form>
+    <p class="kucuk">Kültürİz üyesiyseniz, gönderinin altındaki <strong>Şikayet et &gt; Telif hakkı ihlali</strong> seçeneğini de kullanabilirsiniz. Formdaki bilgileriniz yalnızca bu bildirimi sonuçlandırmak için kullanılır.</p>
+  </section>
+  <nav class="sayfalar"><a href="./">Kültürİz'e dön</a><a href="gizlilik.html">KVKK ve Gizlilik</a><a href="kosullar.html">Kullanım Koşulları</a><a href="telif.html">Telif / İçerik Bildirimi</a><a href="lisanslar.html">Kaynaklar ve Lisanslar</a></nav>
+</main>
+<script>
+(function () {
+  var URL_ = "https://cvaihndqeigcjdldwmog.supabase.co/rest/v1/telif_bildirimleri", ANAHTAR = "sb_publishable_dzL4GKQDz62u6Sa1xr_5nQ_XTQ45ZfC";
+  function $(id) { return document.getElementById(id); }
+  function durum(t, tur) { $("durum").textContent = t; $("durum").className = "durum " + (tur || ""); }
+  $("form").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var v = { ad: $("ad").value.trim(), eposta: $("eposta").value.trim(), baglanti: $("baglanti").value.trim(), aciklama: $("aciklama").value.trim(), hak_sahibi: $("hak").checked };
+    if (v.ad.length < 2) return durum("Adınızı yazın.", "hata");
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v.eposta)) return durum("Geçerli bir e-posta adresi yazın.", "hata");
+    if (v.aciklama.length < 10) return durum("Açıklamayı biraz daha ayrıntılı yazın.", "hata");
+    if (!v.hak_sahibi) return durum("Beyan kutusunu işaretleyin.", "hata");
+    $("gonder").disabled = true; durum("Gönderiliyor…");
+    fetch(URL_, { method: "POST", headers: { apikey: ANAHTAR, "Content-Type": "application/json", Prefer: "return=minimal" }, body: JSON.stringify(v) })
+      .then(function (r) {
+        if (r.ok) { $("form").reset(); durum("Bildiriminiz alındı. Yönetici inceleyip size e-postayla dönecek. Teşekkürler.", "tamam"); return; }
+        return r.json().catch(function () { return {}; }).then(function (j) { throw new Error(j.message || ""); });
+      })
+      .catch(function (err) { durum(/çok fazla/i.test(err.message) ? err.message : "Bildirim gönderilemedi. Biraz sonra tekrar deneyin.", "hata"); })
+      .then(function () { $("gonder").disabled = false; });
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,117 @@
+# KültürİZ — Etik, Telif Hakkı ve KVKK Uygunluğu
+
+Bu belge, TÜBİTAK 2204-A raporunun **Yöntem** ve **Etik** bölümlerine aktarılmak üzere hazırlanmıştır. Her başlıkta önce ilke, sonra sitede bu ilkenin nasıl uygulandığı yazılıdır.
+
+Site adresi: https://kulturiz.github.io
+
+---
+
+## 1. Özgün tasarım
+
+**İlke:** Arayüz, başka bir uygulamanın (ör. Instagram) birebir kopyası olmamalıdır.
+
+**Uygulama:**
+- Logo, beğen/yorum/gönder/kaydet simgeleri ve giriş ekranı görseli proje ekibi tarafından hazırlanmıştır. Simgeler kültürel temalıdır: açık avuçlar, el sıkışma, mühür ve işaret eden el.
+- Diğer arayüz simgeleri proje için çizilmiş basit SVG'lerdir. Hazır ya da ücretli simge seti kullanılmamıştır.
+- Akış, beğeni ve yorum gibi genel sosyal ağ kalıpları kullanılmış, ancak hiçbir uygulamanın logosu, renk paleti ya da görseli kopyalanmamıştır.
+- Kültürİz'e özgü öğeler:
+  - mekân odaklı gönderi yapısı (tür, konum, tarihçe, benzer mekânlar);
+  - fiziki harita;
+  - gezgin pasaportu ve rozetler;
+  - Haritada Bul ve Tarih Yarışması oyunları.
+
+## 2. Açık lisanslı yazılım ve varlıklar
+
+**İlke:** Kütüphane, yazı tipi ve görseller eğitsel kullanıma uygun açık lisanslı olmalıdır.
+
+| Bileşen | Lisans |
+|---|---|
+| Leaflet 1.9.4 (harita kütüphanesi) | BSD 2-Clause |
+| supabase-js 2 (üyelik ve veritabanı istemcisi) | MIT |
+| Figtree, Montserrat, Young Serif yazı tipleri | SIL Open Font License 1.1 |
+| Fiziki dünya haritası (NASA Blue Marble, three-globe paketinden) | Kamu malı / MIT |
+| Kıyı çizgileri (Natural Earth) | Kamu malı |
+| Sokak haritası (OpenStreetMap) | ODbL, atıf haritada gösterilir |
+| Esri World Physical Map ve World Imagery | Esri koşulları, atıf haritada gösterilir |
+| Örnek gönderi ve oyun fotoğrafları (Wikimedia Commons, ~200 eser) | CC BY, CC BY-SA, CC0, kamu malı; her biri eser sahibiyle listelenir |
+
+Tüm liste sitedeki **Kaynaklar ve Lisanslar** sayfasındadır (`lisanslar.html`). Filigranlı ya da telifli üçüncü kişi görseli kullanılmamıştır.
+
+## 3. Kültürel miras ve kaynak gösterimi
+
+**İlke:** Paylaşılan fotoğraf ve bilgilerin kaynağı açıkça belirtilmelidir.
+
+**Uygulama:**
+- Gönderi oluşturma formunda **"Fotoğraf ve videolar kime ait?"** sorusu zorunludur. Seçenekler:
+  - kendi çekimim;
+  - başkasının çekimi (izinli; çekenin adı yazılır);
+  - açık lisanslı kaynak (kaynak ve lisans yazılır).
+- Seçilen kaynak gönderinin altında herkese gösterilir.
+- Örnek gönderilerde her fotoğraf ve videonun Wikimedia Commons eser sahibi ve lisansı gönderinin altında listelenir.
+- Kullanım Koşulları müze içi sergiler, özel koleksiyonlar ve fotoğraf çekiminin yasak olduğu alanlar konusunda kullanıcıyı uyarır.
+
+## 4. Kullanıcı içerikleri (UGC)
+
+**Özgünlük onayı:** Gönderi paylaşmadan önce kullanıcı şunu onaylamak zorundadır: *"Paylaştığım fotoğraf, video ve metinlerin bana ait olduğunu ya da kullanma hakkım olduğunu; başkalarının telif ve kişilik haklarına saygı gösterdiğimi onaylıyorum."* Onay kutusu işaretlenmeden paylaşım yapılamaz; onay veritabanına da kaydedilir.
+
+**Kullanım Koşulları** (`kosullar.html`) şunları içerir:
+- içerik sorumluluğu;
+- telif kuralları;
+- müzik ve kişi fotoğrafı kuralları;
+- topluluk kuralları;
+- moderasyon;
+- sorumluluk reddi.
+
+Kayıt ekranında bu koşullara bağlantı verilir.
+
+**Telif / İçerik Kaldırma Bildirimi** (`telif.html`): Üye olmayan hak sahipleri de form doldurarak bildirim yapabilir. Bildirimleri yalnızca yönetici görür. Kötüye kullanıma karşı saatlik sınır vardır.
+
+**Moderasyon:**
+- **Şikâyet edilebilenler:** gönderi, yorum, mesaj ve kullanıcı. Şikâyet nedenlerinden biri "telif hakkı ihlali"dir.
+- **Otomatik gizleme:** 3 farklı üyenin şikâyet ettiği gönderi, yönetici inceleyene kadar otomatik olarak gizlenir.
+- **Yönetici işlemleri:**
+  - herhangi bir gönderiyi tek dokunuşla gizleyebilir, yayına alabilir ya da silebilir;
+  - hesapları (gerekirse IP ile) yasaklayabilir.
+- **Küfür:** Küfür ve uygunsuz ifadeler hem tarayıcıda hem sunucuda otomatik sansürlenir.
+- **Engelleme ve gizli hesap:** Öğrenciler birbirini engelleyebilir ve hesabını gizli yapabilir.
+
+## 5. Ses, müzik, video ve harita
+
+- Sitede hiçbir müzik dosyası barındırılmaz. Ayarlar'daki gizli sürpriz şarkısı YouTube'un resmî gömme oynatıcısıyla YouTube üzerinden çalar.
+- Kullanım Koşulları telifli müzik içeren video paylaşımını yasaklar.
+- Videolar en fazla 15 MB ve 1 dakika olabilir.
+- Bütün harita katmanlarında sağlayıcının atfı (attribution) harita üzerinde gösterilir. Google Haritalar yalnızca resmî gömme bağlantısıyla kullanılır.
+
+## 6. Kod ve altyapı
+
+- Projenin kodu bu proje için yazılmıştır. Başka projelerden lisansı belirsiz kod kopyalanmamıştır.
+- Kullanılan dış kütüphaneler yalnızca MIT ve BSD lisanslıdır (Leaflet, supabase-js).
+- Altyapı: GitHub Pages (statik site) ve Supabase (PostgreSQL veritabanı, üyelik, dosya depolama).
+- **Güvenlik:** Her tabloda satır düzeyi güvenlik (RLS) vardır. Kurallar sunucuda uygulanır, yani sitenin kodu değiştirilse bile aşılamaz.
+
+## 7. KVKK ve kişisel veriler
+
+- **Aydınlatma metni:** KVKK Aydınlatma Metni (`gizlilik.html`) giriş ekranından, kayıt penceresinden ve Ayarlar'dan erişilebilir. Metin şunları açıklar:
+  - hangi verinin neden toplandığı;
+  - kimin görebildiği;
+  - nerede saklandığı;
+  - kullanıcının hakları.
+- **Veri azaltma:**
+  - Okul, şube, okul numarası, doğum tarihi, e-posta ve IP adresi diğer üyelere hiçbir zaman gösterilmez.
+  - Konum olarak yalnızca kullanıcının haritadan seçtiği mekân kaydedilir; cihazın anlık konumu alınmaz.
+- **Yaş sınırı:** 13 yaşından küçükler kayıt olamaz. Bu kural sunucuda da denetlenir.
+- **Silme hakkı:** Kullanıcı Ayarlar > Hesabımı sil ile hesabını ve tüm verilerini kalıcı olarak silebilir.
+- **Mesaj gizliliği:** Mesajları yönetici dahil hiç kimse okuyamaz. Yalnızca şikâyet edilen mesaj yöneticiye iletilir.
+- **Prototip verileri:** Prototip ve sunumlarda gerçek öğrenci verileri yerine örnek hesaplar (Ayşe Yılmaz, Mehmet Kaya, Elif Demir) ve örnek gönderiler kullanılabilir.
+
+## 8. Yapay zekâ kullanım beyanı
+
+- Sitenin kodu, veritabanı kuralları, mekân açıklamaları, Tarih Yarışması soruları ve yasal metinler, proje ekibinin yönlendirmesi ve kontrolüyle **Claude Code** (Anthropic) yapay zekâ kodlama asistanı kullanılarak hazırlanmıştır.
+- Yapay zekâya verilen isteklerde hiçbir ticari marka, logo ya da karakterin kopyalanması istenmemiştir.
+- Fotoğraflar yapay zekâ ile üretilmemiştir.
+- **Ekip tarafından tamamlanacak:** Giriş ekranı görseli ya da logo bir yapay zekâ aracıyla üretildiyse, kullanılan araç bu bölüme ve sitedeki Kaynaklar ve Lisanslar sayfasına eklenmelidir.
+
+## 9. Marka ve isim
+
+- "KültürİZ" adı ve logosu için Türk Patent ve Marka Kurumu'nun marka arama sistemi (https://www.turkpatent.gov.tr → Marka Araştırma) üzerinden benzer marka araştırması yapılmalıdır.
+- Proje eğitim amaçlı ve ticari olmadığı için şu aşamada tescil zorunlu değildir. İleride ticarileştirme düşünülürse araştırma sonucuna göre tescil başvurusu yapılmalıdır.
