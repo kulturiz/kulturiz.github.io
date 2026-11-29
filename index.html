@@ -1,6 +1,6 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob: https://*.supabase.co https://*.googleusercontent.com https://tile.openstreetmap.org https://tiles.maps.eox.at https://*.basemaps.cartocdn.com; media-src 'self' data: blob: https://*.supabase.co; connect-src 'self' data: blob: https://*.supabase.co wss://*.supabase.co https://nominatim.openstreetmap.org; frame-src https://maps.google.com https://www.google.com https://www.youtube-nocookie.com https://www.youtube.com; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob: https://*.supabase.co https://*.googleusercontent.com https://tile.openstreetmap.org https://server.arcgisonline.com; media-src 'self' data: blob: https://*.supabase.co; connect-src 'self' data: blob: https://*.supabase.co wss://*.supabase.co https://nominatim.openstreetmap.org; frame-src https://maps.google.com https://www.google.com https://www.youtube-nocookie.com https://www.youtube.com; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>KültürİZ</title>
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -10,7 +10,7 @@
 <link rel="apple-touch-icon" href="assets/simge-180.png">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="preconnect" href="https://cvaihndqeigcjdldwmog.supabase.co" crossorigin>
-<link rel="dns-prefetch" href="https://tiles.maps.eox.at">
+<link rel="dns-prefetch" href="https://server.arcgisonline.com">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="KültürİZ">
@@ -1176,6 +1176,10 @@ img.ev-ic { width: 18px; height: 18px; vertical-align: -4px; margin-right: 4px; 
 /* Oyun: Haritada Bul */
 .gm-banner { display: flex; align-items: center; gap: 12px; width: 100%; margin: 12px 0 2px; padding: 12px 14px; border: 1.5px solid var(--line); border-radius: 14px; background: var(--surface); color: var(--fg); text-align: left; }
 .gm-banner:hover { border-color: var(--accent); }
+.kvkk-onay { display: grid; gap: 8px; padding: 12px; border: 1.5px solid var(--line); border-radius: 12px; font-size: .84rem; line-height: 1.4; }
+.kvkk-onay label { display: flex; gap: 10px; align-items: flex-start; }
+.kvkk-onay input { flex: none; width: 18px; height: 18px; margin-top: 1px; accent-color: var(--accent); }
+.kvkk-onay small { color: var(--muted); }
 .hak-onay { display: flex; gap: 10px; align-items: flex-start; font-size: .88rem; line-height: 1.45; padding: 12px; border: 1.5px solid var(--line); border-radius: 12px; background: var(--surface); }
 .hak-onay input { flex: none; width: 20px; height: 20px; margin-top: 1px; accent-color: var(--accent); }
 .ornek-rozet { margin-left: auto; flex: none; font-size: .7rem; font-weight: 700; letter-spacing: .02em; padding: 3px 8px; border-radius: 99px; background: color-mix(in srgb, #c9971a 18%, transparent); color: #8a6512; }
@@ -1595,7 +1599,11 @@ img.ev-ic { width: 18px; height: 18px; vertical-align: -4px; margin-right: 4px; 
       <button type="button" class="link-btn forgot" id="btn-resend" hidden>Kodu tekrar gönder</button>
       <p class="form-error" id="auth-error" role="alert" hidden></p>
       <p class="form-info" id="auth-info" role="status" hidden></p>
-      <p class="hint kvkk" id="auth-kvkk" hidden>Kayıt olarak <a href="kosullar.html" target="_blank" rel="noopener">Kullanım Koşulları</a>'nı kabul etmiş ve <a href="gizlilik.html" target="_blank" rel="noopener">KVKK Aydınlatma Metni</a>'ni okumuş olursun.</p>
+      <div class="kvkk-onay" id="auth-kvkk" hidden>
+        <label><input type="checkbox" id="f-kvkk"><span><a href="kosullar.html" target="_blank" rel="noopener">Kullanım Koşulları</a>'nı kabul ediyorum ve <a href="gizlilik.html" target="_blank" rel="noopener">KVKK Aydınlatma Metni</a>'ni okudum.</span></label>
+        <label><input type="checkbox" id="f-yurtdisi"><span>Verilerimin, Aydınlatma Metni'nde belirtilen yurt dışındaki sunucularda (Supabase) saklanmasına açık rıza veriyorum.</span></label>
+        <small>18 yaşından küçüksen bu onayları velinin bilgisiyle ver.</small>
+      </div>
       <button class="btn btn-primary" id="auth-submit" type="submit">Giriş Yap</button>
     </form>
     <p class="modal-foot" id="auth-switch"></p>
@@ -2575,6 +2583,8 @@ var ORNEK_GONDERILER = true;  // Ayşe, Mehmet ve Elif'in örnek gönderileri ak
       if (up && !yasUygun(birthV)) return bad("f-birth", "Kültürİz'i kullanmak için en az 13 yaşında olmalısın.");
       if (!EMAIL_RE.test(email)) return bad("f-email", "Geçerli bir e-posta adresi yaz.");
       if (up && !sifreGuclu(pw)) return bad("f-pass", "Şifre en az 8 karakter olmalı ve harf ile rakam içermeli.");
+      if (up && !$("f-kvkk").checked) return bad("f-kvkk", "Kayıt olmak için Kullanım Koşulları'nı kabul etmeli ve Aydınlatma Metni'ni okuduğunu onaylamalısın.");
+      if (up && !$("f-yurtdisi").checked) return bad("f-yurtdisi", "Kayıt olmak için verilerinin saklanacağı sunucular için açık rıza vermelisin.");
       if (!up && !pw) return bad("f-pass", "Şifreni yaz.");
       welcome = up ? "Hesap oluşturuldu." : "Giriş yapıldı.";
       job = (up ? Veri.signUp(sansurle(name), email, pw, birthV, okulB) : Veri.signIn(email, pw))
@@ -3748,22 +3758,19 @@ var ORNEK_GONDERILER = true;  // Ayşe, Mehmet ve Elif'in örnek gönderileri ak
   }
   function gmKm(d) { return d < 10 ? d.toFixed(1).replace(".", ",") + " km" : Math.round(d).toLocaleString("tr-TR") + " km"; }
   function gmRekor(mod) { return store.get("tg_oyun_rekor_" + USER.uid + "_" + mod, 0); }
-  // Uydu görüntüsü: Sentinel-2 cloudless 2016 (EOX, CC BY 4.0). Yer adı yoktur; adlar tahminden sonra (CARTO, OpenStreetMap verisi) çıkar.
-  // Uydu katmanı açılmazsa sitenin kendi fiziki haritasına (NASA Blue Marble, kamu malı) geçilir.
+  // Uzaktan fiziki harita, yakınlaştırınca ayrıntılı uydu görüntüsü (Esri; ticari olmayan kullanım, atıf zorunlu).
+  // İkisinde de yer adı yok; adlar tahminden sonra çıkar. Esri açılmazsa sitenin kendi fiziki haritasına geçilir.
+  var ESRI = "https://server.arcgisonline.com/ArcGIS/rest/services/";
   function fizikiBase(map) {
     var failed = false;
-    var uydu = L.tileLayer("https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg", {
-      maxZoom: 17, maxNativeZoom: 15,
-      attribution: '<a href="https://s2maps.eu" target="_blank" rel="noopener">Sentinel-2 cloudless</a> by EOX IT Services GmbH (Contains modified Copernicus Sentinel data 2016), CC BY 4.0'
-    }).addTo(map);
-    uydu.on("tileerror", function () { if (failed) return; failed = true; map.removeLayer(uydu); localBase(map); map.setMaxZoom(9); if (GM) GM.yedek = true; });
-    map.setMaxZoom(17);
+    var fiz = L.tileLayer(ESRI + "World_Physical_Map/MapServer/tile/{z}/{y}/{x}", { maxZoom: 6, attribution: "Tiles © Esri — Source: US National Park Service" }).addTo(map);
+    var uydu = L.tileLayer(ESRI + "World_Imagery/MapServer/tile/{z}/{y}/{x}", { minZoom: 7, maxZoom: 18, attribution: "Tiles © Esri — Source: Esri, Maxar, Earthstar Geographics, and the GIS User Community" }).addTo(map);
+    function yedek() { if (failed) return; failed = true; map.removeLayer(fiz); map.removeLayer(uydu); localBase(map); map.setMaxZoom(9); if (GM) GM.yedek = true; }
+    fiz.on("tileerror", yedek);
+    map.setMaxZoom(18);
   }
   function etiketKatmani() {
-    return L.tileLayer("https://{s}.basemaps.cartocdn.com/rastertiles/voyager_only_labels/{z}/{x}/{y}.png", {
-      subdomains: "abcd", maxZoom: 17, zIndex: 5,
-      attribution: '© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> katkıcıları © <a href="https://carto.com/attributions" target="_blank" rel="noopener">CARTO</a>'
-    });
+    return L.tileLayer(ESRI + "Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}", { maxZoom: 18, zIndex: 5, attribution: "Yer adları © Esri" });
   }
   function liderHTML(list) {
     if (!list.length) return '<li class="none">Henüz kimse oynamadı. İlk sen ol.</li>';

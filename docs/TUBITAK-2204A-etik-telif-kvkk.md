@@ -32,8 +32,7 @@ Site adresi: https://kulturiz.github.io
 | Fiziki dünya haritası (NASA Blue Marble, three-globe paketinden) | Kamu malı / MIT |
 | Kıyı çizgileri (Natural Earth) | Kamu malı |
 | Sokak haritası (OpenStreetMap) | ODbL, atıf haritada gösterilir |
-| Haritada Bul uydu görüntüsü: Sentinel-2 cloudless 2016 (EOX) | CC BY 4.0, atıf haritada gösterilir |
-| Tahmin sonrası yer adları (CARTO, OpenStreetMap verisi) | ODbL / CARTO atıf koşulları, atıf haritada gösterilir |
+| Haritada Bul fiziki harita, uydu görüntüsü ve yer adları (Esri) | Esri koşulları: ticari olmayan/eğitim amaçlı kullanım, atıf haritada gösterilir. Ticarileşirse açık lisanslı bir katmanla (ör. Sentinel-2 cloudless, CC BY 4.0) değiştirilmelidir. |
 | Örnek gönderi ve oyun fotoğrafları (Wikimedia Commons, ~200 eser) | CC BY, CC BY-SA, CC0, kamu malı; her biri eser sahibiyle listelenir |
 
 Tüm liste, lisans metinlerinin bağlantılarıyla birlikte sitedeki **Kaynaklar ve Lisanslar** sayfasındadır (`lisanslar.html`). Yazı tipleri ve kütüphaneler dış sunuculardan (Google, CDN) değil sitenin kendi içinden yüklenir; böylece ziyaretçilerin IP adresi üçüncü taraflara aktarılmaz (KVKK). Filigranlı ya da telifli üçüncü kişi görseli kullanılmamıştır.
@@ -100,6 +99,8 @@ Kayıt ekranında bu koşullara bağlantı verilir.
 - **Veri azaltma:**
   - Okul, şube, okul numarası, doğum tarihi, e-posta ve IP adresi diğer üyelere hiçbir zaman gösterilmez.
   - Konum olarak yalnızca kullanıcının haritadan seçtiği mekân kaydedilir; cihazın anlık konumu alınmaz.
+- **Açık rıza:** Kayıtta iki onay zorunludur: Kullanım Koşulları ile Aydınlatma Metni onayı ve verilerin yurt dışındaki sunucularda (Supabase) saklanmasına açık rıza (KVKK md. 9). 18 yaş altındakilere bu onayları veli bilgisiyle vermeleri hatırlatılır.
+- **Üçüncü taraflar:** Aydınlatma Metni; GitHub Pages, harita hizmetleri (OpenStreetMap, Esri, Google Haritalar), Nominatim ve YouTube'a hangi durumda IP adresinin ulaştığını açıklar. Reklam ya da takip (analitik) aracı kullanılmaz.
 - **Yaş sınırı:** 13 yaşından küçükler kayıt olamaz. Bu kural sunucuda da denetlenir.
 - **Silme hakkı:** Kullanıcı Ayarlar > Hesabımı sil ile hesabını ve tüm verilerini kalıcı olarak silebilir.
 - **Mesaj gizliliği:** Mesajları yönetici dahil hiç kimse okuyamaz. Yalnızca şikâyet edilen mesaj yöneticiye iletilir.
