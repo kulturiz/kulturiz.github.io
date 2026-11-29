@@ -11,7 +11,8 @@ Site adresi: https://kulturiz.github.io
 **İlke:** Arayüz, başka bir uygulamanın (ör. Instagram) birebir kopyası olmamalıdır.
 
 **Uygulama:**
-- Logo, beğen/yorum/gönder/kaydet simgeleri ve giriş ekranı görseli proje ekibi tarafından hazırlanmıştır. Simgeler kültürel temalıdır: açık avuçlar, el sıkışma, mühür ve işaret eden el.
+- Logo ve beğen/yorum/gönder/kaydet simgeleri proje ekibinden bir öğrenci tarafından çizilmiştir.
+- Giriş ekranı görseli danışman öğretmen tarafından sağlanmıştır; yalnızca yazım hatası (tekrarlanan "Birlikte" kelimesi) düzeltilmiş ve ekran boyutlarına uyarlanmıştır. Görsel bir yapay zekâ aracıyla üretildiyse araç adı 8. bölüme eklenmelidir. Simgeler kültürel temalıdır: açık avuçlar, el sıkışma, mühür ve işaret eden el.
 - Diğer arayüz simgeleri proje için çizilmiş basit SVG'lerdir. Hazır ya da ücretli simge seti kullanılmamıştır.
 - Akış, beğeni ve yorum gibi genel sosyal ağ kalıpları kullanılmış, ancak hiçbir uygulamanın logosu, renk paleti ya da görseli kopyalanmamıştır.
 - Kültürİz'e özgü öğeler:
