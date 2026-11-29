@@ -9,6 +9,8 @@
 <link rel="icon" type="image/png" sizes="192x192" href="assets/simge-192.png">
 <link rel="apple-touch-icon" href="assets/simge-180.png">
 <link rel="manifest" href="manifest.webmanifest">
+<link rel="preconnect" href="https://cvaihndqeigcjdldwmog.supabase.co" crossorigin>
+<link rel="dns-prefetch" href="https://tiles.maps.eox.at">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="KültürİZ">
@@ -2939,8 +2941,10 @@ var ORNEK_GONDERILER = true;  // Ayşe, Mehmet ve Elif'in örnek gönderileri ak
     var tl = L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 18, attribution: "© OpenStreetMap" }).addTo(map);
     tl.on("tileerror", function () { if (failed) return; failed = true; map.removeLayer(tl); localBase(map); map.setMaxZoom(9); });
   }
+  // Harita performansı: yakınlaştırma sırasında yeni kare isteme, kaydırma bitince yükle; kenarda birkaç kare hazır tut.
+  if (window.L && L.TileLayer) L.TileLayer.mergeOptions({ updateWhenZooming: false, updateWhenIdle: true, keepBuffer: 3 });
   function newMap(id, opts) {
-    var m = L.map(id, Object.assign({ zoomControl: true, attributionControl: true, scrollWheelZoom: false, tap: true }, opts || {}));
+    var m = L.map(id, Object.assign({ zoomControl: true, attributionControl: true, scrollWheelZoom: false, tap: true, wheelPxPerZoomLevel: 90, zoomSnap: 0.5, zoomDelta: 1 }, opts || {}));
     m.attributionControl.setPrefix(false);
     maps.push(m); return m;
   }
@@ -3797,6 +3801,7 @@ var ORNEK_GONDERILER = true;  // Ayşe, Mehmet ve Elif'in örnek gönderileri ak
     var turlar = gmSec(gmMod);
     if (turlar.length < GM_TUR) { toast("Oyun için yeterli mekân yüklenemedi."); return; }
     GM = { mod: gmMod, turlar: turlar, i: 0, sonuc: [], tahmin: null, bitti: false };
+    turlar.slice(0, 2).forEach(function (t) { if (t.foto) { var on = new Image(); on.src = t.foto; } });
     $("view").innerHTML = '<div class="game-page">' +
       '<div class="gm-card page-pad" id="gm-card"></div>' +
       '<div class="bigmap gm-map" id="gm-map"></div>' +
@@ -3831,6 +3836,8 @@ var ORNEK_GONDERILER = true;  // Ayşe, Mehmet ve Elif'in örnek gönderileri ak
     GM.tahmin = null; GM.bitti = false; gmLayer.clearLayers(); gmGorunum();
     $("gm-card").innerHTML = gmKart(x, false, toplam);
     if (GM.etiket) { gmMap.removeLayer(GM.etiket); GM.etiket = null; }
+    // Sonraki turun fotoğrafını şimdiden indir; tur değişince beklemeden görünsün.
+    var sonraki = GM.turlar[GM.i + 1]; if (sonraki && sonraki.foto) { var on = new Image(); on.decoding = "async"; on.src = sonraki.foto; }
     $("gm-durum").textContent = "Haritada yerine dokun.";
     var b = $("gm-btn"); b.textContent = "Tahmin et"; b.disabled = true;
   }
