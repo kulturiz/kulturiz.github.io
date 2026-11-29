@@ -1523,7 +1523,7 @@ img.ev-ic { width: 18px; height: 18px; vertical-align: -4px; margin-right: 4px; 
     <div class="login-actions">
       <button class="btn btn-light" id="btn-signup" type="button">Kayıt Ol</button>
       <button class="btn btn-outline" id="btn-signin" type="button">Giriş Yap</button>
-      <nav class="login-kvkk" aria-label="Yasal bilgiler"><a href="gizlilik.html" target="_blank" rel="noopener">KVKK Aydınlatma Metni</a><a href="kosullar.html" target="_blank" rel="noopener">Kullanım Koşulları</a><a href="telif.html" target="_blank" rel="noopener">Telif Bildirimi</a><a href="lisanslar.html" target="_blank" rel="noopener">Lisanslar</a></nav>
+      <nav class="login-kvkk" aria-label="Yasal bilgiler"><a href="gizlilik.html" target="_blank" rel="noopener">KVKK Metni</a><a href="kosullar.html" target="_blank" rel="noopener">Kullanım Koşulları</a><a href="telif.html" target="_blank" rel="noopener">Telif Bildirimi</a><a href="lisanslar.html" target="_blank" rel="noopener">Lisanslar</a></nav>
     </div>
   </div>
   <div class="version">1.1.2</div>
@@ -1610,8 +1610,8 @@ img.ev-ic { width: 18px; height: 18px; vertical-align: -4px; margin-right: 4px; 
       <p class="form-error" id="auth-error" role="alert" hidden></p>
       <p class="form-info" id="auth-info" role="status" hidden></p>
       <div class="kvkk-onay" id="auth-kvkk" hidden>
-        <label><input type="checkbox" id="f-kvkk"><span><a href="kosullar.html" target="_blank" rel="noopener">Kullanım Koşulları</a>'nı kabul ediyorum ve <a href="gizlilik.html" target="_blank" rel="noopener">KVKK Aydınlatma Metni</a>'ni okudum.</span></label>
-        <label><input type="checkbox" id="f-yurtdisi"><span>Verilerimin, Aydınlatma Metni'nde belirtilen yurt dışındaki sunucularda (Supabase) saklanmasına açık rıza veriyorum.</span></label>
+        <label><input type="checkbox" id="f-kvkk"><span><a href="kosullar.html" target="_blank" rel="noopener">Kullanım Koşulları</a>'nı kabul ediyorum ve <a href="gizlilik.html" target="_blank" rel="noopener">KVKK Aydınlatma ve Sorumluluk Metni</a>'ni okudum.</span></label>
+        <label><input type="checkbox" id="f-yurtdisi"><span>Verilerimin, Aydınlatma Metni'nde belirtilen yurt dışındaki teknik altyapı sunucularında (ör. Supabase, GitHub) saklanmasına ve işlenmesine açık rıza veriyorum.</span></label>
         <small>18 yaşından küçüksen bu onayları velinin bilgisiyle ver.</small>
       </div>
       <button class="btn btn-primary" id="auth-submit" type="submit">Giriş Yap</button>
@@ -3282,7 +3282,7 @@ var ORNEK_GONDERILER = true;  // Ayşe, Mehmet ve Elif'in örnek gönderileri ak
       '<div class="field"><label for="sh-kaynak-tur">Fotoğraf ve videolar kime ait?</label><select id="sh-kaynak-tur">' +
         '<option value="Kendi çekimim">Kendi çekimim</option><option value="izin">Başkasının çekimi (izin aldım)</option><option value="acik">Açık lisanslı kaynak (ör. Wikimedia Commons)</option></select></div>' +
       '<div class="field" id="sh-kaynak-wrap" hidden><label for="sh-kaynak">Kaynak / fotoğrafı çeken / lisans</label><input id="sh-kaynak" maxlength="150" placeholder="Örn. Ayşe Yılmaz ya da Wikimedia Commons, CC BY-SA 4.0"></div>' +
-      '<label class="hak-onay"><input type="checkbox" id="sh-hak"><span>Paylaştığım fotoğraf, video ve metinlerin bana ait olduğunu ya da kullanma hakkım olduğunu; başkalarının telif ve kişilik haklarına saygı gösterdiğimi onaylıyorum. <a href="kosullar.html" target="_blank" rel="noopener">Kullanım koşulları</a></span></label>' +
+      '<label class="hak-onay"><input type="checkbox" id="sh-hak"><span>Kültürİz projesine girdiğim fotoğraf, video, konum verisi ve açıklamaların hukuka uygun olduğunu; üçüncü kişilerin kişisel verilerini, özel hayatını, telif veya kişilik haklarını ihlal etmediğini; kaynak seçimimi gerçeğe uygun yaptığımı ve paylaştığım içerik/verilerden doğabilecek tüm hukuki, idari ve cezai sorumluluğun yalnızca bana ait olduğunu, proje ekibi ve yöneticilerinin hiçbir sorumluluğunun bulunmadığını kabul eder ve <a href="gizlilik.html" target="_blank" rel="noopener">KVKK Aydınlatma ve Sorumluluk Metni</a> ile <a href="kosullar.html" target="_blank" rel="noopener">Kullanım Koşulları</a>\'nı okuduğumu onaylarım.</span></label>' +
       '</div></section>' +
       '<div class="share-foot page-pad"><p class="form-error" id="sh-err" role="alert" hidden></p><button class="btn btn-primary" id="sh-submit" type="submit"' + (USER.yasakli && !(ep && USER.rol === "admin") ? ' disabled' : '') + '>' + (ep ? "Kaydet" : "Paylaş") + '</button></div></form>';
     if (ep) {
@@ -3430,7 +3430,7 @@ var ORNEK_GONDERILER = true;  // Ayşe, Mehmet ve Elif'in örnek gönderileri ak
     if (!shPoint) { $("sh-map").scrollIntoView({ block: "center", behavior: "smooth" }); return shErr("Haritada konum seç."); }
     var kTur = $("sh-kaynak-tur").value, kNot = sansurle($("sh-kaynak").value.trim());
     if (kTur !== "Kendi çekimim" && kNot.length < 2) { $("sh-kaynak").focus(); return shErr("Fotoğrafın kaynağını ya da çekenin adını yaz."); }
-    if (!$("sh-hak").checked) { $("sh-hak").focus(); return shErr("Paylaşmadan önce içeriğin sana ait olduğunu ya da kullanma hakkın olduğunu onaylamalısın."); }
+    if (!$("sh-hak").checked) { $("sh-hak").focus(); return shErr("Paylaşmadan önce sorumluluk beyanını onaylamalısın."); }
     var kaynak = kTur === "Kendi çekimim" ? "Kendi çekimim" : (kTur === "izin" ? "İzinli: " : "Kaynak: ") + kNot.slice(0, 150);
     shErr(""); btn.disabled = true; btn.textContent = editPost ? "Kaydediliyor…" : "Paylaşılıyor…";
     var tur = picks.map(function (p) { return p.tur; });

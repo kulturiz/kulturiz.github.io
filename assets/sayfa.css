@@ -25,3 +25,25 @@ button:disabled { opacity: .5; }
 .durum.tamam { color: #2e8b57; }
 table { width: 100%; border-collapse: collapse; font-size: .88rem; }
 td, th { text-align: left; padding: 6px 4px; border-bottom: 1px solid var(--line); vertical-align: top; }
+
+/* KVKK metni */
+.ust-bilgi { background: color-mix(in srgb, var(--accent) 9%, var(--surface)); border: 1px solid color-mix(in srgb, var(--accent) 30%, var(--line)); border-radius: 14px; padding: 14px 18px; margin-top: 16px; }
+.ust-bilgi h2 { margin: 0 0 6px; font-size: 1rem; }
+.ust-bilgi p { margin: 0; font-size: .92rem; }
+.icindekiler { margin-top: 14px; padding: 12px 18px; }
+.icindekiler h2 { margin: 6px 0 4px; font-size: .78rem; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); }
+.icindekiler ol { margin: 0; padding-left: 20px; font-size: .92rem; }
+.icindekiler a { text-decoration: none; }
+.bolum h2 { display: flex; gap: 10px; align-items: baseline; }
+.bolum h2 .no { flex: none; display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--accent); color: #fff; font-size: .85rem; }
+.bolum h3 { font-size: .95rem; margin: 16px 0 4px; color: var(--accent); }
+.madde { margin: 8px 0; }
+.madde b { color: var(--fg); }
+.uyari-kutu { border-left: 4px solid var(--like); background: color-mix(in srgb, var(--like) 7%, var(--surface)); border-radius: 0 12px 12px 0; padding: 10px 14px; margin: 10px 0; }
+.uyari-kutu strong { display: block; color: var(--like); margin-bottom: 4px; }
+.haklar { list-style: none; padding: 0; margin: 8px 0; display: grid; gap: 6px; }
+.haklar li { display: flex; gap: 10px; align-items: flex-start; padding: 8px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--bg); margin: 0; }
+.haklar li::before { content: "✓"; flex: none; font-weight: 700; color: var(--accent); }
+.onay-ornek { display: flex; gap: 12px; align-items: flex-start; padding: 14px; border: 1.5px dashed var(--accent); border-radius: 12px; background: var(--bg); font-size: .92rem; }
+.onay-ornek .kutu { flex: none; width: 20px; height: 20px; border: 2px solid var(--accent); border-radius: 5px; margin-top: 2px; }
+.yukari { display: inline-block; margin-top: 8px; font-size: .82rem; }
