@@ -929,8 +929,18 @@ body.in-app::before { content: ""; position: fixed; inset: 0 0 auto; height: env
 .pasaport { margin-top: 8px; }
 .pasaport-map { height: 220px; border-radius: 14px; overflow: hidden; border: 1px solid var(--line); margin-bottom: 12px; }
 .rozetler { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 8px; }
-.rozetler li { display: grid; gap: 2px; padding: 10px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); opacity: .55; filter: grayscale(1); }
-.rozetler li.tamam { opacity: 1; filter: none; border-color: color-mix(in srgb, var(--accent) 40%, var(--line)); }
+.rozetler li { display: grid; gap: 4px; padding: 10px; border: 1.5px solid var(--line); border-radius: 12px; background: var(--surface); }
+.rozetler li.sv0 .rz-ikon { filter: grayscale(1); opacity: .45; }
+.rozetler li.sv0 strong { color: var(--muted); }
+.rozetler li.sv1 { border-color: #c08a5a; }
+.rozetler li.sv2 { border-color: #9aa7b4; }
+.rozetler li.sv3 { border-color: #d4a72c; background: color-mix(in srgb, #d4a72c 9%, var(--surface)); }
+.rz-ust { display: flex; justify-content: space-between; align-items: center; }
+.rz-madalya { font-size: 1.15rem; }
+.rozetler strong em { font-style: normal; font-weight: 600; font-size: .72rem; color: var(--muted); }
+.rz-bar { height: 5px; border-radius: 99px; background: var(--line); overflow: hidden; }
+.rz-bar i { display: block; height: 100%; background: var(--accent); border-radius: inherit; }
+.rozetler li.sv3 .rz-bar i { background: #d4a72c; }
 .rz-ikon { font-size: 1.5rem; line-height: 1.2; }
 .rozetler strong { font-size: .88rem; }
 .rozetler small { color: var(--muted); font-size: .72rem; line-height: 1.3; }
@@ -3980,34 +3990,70 @@ var ORNEK_GONDERILER = true;  // Ayşe, Mehmet ve Elif'in örnek gönderileri ak
     SEHIRLER.forEach(function (x) { if (x.tur !== "il" || !IL_BOLGE[x.ad]) return; var d = km(c, x.koordinat); if (d < bd) { bd = d; best = x.ad; } });
     return best ? IL_BOLGE[best] : null;
   }
+  // Rozetler: her biri 3 seviyeli (Bronz, Gümüş, Altın). Aynı yerin tekrar paylaşılması sayılmaz; yalnızca farklı mekânlar sayılır.
+  function enYakin(c, tur) {
+    var best = null, bd = 1e9;
+    SEHIRLER.forEach(function (x) { if (x.tur !== tur) return; var d = km(c, x.koordinat); if (d < bd) { bd = d; best = x; } });
+    return best;
+  }
+  function farkliMekanlar(posts) {
+    // Aynı ada sahip ya da birbirine 500 metreden yakın gönderiler tek mekân sayılır.
+    var list = [];
+    posts.forEach(function (p) {
+      if (!p.koordinat) return;
+      var ayni = list.some(function (q) { return norm(q.yer) === norm(p.yer) || km(q.koordinat, p.koordinat) < 0.5; });
+      if (!ayni) list.push(p);
+    });
+    return list;
+  }
+  var SEVIYE = ["Bronz", "Gümüş", "Altın"], MADALYA = ["🥉", "🥈", "🥇"];
   function rozetler(posts, kendi) {
-    function say(f) { return posts.filter(f).length; }
-    var bolgeler = {}; posts.forEach(function (p) { var b = bolgeOf(p.koordinat); if (b) bolgeler[b] = true; });
-    var nb = Object.keys(bolgeler).length, begeni = posts.reduce(function (s, p) { return s + likeCount(p); }, 0);
+    var mekan = farkliMekanlar(posts);
+    function say(f) { return mekan.filter(f).length; }
+    var bolgeler = {}, iller = {}, ulkeler = {};
+    mekan.forEach(function (p) {
+      var b = bolgeOf(p.koordinat); if (b) bolgeler[b] = true;
+      if (trIcinde(p.koordinat)) { var il = enYakin(p.koordinat, "il"); if (il) iller[il.ad] = true; }
+      else { var sh = enYakin(p.koordinat, "sehir"); if (sh && sh.ust) ulkeler[sh.ust.split(",").pop().trim()] = true; }
+    });
+    // Başkalarından gelen beğeniler (kişinin kendi beğenisi sayılmaz)
+    var begeni = posts.reduce(function (t, p) { return t + Math.max(0, likeCount(p) - (p.kendi && ST.liked[p.id] ? 1 : 0)); }, 0);
     var list = [
-      ["🥾", "İlk Adım", "İlk gönderini paylaş", posts.length, 1],
-      ["🧭", "Gezgin", "5 yer paylaş", posts.length, 5],
-      ["🗺️", "Kâşif", "15 yer paylaş", posts.length, 15],
-      ["🏛️", "Antik Kentler", "3 antik kent paylaş", say(function (p) { return p.kategori === "Antik kent"; }), 3],
-      ["🕌", "Kutsal Yapılar", "3 cami, türbe ya da dini yapı paylaş", say(function (p) { return /Cami|Türbe|Kümbet/.test(p.kategori || ""); }), 3],
-      ["🏰", "Kale Bekçisi", "3 kale ya da kule paylaş", say(function (p) { return p.kategori === "Kale ve kule"; }), 3],
-      ["🐫", "İpek Yolu", "2 han ya da kervansaray paylaş", say(function (p) { return p.kategori === "Han" || p.kategori === "Kervansaray"; }), 2],
-      ["⛰️", "Doğa Dostu", "2 doğal oluşum paylaş", say(function (p) { return p.kategori === "Doğal oluşum"; }), 2],
-      ["🧩", "Dört Bölge", "Türkiye'nin 4 bölgesinden paylaş", nb, 4],
-      ["🇹🇷", "Yedi Bölge", "7 bölgenin hepsinden paylaş", nb, 7],
-      ["✈️", "Sınır Ötesi", "Yurt dışından bir yer paylaş", say(function (p) { return !trIcinde(p.koordinat); }), 1],
-      ["❤️", "Sevilen", "Gönderilerin toplam 25 beğeni alsın", begeni, 25]
+      ["🧭", "Gezgin", "farklı mekân paylaş", mekan.length, [10, 30, 75]],
+      ["🏛️", "Antik Kentler", "farklı antik kent paylaş", say(function (p) { return p.kategori === "Antik kent"; }), [3, 8, 20]],
+      ["🕌", "Kutsal Yapılar", "farklı cami, türbe ya da kümbet paylaş", say(function (p) { return /Cami|Türbe|Kümbet/.test(p.kategori || ""); }), [5, 15, 35]],
+      ["🏰", "Kale Bekçisi", "farklı kale ya da kule paylaş", say(function (p) { return p.kategori === "Kale ve kule"; }), [3, 8, 20]],
+      ["🐫", "İpek Yolu", "farklı han ya da kervansaray paylaş", say(function (p) { return p.kategori === "Han" || p.kategori === "Kervansaray"; }), [3, 7, 15]],
+      ["🖼️", "Müze Kurdu", "farklı müze paylaş", say(function (p) { return p.kategori === "Müze"; }), [3, 10, 25]],
+      ["⛰️", "Doğa Dostu", "farklı doğal oluşum paylaş", say(function (p) { return p.kategori === "Doğal oluşum"; }), [3, 8, 20]],
+      ["🏙️", "Şehir Şehir", "farklı ilden paylaş", Object.keys(iller).length, [5, 20, 50]],
+      ["🇹🇷", "Yedi Bölge", "farklı bölgeden paylaş", Object.keys(bolgeler).length, [3, 5, 7]],
+      ["✈️", "Sınır Ötesi", "farklı ülkeden paylaş", Object.keys(ulkeler).length, [1, 3, 8]],
+      ["❤️", "Sevilen", "başkalarından beğeni al", begeni, [50, 250, 1000]]
     ];
-    if (kendi) list.push(["🎯", "Haritada Bul Ustası", "Haritada Bul'da 3.500 puan yap", Math.max(gmRekor("turkiye"), gmRekor("dunya")), 3500]);
-    return list.map(function (r) { return { ikon: r[0], ad: r[1], kosul: r[2], deger: r[3], hedef: r[4], tamam: r[3] >= r[4] }; });
+    if (kendi) {
+      list.push(["🎯", "Haritada Bul Ustası", "Haritada Bul'da puan yap", Math.max(gmRekor("turkiye"), gmRekor("dunya")), [3500, 4200, 4700]]);
+      var yr = 0; YR_KATLAR.forEach(function (k) { yr = Math.max(yr, yrRekor(k)); });
+      list.push(["📜", "Tarih Profesörü", "Tarih Yarışması'nda puan yap", yr, [1000, 1250, 1400]]);
+    }
+    return list.map(function (r) {
+      var esik = r[4], seviye = esik.filter(function (e) { return r[3] >= e; }).length, hedef = esik[Math.min(seviye, 2)];
+      return { ikon: r[0], ad: r[1], kosul: r[2], deger: r[3], esik: esik, seviye: seviye, hedef: hedef, tamam: seviye > 0 };
+    });
   }
   function pasaportHTML(posts, kendi) {
-    var rz = rozetler(posts, kendi), kazanilan = rz.filter(function (r) { return r.tamam; }).length;
-    return '<section class="pasaport"><div class="sub-head"><h2>Gezgin pasaportu</h2><span>' + kazanilan + '/' + rz.length + ' rozet</span></div>' +
+    var rz = rozetler(posts, kendi), toplam = rz.length * 3, kazanilan = rz.reduce(function (t, r) { return t + r.seviye; }, 0);
+    return '<section class="pasaport"><div class="sub-head"><h2>Gezgin pasaportu</h2><span>' + kazanilan + '/' + toplam + ' seviye</span></div>' +
       (posts.length ? '<div class="pasaport-map" id="pasaport-map"></div>' : '') +
       '<ul class="rozetler">' + rz.map(function (r) {
-        return '<li class="' + (r.tamam ? 'tamam' : '') + '" title="' + esc(r.kosul) + '"><span class="rz-ikon" aria-hidden="true">' + r.ikon + '</span><strong>' + esc(r.ad) + '</strong>' +
-          '<small>' + (r.tamam ? 'Kazanıldı' : esc(r.kosul) + ' · ' + Math.min(r.deger, r.hedef).toLocaleString("tr-TR") + '/' + r.hedef.toLocaleString("tr-TR")) + '</small></li>';
+        var sayi = function (n) { return n.toLocaleString("tr-TR"); };
+        var durum = r.seviye === 3 ? 'Altın seviye tamamlandı'
+          : sayi(Math.min(r.deger, r.hedef)) + '/' + sayi(r.hedef) + ' ' + esc(r.kosul) + (r.seviye ? ' (' + SEVIYE[r.seviye] + ' için)' : ' (Bronz için)');
+        return '<li class="sv' + r.seviye + '" title="Bronz ' + sayi(r.esik[0]) + ' · Gümüş ' + sayi(r.esik[1]) + ' · Altın ' + sayi(r.esik[2]) + '">' +
+          '<span class="rz-ust"><span class="rz-ikon" aria-hidden="true">' + r.ikon + '</span>' + (r.seviye ? '<span class="rz-madalya" aria-label="' + SEVIYE[r.seviye - 1] + '">' + MADALYA[r.seviye - 1] + '</span>' : '') + '</span>' +
+          '<strong>' + esc(r.ad) + (r.seviye ? ' <em>' + SEVIYE[r.seviye - 1] + '</em>' : '') + '</strong>' +
+          '<span class="rz-bar"><i style="width:' + Math.round(Math.min(1, r.deger / r.hedef) * 100) + '%"></i></span>' +
+          '<small>' + durum + '</small></li>';
       }).join("") + '</ul></section>';
   }
   function pasaportHaritasi(posts) {
