@@ -26,16 +26,17 @@ Site adresi: https://kulturiz.github.io
 
 | Bileşen | Lisans |
 |---|---|
-| Leaflet 1.9.4 (harita kütüphanesi) | BSD 2-Clause |
-| supabase-js 2 (üyelik ve veritabanı istemcisi) | MIT |
-| Figtree, Montserrat, Young Serif yazı tipleri | SIL Open Font License 1.1 |
+| Leaflet 1.9.4 (harita kütüphanesi, sitenin içinde barındırılır) | BSD 2-Clause |
+| supabase-js 2.57.4 (üyelik ve veritabanı istemcisi, sitenin içinde barındırılır) | MIT |
+| Figtree, Montserrat, Young Serif yazı tipleri (sitenin içinde barındırılır) | SIL Open Font License 1.1 |
 | Fiziki dünya haritası (NASA Blue Marble, three-globe paketinden) | Kamu malı / MIT |
 | Kıyı çizgileri (Natural Earth) | Kamu malı |
 | Sokak haritası (OpenStreetMap) | ODbL, atıf haritada gösterilir |
-| Esri World Physical Map ve World Imagery | Esri koşulları, atıf haritada gösterilir |
+| Haritada Bul uydu görüntüsü: Sentinel-2 cloudless 2016 (EOX) | CC BY 4.0, atıf haritada gösterilir |
+| Tahmin sonrası yer adları (CARTO, OpenStreetMap verisi) | ODbL / CARTO atıf koşulları, atıf haritada gösterilir |
 | Örnek gönderi ve oyun fotoğrafları (Wikimedia Commons, ~200 eser) | CC BY, CC BY-SA, CC0, kamu malı; her biri eser sahibiyle listelenir |
 
-Tüm liste sitedeki **Kaynaklar ve Lisanslar** sayfasındadır (`lisanslar.html`). Filigranlı ya da telifli üçüncü kişi görseli kullanılmamıştır.
+Tüm liste, lisans metinlerinin bağlantılarıyla birlikte sitedeki **Kaynaklar ve Lisanslar** sayfasındadır (`lisanslar.html`). Yazı tipleri ve kütüphaneler dış sunuculardan (Google, CDN) değil sitenin kendi içinden yüklenir; böylece ziyaretçilerin IP adresi üçüncü taraflara aktarılmaz (KVKK). Filigranlı ya da telifli üçüncü kişi görseli kullanılmamıştır.
 
 ## 3. Kültürel miras ve kaynak gösterimi
 
@@ -47,7 +48,7 @@ Tüm liste sitedeki **Kaynaklar ve Lisanslar** sayfasındadır (`lisanslar.html`
   - başkasının çekimi (izinli; çekenin adı yazılır);
   - açık lisanslı kaynak (kaynak ve lisans yazılır).
 - Seçilen kaynak gönderinin altında herkese gösterilir.
-- Örnek gönderilerde her fotoğraf ve videonun Wikimedia Commons eser sahibi ve lisansı gönderinin altında listelenir.
+- Örnek gönderiler akışta "Örnek gönderi" etiketiyle gösterilir; fotoğrafçının adı akışta, tüm eser sahipleri ve lisans bağlantıları gönderinin altında görünür. Böylece fotoğraflar örnek hesaba aitmiş gibi gösterilmez (CC BY atıf koşulu).
 - Kullanım Koşulları müze içi sergiler, özel koleksiyonlar ve fotoğraf çekiminin yasak olduğu alanlar konusunda kullanıcıyı uyarır.
 
 ## 4. Kullanıcı içerikleri (UGC)
@@ -80,7 +81,7 @@ Kayıt ekranında bu koşullara bağlantı verilir.
 - Sitede hiçbir müzik dosyası barındırılmaz. Ayarlar'daki gizli sürpriz şarkısı YouTube'un resmî gömme oynatıcısıyla YouTube üzerinden çalar.
 - Kullanım Koşulları telifli müzik içeren video paylaşımını yasaklar.
 - Videolar en fazla 15 MB ve 1 dakika olabilir.
-- Bütün harita katmanlarında sağlayıcının atfı (attribution) harita üzerinde gösterilir. Google Haritalar yalnızca resmî gömme bağlantısıyla kullanılır.
+- Bütün harita katmanları açık lisanslıdır ve sağlayıcının atfı (attribution) harita üzerinde gösterilir. Google Haritalar yalnızca resmî gömme bağlantısıyla kullanılır.
 
 ## 6. Kod ve altyapı
 
