@@ -768,6 +768,11 @@ a { color: var(--accent); }
 .wordmark { margin: 0; font-family: var(--font-display); font-weight: 400; font-size: clamp(2.7rem, 13vw, 3.8rem); line-height: 1; letter-spacing: -.01em; text-shadow: 0 2px 20px rgba(0,0,0,.5); }
 .tagline { margin: 12px 0 0; font-size: 1.02rem; opacity: .92; text-shadow: 0 1px 10px rgba(0,0,0,.6); }
 .login-actions { display: grid; gap: 12px; width: min(100%, 300px); }
+.login-yukleniyor { display: none; align-items: center; gap: 10px; margin: 0; font-weight: 600; text-shadow: 0 1px 8px rgba(0,0,0,.6); }
+.login.aciliyor .login-yukleniyor { display: flex; }
+.login.aciliyor .login-actions, .login.aciliyor .tagline { display: none; }
+.donen { width: 20px; height: 20px; border-radius: 50%; border: 3px solid rgba(255,255,255,.35); border-top-color: #fff; animation: don .8s linear infinite; }
+@keyframes don { to { transform: rotate(360deg); } }
 .login-kvkk { justify-self: center; margin-top: 2px; display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 12px; max-width: 320px; }
 .login-kvkk a { color: rgba(255,255,255,.88); font-size: .78rem; text-decoration: underline; text-underline-offset: 3px; text-shadow: 0 1px 6px rgba(0,0,0,.5); }
 .login-kvkk a:hover { color: #fff; }
@@ -1520,6 +1525,7 @@ img.ev-ic { width: 18px; height: 18px; vertical-align: -4px; margin-right: 4px; 
       <h1 class="wordmark brand">Kültür<b>İZ</b></h1>
       <p class="tagline">Gezdiğin tarihi yerleri paylaş.</p>
     </div>
+    <p class="login-yukleniyor" aria-live="polite"><span class="donen" aria-hidden="true"></span>Giriş yapılıyor…</p>
     <div class="login-actions">
       <button class="btn btn-light" id="btn-signup" type="button">Kayıt Ol</button>
       <button class="btn btn-outline" id="btn-signin" type="button">Giriş Yap</button>
@@ -1606,7 +1612,7 @@ img.ev-ic { width: 18px; height: 18px; vertical-align: -4px; margin-right: 4px; 
         </div>
       </div>
       <button type="button" class="link-btn forgot" id="btn-forgot">Şifremi unuttum</button>
-      <button type="button" class="link-btn forgot" id="btn-resend" hidden>Kodu tekrar gönder</button>
+      <button type="button" class="link-btn forgot" id="btn-resend" hidden>Doğrulama e-postasını tekrar gönder</button>
       <p class="form-error" id="auth-error" role="alert" hidden></p>
       <p class="form-info" id="auth-info" role="status" hidden></p>
       <div class="kvkk-onay" id="auth-kvkk" hidden>
@@ -1912,12 +1918,16 @@ var ORNEK_GONDERILER = true;  // Ayşe, Mehmet ve Elif'in örnek gönderileri ak
             if (ev === "TOKEN_REFRESHED" || ev === "USER_UPDATED") return;
             if (!session) { current = null; return setTimeout(function () { cb(null); }, 0); }
             if (current && current.uid === session.user.id && ev === "SIGNED_IN") return;
-            setTimeout(function () {
+            // Bağlantı anlık koparsa kullanıcıyı giriş ekranına atmak yerine birkaç kez yeniden dene.
+            (function dene(n) {
               erisim().then(function (d) {
                 if (d.engelli) { current = null; return cb({ engel: d.neden || "hesap" }); }
                 return toUser(session).then(function (u) { current = u; cb(u); });
-              }).catch(function () { cb(null); });
-            }, 0);
+              }).catch(function () {
+                if (n < 4) setTimeout(function () { dene(n + 1); }, 1500 * (n + 1));
+                else { cb(null); toast("Sunucuya bağlanılamadı. İnternet bağlantını kontrol edip sayfayı yenile."); }
+              });
+            })(0);
           });
         }).catch(function () { cb(null); toast("Sunucuya bağlanılamadı. İnternet bağlantını kontrol et."); });
       },
@@ -2487,6 +2497,7 @@ var ORNEK_GONDERILER = true;  // Ayşe, Mehmet ve Elif'in örnek gönderileri ak
   $("engel-cikis").addEventListener("click", function () { Veri.signOut(); });
   function showLogin() {
     if (engelNeden === "ip") return showBan("ip");
+    $("login").classList.remove("aciliyor");
     document.body.classList.remove("in-app");
     $("engel").hidden = true; $("app").hidden = true; $("login").hidden = false;
   }
@@ -2503,15 +2514,15 @@ var ORNEK_GONDERILER = true;  // Ayşe, Mehmet ve Elif'in örnek gönderileri ak
     var up = m === "signup", si = m === "signin", np = m === "newpass", code = m === "code", birth = m === "birth";
     if (email) pendingEmail = email;
     var eksik = birth ? eksikBilgiler() : {};
-    var show = { "f-name-wrap": up, "f-okul-wrap": up || !!eksik.okul, "f-birth-wrap": up || !!eksik.dogum, "f-email-wrap": up || si, "f-pass-wrap": up || si || np, "f-code-wrap": code,
+    var show = { "f-name-wrap": up, "f-okul-wrap": up || !!eksik.okul, "f-birth-wrap": up || !!eksik.dogum, "f-email-wrap": up || si, "f-pass-wrap": up || si || np, "f-code-wrap": false,
       "btn-forgot": si, "btn-resend": code, "auth-kvkk": up, "auth-switch": up || si || code || birth, "auth-close": !birth };
     Object.keys(show).forEach(function (id) { $(id).hidden = !show[id]; });
     $("auth-title").textContent = up ? "Kayıt Ol" : si ? "Giriş Yap" : np ? "Yeni şifre" : code ? "E-postanı doğrula" : "Eksik bilgiler";
     $("auth-lead").textContent = np ? "Hesabın için yeni bir şifre belirle." :
-      code ? pendingEmail + " adresine bir doğrulama e-postası gönderdik. E-postadaki bağlantıya tıkla ya da e-postada kod varsa buraya yaz. Gelmediyse gereksiz (spam) klasörüne bak." :
+      code ? pendingEmail + " adresine bir doğrulama e-postası gönderdik. E-postadaki doğrulama bağlantısına (\"Confirm your mail\") bas; hesabın doğrulanır ve Kültürİz'e kendiliğinden girersin. E-posta gelmediyse gereksiz (spam) klasörüne bak." :
       birth ? "Devam etmek için aşağıdaki bilgileri tamamla. Bu bilgileri yalnızca sen ve yönetici görebilir." : "";
     $("auth-lead").hidden = !$("auth-lead").textContent;
-    $("auth-submit").textContent = up ? "Kayıt Ol" : si ? "Giriş Yap" : np ? "Şifreyi güncelle" : code ? "Doğrula" : "Kaydet";
+    $("auth-submit").textContent = up ? "Kayıt Ol" : si ? "Giriş Yap" : np ? "Şifreyi güncelle" : code ? "Doğruladım, giriş yap" : "Kaydet";
     $("f-pass").setAttribute("autocomplete", up || np ? "new-password" : "current-password");
     $("f-pass").placeholder = up || np ? "En az 8 karakter, harf ve rakam" : "";
     $("f-birth").max = isoDate(yasSiniri());
@@ -2570,10 +2581,10 @@ var ORNEK_GONDERILER = true;  // Ayşe, Mehmet ve Elif'in örnek gönderileri ak
       if (!sifreGuclu(npw)) return bad("f-pass", "Şifre en az 8 karakter olmalı ve harf ile rakam içermeli.");
       job = Veri.setPassword(npw).then(function () { kurtarma = false; $("auth").hidden = true; history.replaceState(null, "", location.pathname); toast("Şifren güncellendi. Artık yeni şifrenle giriş yapabilirsin."); });
     } else if (authMode === "code") {
-      var kod = $("f-code").value.trim();
-      if (kod.length < 6) return bad("f-code", "E-postadaki kodu yaz ya da e-postadaki bağlantıya tıkla.");
-      welcome = "E-postan doğrulandı.";
-      job = Veri.verifyCode(pendingEmail, kod).then(function () { $("auth").hidden = true; });
+      // Bağlantıya başka bir tarayıcıda/uygulamada basıldıysa burada şifreyle giriş yapılır.
+      var em = pendingEmail; openAuth("signin", em); $("f-email").value = em; $("f-pass").focus();
+      msg("", "E-postandaki bağlantıya bastıysan hesabın doğrulandı. Şifreni yazıp giriş yap.");
+      return;
     } else if (authMode === "birth") {
       var ek = eksikBilgiler(), bilgi = {};
       if (ek.okul) { var oo = okulDogrula(); if (!oo) return; bilgi = oo; }
@@ -2602,7 +2613,7 @@ var ORNEK_GONDERILER = true;  // Ayşe, Mehmet ve Elif'in örnek gönderileri ak
         .catch(function (err) {
           if (err && err.code === "tg/confirm") {
             welcome = "";
-            return Veri.resendCode(email).catch(function () {}).then(function () { resendUntil = Date.now() + 60000; openAuth("code", email); msg("", "Hesabın henüz doğrulanmadı. Yeni bir kod gönderdik."); });
+            return Veri.resendCode(email).catch(function () {}).then(function () { resendUntil = Date.now() + 60000; openAuth("code", email); msg("", "Hesabın henüz doğrulanmadı. Yeni bir doğrulama e-postası gönderdik; içindeki bağlantıya bas."); });
           }
           throw err;
         });
@@ -2612,8 +2623,8 @@ var ORNEK_GONDERILER = true;  // Ayşe, Mehmet ve Elif'in örnek gönderileri ak
   });
   $("btn-resend").addEventListener("click", function () {
     var kalan = Math.ceil((resendUntil - Date.now()) / 1000);
-    if (kalan > 0) return msg("", "Yeni kod için " + kalan + " saniye bekle.");
-    Veri.resendCode(pendingEmail).then(function () { resendUntil = Date.now() + 60000; msg("", "Yeni kod gönderildi."); }).catch(function (err) { msg(errText(err), ""); });
+    if (kalan > 0) return msg("", "Yeni e-posta için " + kalan + " saniye bekle.");
+    Veri.resendCode(pendingEmail).then(function () { resendUntil = Date.now() + 60000; msg("", "Doğrulama e-postası yeniden gönderildi. En yeni e-postadaki bağlantıya bas."); }).catch(function (err) { msg(errText(err), ""); });
   });
   $("btn-forgot").addEventListener("click", function () {
     var email = $("f-email").value.trim().toLowerCase();
@@ -4683,7 +4694,17 @@ var ORNEK_GONDERILER = true;  // Ayşe, Mehmet ve Elif'in örnek gönderileri ak
   function toast(m) { var t = $("toast"); t.textContent = m; t.hidden = false; clearTimeout(toastTimer); toastTimer = setTimeout(function () { t.hidden = true; }, 2600); }
 
   /* ===================== BAŞLAT ===================== */
+  // Daha önce giriş yapıldıysa giriş düğmeleri yerine "Giriş yapılıyor…" gösterilir; oturum açılınca doğrudan uygulamaya geçilir.
+  (function () {
+    var var_ = false;
+    try { for (var i = 0; i < localStorage.length; i++) { var k = localStorage.key(i); if (/^sb-.*-auth-token$/.test(k) || k === "tg_oturum") { var_ = true; break; } } } catch (e) {}
+    if (/access_token=|type=signup|type=recovery|type=magiclink/.test(location.hash)) var_ = true;
+    if (!var_) return;
+    $("login").classList.add("aciliyor");
+    setTimeout(function () { $("login").classList.remove("aciliyor"); }, 15000);
+  })();
   var welcome = "";
+  if (/type=signup/.test(location.hash)) welcome = "E-postan doğrulandı. Kültürİz'e hoş geldin!";
   applyTheme(store.get("tg_tema", "system"));
   var dataReady = Promise.all([getJSON("data/gonderiler.json"), getJSON("data/mekanlar.json").catch(function () { return []; }), getJSON("data/sehirler.json").catch(function () { return []; })])
     .then(function (r) { MEKANLAR = r[1]; SEHIRLER = r[2]; return r[0]; });
