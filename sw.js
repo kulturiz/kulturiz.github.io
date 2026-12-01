@@ -1,6 +1,6 @@
 // Kültürİz: ana ekrana eklenebilmesi, hızlı açılış ve internet yokken açılış sayfasının görünmesi için.
 // Sunucudaki veriler (Supabase) önbelleğe alınmaz; her zaman canlı gelir.
-var SURUM = "kulturiz-v2";
+var SURUM = "kulturiz-v3";
 var KABUK = ["./", "index.html", "manifest.webmanifest", "assets/logo-isaret.png", "assets/simge-192.png", "assets/giris-arka.jpg",
   "assets/lib/leaflet-1.9.4.js", "assets/lib/supabase-js-2.57.4.js", "assets/fonts/yazitipleri.css"];
 // Harita kareleri tarayıcının kendi önbelleğinde kalır (sunucuların önbellek kurallarına göre).

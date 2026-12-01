@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<!-- iPhone HEIC fotoğraflarını JPEG'e çeviren yalıtılmış yardımcı sayfa. heic2any kütüphanesi eval kullandığı için
+     ana sitenin sıkı güvenlik kurallarını gevşetmek yerine dönüştürme yalnızca bu küçük sayfada yapılır. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline' 'unsafe-eval' blob:; worker-src 'self' blob:; connect-src 'self' blob: data:">
+<title>HEIC</title>
+</head>
+<body>
+<script src="assets/lib/heic2any-0.0.4.min.js"></script>
+<script>
+window.addEventListener("message", function (e) {
+  if (e.origin !== location.origin || !e.data || e.data.tur !== "heic") return;
+  var no = e.data.no;
+  window.heic2any({ blob: e.data.blob, toType: "image/jpeg", quality: 0.9 }).then(function (b) {
+    parent.postMessage({ tur: "heic-sonuc", no: no, blob: Array.isArray(b) ? b[0] : b }, location.origin);
+  }).catch(function (err) {
+    parent.postMessage({ tur: "heic-sonuc", no: no, hata: String(err && err.message || err) }, location.origin);
+  });
+});
+parent.postMessage({ tur: "heic-hazir" }, location.origin);
+</script>
+</body>
+</html>

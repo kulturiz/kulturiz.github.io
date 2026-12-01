@@ -1,0 +1,5 @@
+TensorFlow.js 4.22.0
+Copyright Google LLC.
+Licensed under the Apache License, Version 2.0 (https://www.apache.org/licenses/LICENSE-2.0).
+
+DEĞİŞİKLİK NOTU (Apache 2.0 md. 4b): Kültürİz, sitenin içerik güvenlik politikası (CSP) eval kullanımına izin vermediği için bu dosyada üç küçük değişiklik yapmıştır: global nesneye erişimde Function("return this")() yerine globalThis, regeneratorRuntime atamasında Function(...) yerine globalThis ataması kullanılmış ve Node.js require denemesi kaldırılmıştır. Kütüphanenin işleyişi değişmemiştir.

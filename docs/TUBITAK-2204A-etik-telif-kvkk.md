@@ -67,6 +67,10 @@ Kayıt ekranında bu koşullara bağlantı verilir.
 
 **Telif / İçerik Kaldırma Bildirimi** (`telif.html`): Üye olmayan hak sahipleri de form doldurarak bildirim yapabilir. Bildirimleri yalnızca yönetici görür. Kötüye kullanıma karşı saatlik sınır vardır.
 
+**Otomatik içerik denetçisi:** Fotoğraflar ve video kareleri paylaşılmadan önce kullanıcının cihazında açık kaynaklı NSFWJS (MobileNetV2) modeliyle taranır; müstehcen/uygunsuz bulunanlar paylaşılamaz. Yönetici paneli açıldığında daha önce yüklenmiş fotoğraflar da taranır; şüpheli gönderiler silinmez, yönetici incelemesine kadar gizlenir. Görüntüler bu tarama için hiçbir üçüncü tarafa gönderilmez.
+
+**Video gizliliği:** Videolar yüklenmeden önce cihazda yeniden kodlanır (en uzun kenar 1280 px, ~14 MB); bu işlem videonun içindeki GPS konumu gibi gizli bilgileri de siler.
+
 **Moderasyon:**
 - **Şikâyet edilebilenler:** gönderi, yorum, mesaj ve kullanıcı. Şikâyet nedenlerinden biri "telif hakkı ihlali"dir.
 - **Otomatik gizleme:** 3 farklı üyenin şikâyet ettiği gönderi, yönetici inceleyene kadar otomatik olarak gizlenir.

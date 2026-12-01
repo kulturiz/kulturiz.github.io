@@ -1,6 +1,6 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob: https://*.supabase.co https://*.googleusercontent.com https://tile.openstreetmap.org https://server.arcgisonline.com; media-src 'self' data: blob: https://*.supabase.co; connect-src 'self' data: blob: https://*.supabase.co wss://*.supabase.co https://nominatim.openstreetmap.org; frame-src https://maps.google.com https://www.google.com https://www.youtube-nocookie.com https://www.youtube.com; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob: https://*.supabase.co https://*.googleusercontent.com https://tile.openstreetmap.org https://server.arcgisonline.com; media-src 'self' data: blob: https://*.supabase.co; connect-src 'self' data: blob: https://*.supabase.co wss://*.supabase.co https://nominatim.openstreetmap.org; frame-src 'self' https://maps.google.com https://www.google.com https://www.youtube-nocookie.com https://www.youtube.com; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>KültürİZ</title>
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -1118,6 +1118,7 @@ img.ev-ic { width: 18px; height: 18px; vertical-align: -4px; margin-right: 4px; 
 .anahtar input:checked { background: var(--accent); }
 .anahtar input:checked::after { transform: translateX(18px); }
 .danger-link { display: block; margin: 14px auto 0; border: 0; background: none; color: var(--muted); font-size: .85rem; text-decoration: underline; }
+.sifre-form { margin: 4px 0 8px; padding: 14px; border: 1px solid var(--line); border-radius: 12px; }
 .sil-onay { margin-top: 10px; padding: 14px; border: 1.5px solid color-mix(in srgb, var(--like) 40%, var(--line)); border-radius: 12px; display: grid; gap: 10px; }
 .sil-onay p { margin: 0; font-size: .88rem; }
 .sil-onay input { border: 1.5px solid var(--line); border-radius: 10px; padding: 10px 12px; background: var(--bg); color: var(--fg); font: inherit; }
@@ -1318,6 +1319,8 @@ img.ev-ic { width: 18px; height: 18px; vertical-align: -4px; margin-right: 4px; 
 .pick img, .pick video { width: 100%; height: 100%; object-fit: cover; display: block; }
 .pick .x { position: absolute; top: 4px; right: 4px; width: 26px; height: 26px; border-radius: 50%; border: 0; background: rgba(0,0,0,.65); color: #fff; display: grid; place-items: center; font-size: 15px; line-height: 1; }
 .pick .vid-tag { top: auto; bottom: 6px; left: 6px; }
+.hazir-durum { position: absolute; top: 6px; left: 6px; padding: 2px 7px; border-radius: 99px; background: rgba(0,0,0,.65); color: #fff; font-size: .68rem; font-weight: 700; }
+.hazir-durum:empty { display: none; }
 .add-tile { aspect-ratio: 1; border: 1.5px dashed var(--muted); border-radius: 10px; display: grid; place-content: center; text-align: center; gap: 2px; cursor: pointer; color: var(--fg); font-weight: 600; font-size: .9rem; background: var(--bg); }
 .add-tile small { color: var(--muted); font-weight: 500; font-size: .75rem; }
 .add-tile:hover { border-color: var(--accent); }
@@ -1532,7 +1535,7 @@ img.ev-ic { width: 18px; height: 18px; vertical-align: -4px; margin-right: 4px; 
       <nav class="login-kvkk" aria-label="Yasal bilgiler"><a href="gizlilik.html" target="_blank" rel="noopener">KVKK Metni</a><a href="kosullar.html" target="_blank" rel="noopener">Kullanım Koşulları</a><a href="telif.html" target="_blank" rel="noopener">Telif Bildirimi</a><a href="lisanslar.html" target="_blank" rel="noopener">Lisanslar</a></nav>
     </div>
   </div>
-  <div class="version">1.1.2</div>
+  <div class="version">1.6</div>
 </section>
 
 <!-- ================= UYGULAMA ================= -->
@@ -1616,7 +1619,7 @@ img.ev-ic { width: 18px; height: 18px; vertical-align: -4px; margin-right: 4px; 
       <p class="form-error" id="auth-error" role="alert" hidden></p>
       <p class="form-info" id="auth-info" role="status" hidden></p>
       <div class="kvkk-onay" id="auth-kvkk" hidden>
-        <label><input type="checkbox" id="f-kvkk"><span><a href="kosullar.html" target="_blank" rel="noopener">Kullanım Koşulları</a>'nı kabul ediyorum ve <a href="gizlilik.html" target="_blank" rel="noopener">KVKK Aydınlatma ve Sorumluluk Metni</a>'ni okudum.</span></label>
+        <label><input type="checkbox" id="f-kvkk"><span>Kültürİz projesine girdiğim fotoğraf, video, konum verisi ve açıklamaların hukuka uygun olduğunu; üçüncü kişilerin kişisel verilerini, özel hayatını, telif veya kişilik haklarını ihlal etmediğini; kaynak seçimimi gerçeğe uygun yaptığımı ve paylaştığım içerik/verilerden doğabilecek tüm hukuki, idari ve cezai sorumluluğun yalnızca bana ait olduğunu, proje ekibi ve yöneticilerinin hiçbir sorumluluğunun bulunmadığını kabul eder ve <a href="gizlilik.html" target="_blank" rel="noopener">KVKK Aydınlatma ve Sorumluluk Metni</a> ile <a href="kosullar.html" target="_blank" rel="noopener">Kullanım Koşulları</a>'nı okuduğumu onaylarım.</span></label>
         <label><input type="checkbox" id="f-yurtdisi"><span>Verilerimin, Aydınlatma Metni'nde belirtilen yurt dışındaki teknik altyapı sunucularında (ör. Supabase, GitHub) saklanmasına ve işlenmesine açık rıza veriyorum.</span></label>
         <small>18 yaşından küçüksen bu onayları velinin bilgisiyle ver.</small>
       </div>
@@ -1653,6 +1656,15 @@ img.ev-ic { width: 18px; height: 18px; vertical-align: -4px; margin-right: 4px; 
       <p class="set-label">Uygulama</p>
       <button class="set-row" type="button" id="set-yukle"><span><strong>Ana ekrana ekle</strong><small id="set-yukle-not">Kültürİz telefonunda uygulama gibi açılır.</small></span><span aria-hidden="true">›</span></button>
     </div>
+    <p class="set-label">Hesap</p>
+    <button class="set-row" type="button" id="set-sifre" aria-expanded="false"><span><strong>Şifremi değiştir</strong></span><span aria-hidden="true">›</span></button>
+    <form class="sifre-form form" id="sifre-form" hidden novalidate>
+      <div class="field"><label for="sf-eski">Şu anki şifren</label><input id="sf-eski" type="password" autocomplete="current-password"></div>
+      <div class="field"><label for="sf-yeni">Yeni şifre</label><input id="sf-yeni" type="password" autocomplete="new-password" placeholder="En az 8 karakter, harf ve rakam"></div>
+      <div class="field"><label for="sf-tekrar">Yeni şifre (tekrar)</label><input id="sf-tekrar" type="password" autocomplete="new-password"></div>
+      <p class="form-error" id="sf-hata" role="alert" hidden></p>
+      <button class="btn btn-primary" type="submit" id="sf-kaydet" style="margin:0">Şifreyi değiştir</button>
+    </form>
     <button class="danger" id="btn-logout" type="button">Çıkış Yap</button>
     <button class="danger-link" id="set-sil" type="button">Hesabımı sil</button>
     <div class="sil-onay" id="sil-onay" hidden>
@@ -1824,6 +1836,8 @@ var ORNEK_GONDERILER = true;  // Ayşe, Mehmet ve Elif'in örnek gönderileri ak
   ERR["tg/yas"] = "Kültürİz'i kullanmak için en az 13 yaşında olmalısın.";
   ERR["tg/kod"] = "Kod hatalı ya da süresi dolmuş. Kodu kontrol et ya da yeni kod iste.";
   ERR["tg/sikayet-var"] = "Bu gönderiyi zaten şikayet ettin.";
+  ERR["tg/eski-sifre"] = "Şu anki şifren yanlış.";
+  ERR["tg/video-destek"] = "Bu tarayıcı videoyu küçültemiyor. Chrome ya da Safari ile dene.";
   ERR["tg/ayni-sifre"] = "Yeni şifren eski şifrenden farklı olmalı.";
   ERR["tg/kurtarma-yok"] = "Şifre sıfırlama oturumu bulunamadı. Şifremi unuttum'dan yeni bağlantı iste ve e-postadaki bağlantıyı bu tarayıcıda aç.";
   ERR["tg/tarih-yok"] = "Yarışma sıralaması için yönetici veritabanı güncellemesini (güncelleme-11) çalıştırmalı.";
@@ -1973,6 +1987,12 @@ var ORNEK_GONDERILER = true;  // Ayşe, Mehmet ve Elif'in örnek gönderileri ak
       },
       reset: function (email) { return ready.then(function () { return sb.auth.resetPasswordForEmail(email, { redirectTo: here() }); }).then(chk); },
       setPassword: function (pw) { return ready.then(function () { return sb.auth.updateUser({ password: pw }); }).then(chk); },
+      // Şifre değiştirme: önce mevcut şifre doğrulanır, sonra yenisi kaydedilir.
+      changePassword: function (email, eski, yeni) {
+        return ready.then(function () { return sb.auth.signInWithPassword({ email: email, password: eski }); })
+          .then(function (r) { if (r.error) throw /invalid login/i.test(r.error.message || "") ? fail("tg/eski-sifre") : sbErr(r.error); })
+          .then(function () { return sb.auth.updateUser({ password: yeni }); }).then(chk);
+      },
       signOut: function () { return ready.then(function () { return sb.auth.signOut(); }); },
       updateProfile: function (d) {
         var up = (d.foto && d.foto.indexOf("data:") === 0) ? upload(current.uid + "/profil-" + Date.now() + ".jpg", dataUrlBlob(d.foto)) : Promise.resolve(d.foto);
@@ -2300,6 +2320,7 @@ var ORNEK_GONDERILER = true;  // Ayşe, Mehmet ve Elif'in örnek gönderileri ak
       google: function () { return Promise.reject(fail("tg/no-config")); },
       reset: function () { return Promise.reject(fail("tg/no-config-reset")); },
       setPassword: function () { return Promise.reject(fail("tg/no-config-reset")); },
+      changePassword: function () { return Promise.reject(fail("tg/no-config-reset")); },
       signOut: function () { store.del("tg_oturum"); emit(); return Promise.resolve(); },
       updateProfile: function (d) {
         var e = store.get("tg_oturum", null), all = users();
@@ -2604,7 +2625,7 @@ var ORNEK_GONDERILER = true;  // Ayşe, Mehmet ve Elif'in örnek gönderileri ak
       if (up && !yasUygun(birthV)) return bad("f-birth", "Kültürİz'i kullanmak için en az 13 yaşında olmalısın.");
       if (!EMAIL_RE.test(email)) return bad("f-email", "Geçerli bir e-posta adresi yaz.");
       if (up && !sifreGuclu(pw)) return bad("f-pass", "Şifre en az 8 karakter olmalı ve harf ile rakam içermeli.");
-      if (up && !$("f-kvkk").checked) return bad("f-kvkk", "Kayıt olmak için Kullanım Koşulları'nı kabul etmeli ve Aydınlatma Metni'ni okuduğunu onaylamalısın.");
+      if (up && !$("f-kvkk").checked) return bad("f-kvkk", "Kayıt olmak için KVKK sorumluluk beyanını onaylamalısın.");
       if (up && !$("f-yurtdisi").checked) return bad("f-yurtdisi", "Kayıt olmak için verilerinin saklanacağı sunucular için açık rıza vermelisin.");
       if (!up && !pw) return bad("f-pass", "Şifreni yaz.");
       welcome = up ? "Hesap oluşturuldu." : "Giriş yapıldı.";
@@ -3237,6 +3258,167 @@ var ORNEK_GONDERILER = true;  // Ayşe, Mehmet ve Elif'in örnek gönderileri ak
     if (Veri.mode === "cloud") return;
     var pr = store.get(profKey(), {}); if (pr.ad) USER.name = pr.ad; if (pr.foto) USER.photo = pr.foto; if (pr.foto === "") USER.photo = ""; USER.bio = pr.bio || ""; USER.ilgi = pr.ilgi || [];
   }
+  /* ===================== MEDYA HAZIRLAMA: HEIC, VİDEO KÜÇÜLTME, UYGUNSUZ İÇERİK DENETİMİ ===================== */
+  var kutuphaneler = {};
+  function kutuphane(src) { return kutuphaneler[src] || (kutuphaneler[src] = loadScript(src).catch(function (e) { delete kutuphaneler[src]; throw e; })); }
+  function heicMi(f) { return /image\/hei[cf]/i.test(f.type || "") || /\.(heic|heif)$/i.test(f.name || ""); }
+  // HEIC → JPEG dönüştürme, eval gerektirdiği için ayrı ve yalıtılmış bir yardımcı sayfada (heic.html) yapılır.
+  var heicCerceve = null, heicIstek = {}, heicNo = 0;
+  function heicIframe(blob) {
+    if (!heicCerceve) heicCerceve = new Promise(function (res, rej) {
+      var f = document.createElement("iframe"); f.src = "heic.html"; f.title = "HEIC dönüştürücü"; f.setAttribute("aria-hidden", "true");
+      f.style.cssText = "position:fixed;width:1px;height:1px;left:-10px;top:0;border:0;opacity:0";
+      var zaman = setTimeout(function () { heicCerceve = null; rej(new Error("Dönüştürücü yüklenemedi.")); }, 20000);
+      window.addEventListener("message", function (e) {
+        if (e.origin !== location.origin || !e.data) return;
+        if (e.data.tur === "heic-hazir") { clearTimeout(zaman); res(f.contentWindow); }
+        if (e.data.tur === "heic-sonuc" && heicIstek[e.data.no]) { var i = heicIstek[e.data.no]; delete heicIstek[e.data.no]; if (e.data.hata) i.rej(new Error(e.data.hata)); else i.res(e.data.blob); }
+      });
+      document.body.appendChild(f);
+    });
+    return heicCerceve.then(function (w) {
+      return new Promise(function (res, rej) { var no = ++heicNo; heicIstek[no] = { res: res, rej: rej }; w.postMessage({ tur: "heic", no: no, blob: blob }, location.origin); });
+    });
+  }
+  // iPhone HEIC fotoğrafları: tarayıcı açabiliyorsa olduğu gibi, açamıyorsa JPEG'e çevrilir.
+  function heicCevir(f) {
+    if (!heicMi(f)) return Promise.resolve(f);
+    return new Promise(function (res) {
+      var u = URL.createObjectURL(f), im = new Image();
+      im.onload = function () { URL.revokeObjectURL(u); res(f); };
+      im.onerror = function () { URL.revokeObjectURL(u); res(null); };
+      im.src = u;
+    }).then(function (dogal) {
+      if (dogal) return dogal;
+      return heicIframe(f).then(function (b) { b = Array.isArray(b) ? b[0] : b; try { return new File([b], (f.name || "foto").replace(/\.\w+$/, "") + ".jpg", { type: "image/jpeg" }); } catch (e) { b.name = "foto.jpg"; return b; } })
+        .catch(function () { throw new Error((f.name || "Fotoğraf") + " dönüştürülemedi. Fotoğraflar uygulamasından paylaşmayı ya da JPEG seçmeyi dene."); });
+    });
+  }
+
+  // Uygunsuz içerik denetçisi (nsfwjs, cihaz üzerinde çalışır; görüntü hiçbir sunucuya gönderilmez).
+  var denetciModel = null;
+  function denetci() {
+    return denetciModel || (denetciModel = kutuphane("assets/lib/tfjs-4.22.0.min.js")
+      .then(function () { return kutuphane("assets/lib/nsfwjs-4.4.0.min.js"); })
+      .then(function () { return kutuphane("assets/lib/nsfw-mobilenet_v2/model.min.js"); })
+      .then(function () { return kutuphane("assets/lib/nsfw-mobilenet_v2/group1-shard1of1.min.js"); })
+      .then(function () { if (window.tf && tf.enableProdMode) tf.enableProdMode(); return window.nsfwjs.load("MobileNetV2"); })
+      .catch(function (e) { denetciModel = null; throw e; }));
+  }
+  // Sonuç: { uygunsuz: true/false, neden }. Okul ortamı için sıkı eşikler kullanılır.
+  function denetle(el) {
+    return denetci().then(function (m) { return m.classify(el); }).then(function (sonuc) {
+      var o = {}; sonuc.forEach(function (r) { o[r.className] = r.probability; });
+      var acik = (o.Porn || 0) + (o.Hentai || 0);
+      if (acik >= 0.6) return { uygunsuz: true, neden: "müstehcen içerik" };
+      if ((o.Sexy || 0) >= 0.85) return { uygunsuz: true, neden: "uygunsuz (açık) görüntü" };
+      return { uygunsuz: false };
+    });
+  }
+  function resimDenetle(blob) {
+    return new Promise(function (res, rej) {
+      var u = URL.createObjectURL(blob), im = new Image();
+      im.onload = function () { denetle(im).then(function (r) { URL.revokeObjectURL(u); res(r); }, function (e) { URL.revokeObjectURL(u); rej(e); }); };
+      im.onerror = function () { URL.revokeObjectURL(u); res({ uygunsuz: false }); };
+      im.src = u;
+    });
+  }
+
+  // Video küçültme (WhatsApp gibi): en uzun kenar 1280 px, bit hızı süreye göre ayarlanır; hedef en fazla ~14 MB.
+  // Yeniden kodlama, videonun içindeki GPS konumu gibi gizli bilgileri de siler. Birkaç karesi denetçiden geçirilir.
+  var VIDEO_HEDEF = 14 * 1000 * 1000;
+  function videoKucult(file, ilerleme) {
+    return new Promise(function (res, rej) {
+      var MR = window.MediaRecorder, cv = document.createElement("canvas");
+      if (!MR || !cv.captureStream) return rej(new Error("tg/video-destek"));
+      var turler = ["video/mp4;codecs=avc1.42E01E,mp4a.40.2", "video/mp4;codecs=avc1", "video/mp4", "video/webm;codecs=vp9,opus", "video/webm;codecs=vp8,opus", "video/webm"];
+      var mime = turler.filter(function (t) { return MR.isTypeSupported && MR.isTypeSupported(t); })[0];
+      if (!mime) return rej(new Error("tg/video-destek"));
+      var v = document.createElement("video"), u = URL.createObjectURL(file), bitti = false, kareler = [], ac = null;
+      v.playsInline = true; v.setAttribute("playsinline", ""); v.preload = "auto"; v.src = u;
+      // Bazı tarayıcılar yalnızca sayfadaki videoların karelerini çözer: görünmez şekilde sayfaya eklenir.
+      v.style.cssText = "position:fixed;left:-10px;top:0;width:2px;height:2px;opacity:0;pointer-events:none";
+      document.body.appendChild(v);
+      function temizle() { try { v.pause(); } catch (e) {} v.remove(); URL.revokeObjectURL(u); if (ac) { try { ac.close(); } catch (e) {} } }
+      v.onerror = function () { temizle(); rej(new Error((file.name || "Video") + " açılamadı.")); };
+      v.onloadedmetadata = function () {
+        var sure = v.duration || 60, w = v.videoWidth || 1280, h = v.videoHeight || 720, k = Math.min(1, 1280 / Math.max(w, h));
+        cv.width = Math.round(w * k / 2) * 2; cv.height = Math.round(h * k / 2) * 2;
+        var ctx = cv.getContext("2d"), akis = cv.captureStream(30);
+        // Ses: hoparlöre verilmeden yalnızca kayda yönlendirilir.
+        try {
+          var AC = window.AudioContext || window.webkitAudioContext; ac = new AC();
+          var kaynak = ac.createMediaElementSource(v), hedef = ac.createMediaStreamDestination();
+          kaynak.connect(hedef); hedef.stream.getAudioTracks().forEach(function (t) { akis.addTrack(t); });
+        } catch (e) { v.muted = true; }
+        var toplamBit = VIDEO_HEDEF * 8 / sure * 0.9, vbit = Math.max(350000, Math.min(2500000, toplamBit - 96000));
+        var kayit = new MR(akis, { mimeType: mime, videoBitsPerSecond: Math.round(vbit), audioBitsPerSecond: 96000 }), parcalar = [];
+        kayit.ondataavailable = function (e) { if (e.data && e.data.size) parcalar.push(e.data); };
+        kayit.onstop = function () {
+          temizle();
+          var blob = new Blob(parcalar, { type: mime.split(";")[0] });
+          res({ blob: blob, kareler: kareler });
+        };
+        var orneklenecek = [0.15, 0.5, 0.85];
+        function ciz() {
+          if (bitti) return;
+          ctx.drawImage(v, 0, 0, cv.width, cv.height);
+          var oran = v.currentTime / sure;
+          ilerleme && ilerleme(Math.min(99, Math.round(oran * 100)));
+          if (orneklenecek.length && oran >= orneklenecek[0]) {
+            orneklenecek.shift();
+            var kk = document.createElement("canvas"); kk.width = 224; kk.height = Math.round(224 * cv.height / cv.width) || 224;
+            kk.getContext("2d").drawImage(cv, 0, 0, kk.width, kk.height); kareler.push(kk);
+          }
+          setTimeout(ciz, 33);
+        }
+        v.onended = function () { if (bitti) return; bitti = true; setTimeout(function () { kayit.stop(); }, 150); };
+        var bekleme = setTimeout(function () { if (!bitti) { bitti = true; kayit.stop(); } }, (sure * 2 + 20) * 1000);
+        kayit.start(1000); ciz();
+        var oynat = v.play();
+        if (oynat && oynat.catch) oynat.catch(function () { v.muted = true; v.play().catch(function () { clearTimeout(bekleme); bitti = true; try { kayit.stop(); } catch (e) {} temizle(); rej(new Error("Video işlenemedi. Sayfada kalıp tekrar dene.")); }); });
+      };
+    });
+  }
+  // Seçilen bir videoyu arka planda hazırlar (küçültür + denetler). Sonuç pk.hazir sözünde tutulur.
+  function videoHazirla(pk) {
+    pk.durum = "Hazırlanıyor %0";
+    pk.hazir = videoKucult(pk.file, function (y) { pk.durum = "Hazırlanıyor %" + y; var t = document.querySelector('[data-durum="' + pk.kimlik + '"]'); if (t) t.textContent = pk.durum; })
+      .then(function (r) {
+        if (r.blob.size > 15 * 1024 * 1024) throw new Error((pk.file.name || "Video") + " yeterince küçültülemedi. Daha kısa bir video seç.");
+        return Promise.all(r.kareler.map(function (k) { return denetle(k).catch(function () { return { uygunsuz: false }; }); })).then(function (sonuclar) {
+          var kotu = sonuclar.filter(function (x) { return x.uygunsuz; })[0];
+          if (kotu) throw new Error("Bu video " + kotu.neden + " içerdiği için paylaşılamaz. Hatalı olduğunu düşünüyorsan yöneticiye yaz.");
+          return r.blob;
+        });
+      }, function (e) {
+        // Tarayıcı video küçültmeyi desteklemiyorsa küçük videolar olduğu gibi yüklenir.
+        if (e && e.message === "tg/video-destek" && pk.file.size <= 15 * 1024 * 1024) return pk.file;
+        if (e && e.message === "tg/video-destek") throw new Error("Bu tarayıcı videoyu küçültemiyor. 15 MB'tan küçük bir video seç ya da Chrome/Safari ile dene.");
+        throw e;
+      });
+    pk.hazir.then(function () { pk.durum = "Hazır"; }, function (e) { pk.durum = "Hata"; pk.hata = e.message; })
+      .then(function () { var t = document.querySelector('[data-durum="' + pk.kimlik + '"]'); if (t) { t.textContent = pk.durum === "Hazır" ? "Hazır ✓" : "Hata"; } if (pk.hata) shErr(pk.hata); });
+    pk.hazir.catch(function () {});
+  }
+  // Paylaşmadan önce her dosyayı hazırla: fotoğraf → (HEIC ise çevir) → küçült → denetle; video → hazırlanmış hâli.
+  function medyaHazirla(list, durum) {
+    var sonuc = [], seq = Promise.resolve();
+    list.forEach(function (p, i) {
+      seq = seq.then(function () {
+        if (p.tur === "video") { durum("Video hazırlanıyor…"); return p.hazir.then(function (b) { sonuc.push(b); }); }
+        durum("Fotoğraf denetleniyor " + (i + 1) + "/" + list.length + "…");
+        return heicCevir(p.file).then(function (f) { return shrinkImage(f, 1440, false); }).then(function (b) {
+          return resimDenetle(b).catch(function () { return { uygunsuz: false }; }).then(function (r) {
+            if (r.uygunsuz) throw new Error((i + 1) + ". fotoğraf " + r.neden + " içerdiği için paylaşılamaz. Hatalı olduğunu düşünüyorsan yöneticiye yaz.");
+            sonuc.push(b);
+          });
+        });
+      });
+    });
+    return seq.then(function () { return sonuc; });
+  }
+
   function shrinkImage(file, max, square) {
     return new Promise(function (res, rej) {
       var img = new Image(), u = URL.createObjectURL(file);
@@ -3394,7 +3576,7 @@ var ORNEK_GONDERILER = true;  // Ayşe, Mehmet ve Elif'in örnek gönderileri ak
       return '<div class="pick">' + (m.tur === "video" ? '<video src="' + src + '#t=0.5" muted playsinline preload="metadata"></video><span class="vid-tag">' + ICON.play + 'Video</span>' : '<img src="' + src + '" alt="Mevcut fotoğraf ' + (i + 1) + '">') +
         '<button type="button" class="x" data-rm-m="' + i + '" aria-label="Kaldır">×</button></div>';
     }).join("") + picks.map(function (p, i) {
-      return '<div class="pick">' + (p.tur === "video" ? '<video src="' + p.url + '#t=0.5" muted playsinline preload="metadata"></video><span class="vid-tag">' + ICON.play + 'Video</span>' : '<img src="' + p.url + '" alt="Seçilen fotoğraf ' + (i + 1) + '">') +
+      return '<div class="pick">' + (p.tur === "video" ? '<video src="' + p.url + '#t=0.5" muted playsinline preload="metadata"></video><span class="vid-tag">' + ICON.play + 'Video</span><span class="hazir-durum" data-durum="' + p.kimlik + '">' + esc(p.durum === "Hazır" ? "Hazır ✓" : p.durum || "") + '</span>' : '<img src="' + p.url + '" alt="Seçilen fotoğraf ' + (i + 1) + '">') +
         '<button type="button" class="x" data-rm="' + i + '" aria-label="Kaldır">×</button></div>';
     }).join("") + (toplam < 7 && yeniEklenebilir ? '<div class="add-wrap"><button type="button" class="add-tile" id="sh-add" aria-haspopup="true" aria-expanded="false"><span>+ Ekle</span></button>' +
       '<div class="add-menu" id="sh-add-menu" hidden>' +
@@ -3413,10 +3595,11 @@ var ORNEK_GONDERILER = true;  // Ayşe, Mehmet ve Elif'in örnek gönderileri ak
       if (mevcut.length + picks.length >= 7) { err = "En fazla 7 dosya ekleyebilirsin."; return; }
       var tur = /^video\//.test(f.type) ? "video" : (/^image\//.test(f.type) || /\.(heic|heif|jpe?g|png|webp)$/i.test(f.name)) ? "foto" : /\.(mp4|mov|m4v|webm)$/i.test(f.name) ? "video" : null;
       if (!tur) { err = f.name + " bir fotoğraf ya da video değil."; return; }
-      if (tur === "video" && f.size > 15 * 1048576) { err = f.name + " 15 MB'tan büyük. En fazla 1 dakikalık kısa bir video seç."; return; }
-      var pk = { file: f, tur: tur, url: URL.createObjectURL(f) };
+      if (tur === "video" && f.size > 600 * 1048576) { err = f.name + " çok büyük. En fazla 1 dakikalık bir video seç."; return; }
+      var pk = { file: f, tur: tur, url: URL.createObjectURL(f), kimlik: "m" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6) };
       picks.push(pk);
-      if (tur === "video") sureKontrol(pk);
+      if (tur === "video") { sureKontrol(pk); videoHazirla(pk); }
+      if (tur === "foto" && heicMi(f)) heicCevir(f).then(function (j) { if (j !== f && picks.indexOf(pk) >= 0) { URL.revokeObjectURL(pk.url); pk.file = j; pk.url = URL.createObjectURL(j); drawPicks(); } }).catch(function (e) { shErr(e.message); });
     });
     drawPicks(); shErr(err);
   }
@@ -3447,7 +3630,7 @@ var ORNEK_GONDERILER = true;  // Ayşe, Mehmet ve Elif'in örnek gönderileri ak
     var tur = picks.map(function (p) { return p.tur; });
     if (editPost) {
       var ep = editPost;
-      Promise.all(picks.map(function (p) { return p.tur === "foto" ? shrinkImage(p.file, 1440, false) : Promise.resolve(p.file); }))
+      medyaHazirla(picks, function (m) { btn.textContent = m; })
         .then(function (blobs) {
           return Veri.updatePost(ep, { yer: yer, konum: sansurle($("sh-konum").value.trim()), kategori: $("sh-kat").value, koordinat: shPoint, not: sansurle($("sh-not").value.trim()), kaynak: kaynak,
             kalan: mevcut, yeni: blobs.map(function (b, i) { return { tur: tur[i], blob: b }; }) }, function (msg) { btn.textContent = msg; });
@@ -3457,7 +3640,7 @@ var ORNEK_GONDERILER = true;  // Ayşe, Mehmet ve Elif'in örnek gönderileri ak
         .catch(function (err) { btn.disabled = false; btn.textContent = "Kaydet"; shErr(errText(err)); });
       return;
     }
-    Promise.all(picks.map(function (p) { return p.tur === "foto" ? shrinkImage(p.file, 1440, false) : Promise.resolve(p.file); }))
+    medyaHazirla(picks, function (m) { btn.textContent = m; })
       .then(function (blobs) {
         return Veri.createPost({ yer: yer, konum: sansurle($("sh-konum").value.trim()), kategori: $("sh-kat").value, koordinat: shPoint, not: sansurle($("sh-not").value.trim()), kaynak: kaynak,
           medya: blobs.map(function (b, i) { return { tur: tur[i], blob: b }; }) }, function (msg) { btn.textContent = msg; });
@@ -3950,7 +4133,7 @@ var ORNEK_GONDERILER = true;  // Ayşe, Mehmet ve Elif'in örnek gönderileri ak
     drawIlgi();
     $("pf-photo").addEventListener("change", function () {
       var f = this.files[0]; if (!f) return;
-      shrinkImage(f, 256, true).then(function (d) { pfPhoto = d; $("pf-av").innerHTML = avatarHTML(USER.name, "var(--accent)", d); })
+      heicCevir(f).then(function (j) { return shrinkImage(j, 256, true); }).then(function (d) { pfPhoto = d; $("pf-av").innerHTML = avatarHTML(USER.name, "var(--accent)", d); })
         .catch(function (err) { pfErr(err.message); });
     });
     $("pf-photo-rm").addEventListener("click", function () { pfPhoto = ""; $("pf-av").innerHTML = avatarHTML($("pf-name").value || USER.name, "var(--accent)", ""); });
@@ -4197,6 +4380,7 @@ var ORNEK_GONDERILER = true;  // Ayşe, Mehmet ve Elif'in örnek gönderileri ak
       (Veri.mode === "local" ? '<p class="local-note" style="margin-top:14px">Önizleme: yalnızca bu tarayıcıdaki veriler.</p>' : '') +
       '<div class="ad-stats four" id="ad-stats"><div><b>…</b><span>Üye</span></div><div><b>…</b><span>Gönderi</span></div><div><b>…</b><span>Yorum</span></div><div><b>…</b><span>Şikayet</span></div></div>' +
       '<div class="ad-depo" id="ad-depo" hidden></div>' +
+      '<div class="ad-depo" id="ad-denetci" hidden></div>' +
       '<div class="tabs three four" role="tablist">' +
       [["gonderi", "Gönderiler"], ["sikayet", "Şikayetler"], ["yorum", "Yorumlar"], ["uye", "Üyeler"]].map(function (t) { return '<button type="button" role="tab" data-tab="' + t[0] + '" aria-selected="' + (adTab === t[0]) + '">' + t[1] + '</button>'; }).join("") +
       '</div><div id="ad-body"><p class="none">Yükleniyor…</p></div></div>';
@@ -4205,7 +4389,7 @@ var ORNEK_GONDERILER = true;  // Ayşe, Mehmet ve Elif'in örnek gönderileri ak
       this.querySelectorAll("[data-tab]").forEach(function (t) { t.setAttribute("aria-selected", String(t === b)); }); drawAdmin();
     });
     $("ad-body").addEventListener("click", adminClick);
-    loadAdmin(); depoYukle(true);
+    loadAdmin(); depoYukle(true); setTimeout(icerikDenetimi, 1500);
   }
   var adHata = {};
   function loadAdmin() {
@@ -4219,6 +4403,44 @@ var ORNEK_GONDERILER = true;  // Ayşe, Mehmet ve Elif'in örnek gönderileri ak
       function sayi(ad, n) { return adHata[ad] ? "!" : n; }
       $("ad-stats").innerHTML = '<div><b>' + sayi("uye", adUsers.length) + '</b><span>Üye</span></div><div><b>' + posts + '</b><span>Gönderi</span></div><div><b>' + sayi("yorum", adComments.length) + '</b><span>Yorum</span></div><div><b>' + sayi("sikayet", adReports.length) + '</b><span>Şikayet</span></div>';
       drawAdmin();
+    });
+  }
+  // Otomatik içerik denetçisi: yönetici paneli açılınca, daha önce taranmamış gönderilerin fotoğraflarını cihazda tarar;
+  // uygunsuz bulunanları gizler (silmez) ve yöneticiye bildirir. Yöneticinin kontrolünden sonra "Yayına al" ile geri açılabilir.
+  var denetimSuruyor = false;
+  function icerikDenetimi() {
+    if (denetimSuruyor || Veri.mode !== "cloud" || route !== "admin") return;
+    var anahtar = "tg_denetlenen_" + USER.uid, taranan = store.get(anahtar, {});
+    var bekleyen = DATA.gonderiler.filter(function (p) { return !p.ornek && !p.gizlendi && !taranan[p.id] && p.medya.some(function (m) { return m.tur === "foto"; }); }).slice(0, 40);
+    var k = $("ad-denetci"); if (!k) return;
+    k.hidden = false;
+    if (!bekleyen.length) { k.innerHTML = '<div class="dp-ust"><strong>İçerik denetçisi</strong><span>Tüm gönderiler tarandı</span></div><small>Yeni paylaşılan fotoğraflar yönetim sayfasını her açtığında otomatik taranır.</small>'; return; }
+    denetimSuruyor = true;
+    var sayac = 0, gizlenen = 0;
+    function yaz() { if ($("ad-denetci")) $("ad-denetci").innerHTML = '<div class="dp-ust"><strong>İçerik denetçisi</strong><span>' + sayac + '/' + bekleyen.length + ' gönderi tarandı · ' + gizlenen + ' gizlendi</span></div><small>Fotoğraflar bu cihazda taranır; hiçbir yere gönderilmez.</small>'; }
+    yaz();
+    function resimYukle(url) {
+      return new Promise(function (res, rej) { var im = new Image(); im.crossOrigin = "anonymous"; im.onload = function () { res(im); }; im.onerror = rej; im.src = url; });
+    }
+    var seq = Promise.resolve();
+    bekleyen.forEach(function (p) {
+      seq = seq.then(function () {
+        if (route !== "admin") return;
+        var fotolar = p.medya.filter(function (m) { return m.tur === "foto"; }).slice(0, 4), kotu = null, hepsi = true;
+        var ic = Promise.resolve();
+        fotolar.forEach(function (m) {
+          ic = ic.then(function () { if (kotu) return; return resimYukle(mediaSrc(m)).then(denetle).then(function (r) { if (r.uygunsuz) kotu = r; }, function () { hepsi = false; }); });
+        });
+        return ic.then(function () {
+          sayac++;
+          if (kotu) return Veri.hidePost(p.id, true, "Otomatik içerik denetimi: " + kotu.neden + " şüphesi. Yönetici kontrol edecek.").then(function () { p.gizlendi = true; gizlenen++; taranan[p.id] = 1; }).catch(function () {});
+          if (hepsi) taranan[p.id] = 1;
+        }).then(function () { store.set(anahtar, taranan); yaz(); });
+      });
+    });
+    seq.catch(function () {}).then(function () {
+      denetimSuruyor = false;
+      if (gizlenen) { toast("İçerik denetçisi " + gizlenen + " gönderiyi gizledi. Gönderiler sekmesinden kontrol et."); if (route === "admin") loadAdmin(); }
     });
   }
   var DEPO_SINIR = 1024 * 1048576;
@@ -4468,7 +4690,8 @@ var ORNEK_GONDERILER = true;  // Ayşe, Mehmet ve Elif'in örnek gönderileri ak
   }
   var BILDIRIM_METNI = {
     begeni: "gönderini beğendi.", yorum: "gönderine yorum yaptı:", yanit: "yorumuna yanıt verdi:", takip: "seni takip etmeye başladı.",
-    takip_istegi: "seni takip etmek istiyor.", takip_onay: "takip isteğini kabul etti.", yorum_begeni: "yorumunu beğendi:"
+    takip_istegi: "seni takip etmek istiyor.", takip_onay: "takip isteğini kabul etti.", yorum_begeni: "yorumunu beğendi:",
+    gizlendi: "adlı kişinin gönderisi gizlendi:"
   };
   function renderNotifs() {
     route = "notifs"; setTop("back", "Bildirimler");
@@ -4644,6 +4867,23 @@ var ORNEK_GONDERILER = true;  // Ayşe, Mehmet ve Elif'in örnek gönderileri ak
     }).catch(function (err) { k.checked = !v; toast(errText(err)); }).then(function () { k.disabled = false; });
   });
   $("set-engeller").addEventListener("click", function () { closeAll(); go("engellenenler"); });
+  $("set-sifre").addEventListener("click", function () {
+    var f = $("sifre-form"); f.hidden = !f.hidden; this.setAttribute("aria-expanded", String(!f.hidden));
+    if (!f.hidden) { f.reset(); $("sf-hata").hidden = true; $("sf-eski").focus(); }
+  });
+  $("sifre-form").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var eski = $("sf-eski").value, yeni = $("sf-yeni").value, tekrar = $("sf-tekrar").value, b = $("sf-kaydet");
+    function hata(t) { $("sf-hata").textContent = t; $("sf-hata").hidden = !t; }
+    if (!eski) return hata("Şu anki şifreni yaz.");
+    if (!sifreGuclu(yeni)) return hata("Yeni şifre en az 8 karakter olmalı ve harf ile rakam içermeli.");
+    if (yeni !== tekrar) return hata("Yeni şifreler birbiriyle aynı değil.");
+    if (yeni === eski) return hata("Yeni şifren eski şifrenden farklı olmalı.");
+    hata(""); b.disabled = true; b.textContent = "Değiştiriliyor…";
+    Veri.changePassword(USER.email, eski, yeni).then(function () {
+      $("sifre-form").hidden = true; $("set-sifre").setAttribute("aria-expanded", "false"); toast("Şifren değiştirildi.");
+    }).catch(function (err) { hata(errText(err)); }).then(function () { b.disabled = false; b.textContent = "Şifreyi değiştir"; });
+  });
   $("set-sil").addEventListener("click", function () { $("sil-onay").hidden = !$("sil-onay").hidden; if (!$("sil-onay").hidden) $("sil-yazi").focus(); });
   $("sil-yazi").addEventListener("input", function () { $("sil-evet").disabled = this.value.trim().toLocaleUpperCase("tr") !== "SİL"; });
   $("sil-evet").addEventListener("click", function () {

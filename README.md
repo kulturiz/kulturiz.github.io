@@ -103,6 +103,14 @@ Oyundaki mekân fotoğrafları Wikimedia Commons'tandır (`assets/oyun/`, yazar 
 ### 15. Telif ve içerik güvenliği
 `supabase/guncelleme-12.sql` dosyasını SQL Editor'de çalıştır. Gönderide kaynak bilgisi ve "içerik bana ait" onayı zorunlu; 3 farklı üyenin şikayet ettiği gönderi yönetici bakana kadar otomatik gizlenir; yönetici her gönderiyi gizleyip yayına alabilir; üye olmayanlar `telif.html` üzerinden telif/içerik kaldırma bildirimi gönderebilir. Yasal sayfalar: `gizlilik.html` (KVKK), `kosullar.html`, `telif.html`, `lisanslar.html` (kaynaklar ve yapay zekâ beyanı). TÜBİTAK 2204-A raporu için: `docs/TUBITAK-2204A-etik-telif-kvkk.md`.
 
+### 16. Sürüm 1.6: video küçültme, içerik denetçisi, HEIC, şifre değiştirme
+`supabase/guncelleme-13.sql` dosyasını SQL Editor'de çalıştır (şikayet kötüye kullanımına karşı önlem ve günlük sınırlar).
+- **Video küçültme:** Seçilen video (en fazla 1 dakika) telefonda/bilgisayarda 1280 px'e ve ~14 MB altına küçültülür (MediaRecorder); yeniden kodlama GPS gibi gizli bilgileri de siler.
+- **İçerik denetçisi:** Fotoğraflar ve video kareleri paylaşılmadan önce cihazda NSFWJS ile taranır; uygunsuz olanlar paylaşılamaz. Yönetim sayfası açılınca daha önce yüklenmiş fotoğraflar da taranır, şüpheliler gizlenir (silinmez) ve yöneticilere bildirim gider.
+- **HEIC:** Tarayıcı açamıyorsa `heic.html` yardımcı sayfasında (heic2any) JPEG'e çevrilir.
+- **Şikayet ve spam:** Otomatik gizleme için yalnızca 7 günden eski hesapların şikayetleri sayılır; günlük sınırlar: 30 gönderi, 300 yorum, 1.000 beğeni, 200 takip, 30 şikayet.
+- **Ayarlar > Şifremi değiştir** (mevcut şifre doğrulanır).
+
 ### Ücretsiz sınırlar
 Supabase ücretsiz planında 500 MB veritabanı ve 1 GB dosya deposu vardır; video başına en fazla 50 MB yüklenebilir. Kullanılmayan ücretsiz projeler bir hafta hareketsiz kalınca duraklatılır, panelden tek tıkla yeniden açılır.
 
