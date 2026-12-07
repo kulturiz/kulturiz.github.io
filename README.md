@@ -111,6 +111,9 @@ Oyundaki mekân fotoğrafları Wikimedia Commons'tandır (`assets/oyun/`, yazar 
 - **Şikayet ve spam:** Otomatik gizleme için yalnızca 7 günden eski hesapların şikayetleri sayılır; günlük sınırlar: 30 gönderi, 300 yorum, 1.000 beğeni, 200 takip, 30 şikayet.
 - **Ayarlar > Şifremi değiştir** (mevcut şifre doğrulanır).
 
+### 17. Veri azaltma ve erişilebilirlik
+`supabase/guncelleme-14.sql` dosyasını SQL Editor'de çalıştır. Doğum tarihi ve okul numarası artık toplanmaz (kayıtta "13 yaşından büyüğüm" onayı alınır); daha önce kaydedilenler silinir. Giriş formunda yalnızca e-posta ve şifre görünür. Tüm resimlerin alt metni vardır; site axe-core erişilebilirlik denetiminden (telefon, bilgisayar, açık ve koyu tema) hatasız geçer.
+
 ### Ücretsiz sınırlar
 Supabase ücretsiz planında 500 MB veritabanı ve 1 GB dosya deposu vardır; video başına en fazla 50 MB yüklenebilir. Kullanılmayan ücretsiz projeler bir hafta hareketsiz kalınca duraklatılır, panelden tek tıkla yeniden açılır.
 

@@ -1,5 +1,5 @@
-:root { --bg: #f4f3f1; --surface: #fff; --fg: #1a1d20; --muted: #5d656d; --line: #e2e4e3; --accent: #1b5e8c; --like: #d6334f; }
-@media (prefers-color-scheme: dark) { :root { --bg: #0e1012; --surface: #16191c; --fg: #eceef0; --muted: #9aa2aa; --line: #282c31; --accent: #6fb1e0; --like: #ff5a72; } }
+:root { --bg: #f4f3f1; --surface: #fff; --fg: #1a1d20; --muted: #5a6168; --line: #e2e4e3; --accent: #1b5e8c; --like: #b8233d; }
+@media (prefers-color-scheme: dark) { :root { --bg: #0e1012; --surface: #16191c; --fg: #eceef0; --muted: #9aa2aa; --line: #282c31; --accent: #6fb1e0; --accent-ink: #0b2030; --like: #ff5a72; } }
 * { box-sizing: border-box; }
 body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
 main { max-width: 760px; margin: 0 auto; padding: 24px max(16px, env(safe-area-inset-left)) 48px; }
@@ -18,7 +18,7 @@ input, textarea { font: inherit; font-weight: 400; padding: 10px 12px; border: 1
 textarea { min-height: 120px; resize: vertical; }
 .onay { display: flex; gap: 10px; align-items: flex-start; font-weight: 400; }
 .onay input { width: 20px; height: 20px; margin-top: 2px; flex: none; }
-button { font: inherit; font-weight: 700; padding: 12px 16px; border: 0; border-radius: 12px; background: var(--accent); color: #fff; cursor: pointer; }
+button { font: inherit; font-weight: 700; padding: 12px 16px; border: 0; border-radius: 12px; background: var(--accent); color: var(--accent-ink, #fff); cursor: pointer; }
 button:disabled { opacity: .5; }
 .durum { margin: 0; font-weight: 600; }
 .durum.hata { color: var(--like); }

@@ -106,7 +106,8 @@ Kayıt ekranında bu koşullara bağlantı verilir.
   - Konum olarak yalnızca kullanıcının haritadan seçtiği mekân kaydedilir; cihazın anlık konumu alınmaz.
 - **Açık rıza:** Kayıtta iki onay zorunludur: Kullanım Koşulları ile Aydınlatma Metni onayı ve verilerin yurt dışındaki sunucularda (Supabase) saklanmasına açık rıza (KVKK md. 9). 18 yaş altındakilere bu onayları veli bilgisiyle vermeleri hatırlatılır.
 - **Üçüncü taraflar:** Aydınlatma Metni; GitHub Pages, harita hizmetleri (OpenStreetMap, Esri, Google Haritalar), Nominatim ve YouTube'a hangi durumda IP adresinin ulaştığını açıklar. Reklam ya da takip (analitik) aracı kullanılmaz.
-- **Yaş sınırı:** 13 yaşından küçükler kayıt olamaz. Bu kural sunucuda da denetlenir.
+- **Yaş sınırı:** 13 yaşından küçükler kayıt olamaz. Doğum tarihi istenmez; kayıtta "13 yaşından büyüğüm" onayı alınır ve bu onay olmadan sunucu hesabı oluşturmaz.
+- **Veri azaltma (ölçülülük):** Doğum tarihi ve okul numarası toplanmaz; daha önce toplanmış olanlar veritabanından silinmiştir. Yalnızca okul adı ve şube istenir ve bunlar diğer kullanıcılara gösterilmez.
 - **Silme hakkı:** Kullanıcı Ayarlar > Hesabımı sil ile hesabını ve tüm verilerini kalıcı olarak silebilir.
 - **Mesaj gizliliği:** Mesajları yönetici dahil hiç kimse okuyamaz. Yalnızca şikâyet edilen mesaj yöneticiye iletilir.
 - **Prototip verileri:** Prototip ve sunumlarda gerçek öğrenci verileri yerine örnek hesaplar (Ayşe Yılmaz, Mehmet Kaya, Elif Demir) ve örnek gönderiler kullanılabilir.
@@ -122,3 +123,37 @@ Kayıt ekranında bu koşullara bağlantı verilir.
 
 - "KültürİZ" adı ve logosu için Türk Patent ve Marka Kurumu'nun marka arama sistemi (https://www.turkpatent.gov.tr → Marka Araştırma) üzerinden benzer marka araştırması yapılmalıdır.
 - Proje eğitim amaçlı ve ticari olmadığı için şu aşamada tescil zorunlu değildir. İleride ticarileştirme düşünülürse araştırma sonucuna göre tescil başvurusu yapılmalıdır.
+
+
+## 10. Jüri için: veriler nerede, şifreler güvende mi?
+
+**Veriler nerede saklanıyor?**
+- Site sayfaları GitHub Pages'ten yayınlanır; bu sunucularda kişisel veri tutulmaz.
+- Hesaplar, gönderiler, mesajlar ve fotoğraflar **Supabase**'te saklanır. Supabase, açık kaynaklı ve PostgreSQL tabanlı bir altyapıdır; Firebase değildir.
+- Bütün bağlantılar HTTPS ile şifrelidir.
+
+**Şifreler güvende mi?**
+- Şifreler hiçbir zaman düz metin olarak saklanmaz. Supabase Auth, şifreleri **bcrypt** ile tek yönlü özetleyerek saklar.
+- Proje ekibi ve yöneticiler dahil hiç kimse bir kullanıcının şifresini göremez.
+- Şifre en az 8 karakter olmalı, harf ve rakam içermelidir.
+- Şifre değiştirmek için mevcut şifre yeniden doğrulanır.
+
+**Kim neye erişebiliyor?**
+- Her tabloda **satır düzeyi güvenlik (RLS)** vardır ve kurallar sunucuda uygulanır. Sitenin kodu değiştirilse bile bir kullanıcı başkasının mesajını, gizli hesabın gönderilerini ya da okul bilgilerini okuyamaz.
+- Sitede bulunan anahtar, Supabase'in herkese açık olmak üzere tasarlanmış "publishable" anahtarıdır. Gizli yönetici anahtarı sitede ya da GitHub'da hiçbir zaman yer almaz.
+- Mesajları yönetici dahil hiç kimse okuyamaz.
+- Okul ve şube bilgisini yalnızca kişinin kendisi ve yönetici görür.
+- IP adreslerini yalnızca yönetici görür; yalnızca yasaklama amacıyla kullanılır.
+
+**Kötüye kullanıma karşı önlemler**
+- Küfür sansürü.
+- Uygunsuz görsel denetçisi.
+- Şikâyet sistemi ve otomatik gizleme.
+- Günlük spam sınırları.
+- Hesap ve IP yasağı.
+- Kullanıcı engelleme.
+
+**Toplanan veriler**
+- Ad soyad, e-posta, şifre (özetlenmiş), okul, şube, 13 yaş onayı.
+- Kullanıcının kendi paylaştığı içerikler.
+- Doğum tarihi, okul numarası, telefon numarası ve cihazın anlık konumu toplanmaz.
