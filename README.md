@@ -114,6 +114,11 @@ Oyundaki mekân fotoğrafları Wikimedia Commons'tandır (`assets/oyun/`, yazar 
 ### 17. Veri azaltma ve erişilebilirlik
 `supabase/guncelleme-14.sql` dosyasını SQL Editor'de çalıştır. Doğum tarihi ve okul numarası artık toplanmaz (kayıtta "13 yaşından büyüğüm" onayı alınır); daha önce kaydedilenler silinir. Giriş formunda yalnızca e-posta ve şifre görünür. Tüm resimlerin alt metni vardır; site axe-core erişilebilirlik denetiminden (telefon, bilgisayar, açık ve koyu tema) hatasız geçer.
 
+### 18. Mesaj silme
+`supabase/guncelleme-15.sql` dosyasını SQL Editor'de çalıştır.
+- **Geri al:** Sohbette kendi mesajının altındaki "Geri al" (iki kez dokun) mesajı iki taraftan da siler.
+- **Sohbeti sil:** Mesaj kutusundaki "Sil" ya da sohbetin üstündeki "Sohbeti sil" sohbeti yalnızca senin kutundan kaldırır; karşı taraf görmeye devam eder. İki taraf da silerse mesajlar veritabanından tamamen silinir.
+
 ### Ücretsiz sınırlar
 Supabase ücretsiz planında 500 MB veritabanı ve 1 GB dosya deposu vardır; video başına en fazla 50 MB yüklenebilir. Kullanılmayan ücretsiz projeler bir hafta hareketsiz kalınca duraklatılır, panelden tek tıkla yeniden açılır.
 

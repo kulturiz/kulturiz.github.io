@@ -1423,6 +1423,11 @@ img.ev-ic { width: 18px; height: 18px; vertical-align: -4px; margin-right: 4px; 
 .inbox-btn .badge-n { position: absolute; top: 2px; right: 0; }
 #top-title { cursor: pointer; }
 .convs { list-style: none; margin: 10px 0 0; padding: 0; display: grid; }
+.conv-li { display: flex; align-items: center; gap: 8px; border-bottom: 1px solid var(--line); }
+.conv-li .conv { border-bottom: 0; flex: 1; min-width: 0; }
+.conv-sil { flex: none; border: 0; background: none; color: var(--like); font-weight: 600; font-size: .82rem; padding: 8px 4px; }
+.sohbet-ust { display: flex; justify-content: flex-end; padding: 8px 0 0; }
+.sohbet-ust .link-btn { color: var(--like); font-size: .85rem; }
 .conv { width: 100%; display: grid; grid-template-columns: auto 1fr auto; gap: 12px; align-items: center; padding: 12px 0; border: 0; border-bottom: 1px solid var(--line); background: none; text-align: left; }
 .conv-t { min-width: 0; display: grid; }
 .conv-t small { color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -1833,6 +1838,7 @@ var ORNEK_GONDERILER = true;  // Ayşe, Mehmet ve Elif'in örnek gönderileri ak
   ERR["tg/yas"] = "Kültürİz'i kullanmak için en az 13 yaşında olmalısın.";
   ERR["tg/kod"] = "Kod hatalı ya da süresi dolmuş. Kodu kontrol et ya da yeni kod iste.";
   ERR["tg/sikayet-var"] = "Bu gönderiyi zaten şikayet ettin.";
+  ERR["tg/mesaj-sil-yok"] = "Sohbet silme için yönetici veritabanı güncellemesini (güncelleme-15) çalıştırmalı.";
   ERR["tg/eski-sifre"] = "Şu anki şifren yanlış.";
   ERR["tg/video-destek"] = "Bu tarayıcı videoyu küçültemiyor. Chrome ya da Safari ile dene.";
   ERR["tg/ayni-sifre"] = "Yeni şifren eski şifrenden farklı olmalı.";
@@ -2075,6 +2081,16 @@ var ORNEK_GONDERILER = true;  // Ayşe, Mehmet ve Elif'in örnek gönderileri ak
           });
       },
       markRead: function (uid) { return sb.from("mesajlar").update({ okundu: true }).eq("alici_id", current.uid).eq("gonderen_id", uid).eq("okundu", false).then(chk); },
+      // Kendi mesajını geri alma: iki taraftan da silinir.
+      deleteMessage: function (id) {
+        return sb.from("mesajlar").delete().eq("id", id).eq("gonderen_id", current.uid).select("id").then(chk).then(function (rows) { if (!rows || !rows.length) throw fail("tg/yetki"); });
+      },
+      // Sohbeti silme: yalnızca bu kişinin kutusundan kaldırılır.
+      deleteConversation: function (uid) {
+        return sb.rpc("sohbeti_sil", { karsi: uid }).then(function (r) {
+          if (r.error) throw /sohbeti_sil|function|schema cache/i.test(r.error.message || "") ? fail("tg/mesaj-sil-yok") : sbErr(r.error);
+        });
+      },
       storage: function () { return sb.rpc("depolama_durumu").then(chk); },
       access: function () { return erisim(); },
       hidePost: function (id, gizle, neden) {
@@ -2354,7 +2370,13 @@ var ORNEK_GONDERILER = true;  // Ayşe, Mehmet ve Elif'in örnek gönderileri ak
           gAd: USER.name, gFoto: USER.photo || "", aAd: alici ? alici.name : "Gezgin", aFoto: "" });
         store.set("tg_mesajlar", list.slice(0, 1000)); return Promise.resolve();
       },
-      messages: function () { var me = USER.uid; return Promise.resolve(store.get("tg_mesajlar", []).filter(function (m) { return m.from === me || m.to === me; })); },
+      messages: function () { var me = USER.uid; return Promise.resolve(store.get("tg_mesajlar", []).filter(function (m) { return (m.from === me && !m.gSildi) || (m.to === me && !m.aSildi); })); },
+      deleteMessage: function (id) { store.set("tg_mesajlar", store.get("tg_mesajlar", []).filter(function (m) { return !(m.id === id && m.from === USER.uid); })); return Promise.resolve(); },
+      deleteConversation: function (uid) {
+        var me = USER.uid, list = store.get("tg_mesajlar", []);
+        list.forEach(function (m) { if (m.from === me && m.to === uid) m.gSildi = true; if (m.to === me && m.from === uid) m.aSildi = true; });
+        store.set("tg_mesajlar", list.filter(function (m) { return !(m.gSildi && m.aSildi); })); return Promise.resolve();
+      },
       markRead: function (uid) { var me = USER.uid, list = store.get("tg_mesajlar", []); list.forEach(function (m) { if (m.to === me && m.from === uid) m.okundu = true; }); store.set("tg_mesajlar", list); return Promise.resolve(); },
       storage: function () { return Promise.resolve(null); },
       access: function () { return Promise.resolve({ engelli: false }); },
@@ -4745,15 +4767,24 @@ var ORNEK_GONDERILER = true;  // Ayşe, Mehmet ve Elif'in örnek gönderileri ak
       }, 250);
     });
     $("view").querySelector(".page").addEventListener("click", function (e) {
+      var sil = e.target.closest("[data-sohbet-sil]");
+      if (sil) {
+        if (!sil.dataset.armed) { sil.dataset.armed = "1"; sil.textContent = "Emin misin?"; setTimeout(function () { if (sil.isConnected) { delete sil.dataset.armed; sil.textContent = "Sil"; } }, 4000); return; }
+        sil.disabled = true;
+        Veri.deleteConversation(sil.dataset.sohbetSil).then(function () { toast("Sohbet kutundan silindi. Karşı taraf görmeye devam eder."); rozetGuncelle(); renderInbox(); })
+          .catch(function (err) { sil.disabled = false; toast(errText(err)); });
+        return;
+      }
       var b = e.target.closest("[data-sohbet]"); if (b) go("mesaj-" + b.dataset.sohbet);
     });
     Veri.messages().then(function (list) {
       if (route !== "inbox") return;
       var k = konusmalar(list).filter(function (c) { return !ENGEL[c.uid]; });
       $("convs").innerHTML = k.length ? k.map(function (c) {
-        return '<li><button class="conv" type="button" data-sohbet="' + esc(c.uid) + '">' + avatarHTML(c.ad, "#5b6b78", c.foto) +
+        return '<li class="conv-li"><button class="conv" type="button" data-sohbet="' + esc(c.uid) + '">' + avatarHTML(c.ad, "#5b6b78", c.foto) +
           '<span class="conv-t"><strong>' + esc(c.ad) + '</strong> <small>' + esc(mesajOnizleme(c.son)) + '</small></span>' +
-          '<span class="conv-s"><small>' + esc(ago(c.son.t)) + '</small>' + (c.okunmamis ? '<span class="badge-n">' + c.okunmamis + '</span>' : '') + '</span></button></li>';
+          '<span class="conv-s"><small>' + esc(ago(c.son.t)) + '</small>' + (c.okunmamis ? '<span class="badge-n">' + c.okunmamis + '</span>' : '') + '</span></button>' +
+          '<button class="conv-sil" type="button" data-sohbet-sil="' + esc(c.uid) + '" aria-label="' + esc(c.ad) + ' ile sohbeti sil">Sil</button></li>';
       }).join("") : '<li class="none">Henüz mesaj yok.</li>';
     }).catch(function (err) { if ($("convs")) $("convs").innerHTML = '<li class="none">' + esc(errText(err)) + '</li>'; });
   }
@@ -4761,7 +4792,7 @@ var ORNEK_GONDERILER = true;  // Ayşe, Mehmet ve Elif'in örnek gönderileri ak
     route = "chat";
     var kisi = kisiler[uid] || { uid: uid, ad: "Sohbet" };
     setTop("back", kisi.ad);
-    $("view").innerHTML = '<div class="page page-pad chat"><ul class="bubbles" id="bubbles"><li class="none">Yükleniyor…</li></ul></div>';
+    $("view").innerHTML = '<div class="page page-pad chat"><div class="sohbet-ust"><button class="link-btn" type="button" id="sohbet-sil">Sohbeti sil</button></div><ul class="bubbles" id="bubbles"><li class="none">Yükleniyor…</li></ul></div>';
     var bar = document.createElement("form");
     bar.className = "comment-bar"; bar.id = "comment-bar";
     bar.innerHTML = '<label class="sr" for="m-input">Mesaj yaz</label><input id="m-input" type="text" maxlength="1000" placeholder="' + (USER.yasakli ? "Hesabın kısıtlandığı için mesaj gönderemezsin" : "Mesaj yaz…") + '" autocomplete="off"' + (USER.yasakli ? " disabled" : "") + '><button type="submit" disabled>Gönder</button>';
@@ -4774,10 +4805,23 @@ var ORNEK_GONDERILER = true;  // Ayşe, Mehmet ve Elif'in örnek gönderileri ak
       Veri.sendMessage(uid, { metin: t }).then(function () { inp.value = ""; ciz(); }).catch(function (err) { btn.disabled = false; toast(errText(err)); });
     });
     $("bubbles").addEventListener("click", function (e) {
-      var o = e.target.closest("[data-open]"), sk = e.target.closest("[data-msik]");
+      var o = e.target.closest("[data-open]"), sk = e.target.closest("[data-msik]"), gs = e.target.closest("[data-msil]");
+      if (gs) {
+        if (!gs.dataset.armed) { gs.dataset.armed = "1"; gs.textContent = "Herkesten silinsin mi?"; setTimeout(function () { if (gs.isConnected) { delete gs.dataset.armed; gs.textContent = "Geri al"; } }, 4000); return; }
+        gs.disabled = true;
+        Veri.deleteMessage(gs.dataset.msil).then(function () { toast("Mesaj geri alındı; iki taraftan da silindi."); ciz(); }).catch(function (err) { gs.disabled = false; toast(errText(err)); });
+        return;
+      }
       if (o) go("gonderi-" + o.dataset.open); else if (sk) openReport(sk.dataset.msik, "mesaj");
     });
     sohbetUid = uid; sohbetYenile = function () { ciz(); };
+    $("sohbet-sil").addEventListener("click", function () {
+      var b = this;
+      if (!b.dataset.armed) { b.dataset.armed = "1"; b.textContent = "Sohbet kutundan silinsin mi? Tekrar dokun"; setTimeout(function () { if (b.isConnected) { delete b.dataset.armed; b.textContent = "Sohbeti sil"; } }, 4000); return; }
+      b.disabled = true;
+      Veri.deleteConversation(uid).then(function () { toast("Sohbet kutundan silindi. Karşı taraf görmeye devam eder."); rozetGuncelle(); go("mesajlar"); })
+        .catch(function (err) { b.disabled = false; toast(errText(err)); });
+    });
     if (ENGEL[uid]) { inp.disabled = true; inp.placeholder = "Bu kişiyi engelledin. Mesajlaşmak için engeli kaldır."; }
     function ciz() {
       return Veri.messages().then(function (list) {
@@ -4791,6 +4835,7 @@ var ORNEK_GONDERILER = true;  // Ayşe, Mehmet ve Elif'in örnek gönderileri ak
               : '<div class="msg-post gone">Bu gönderi kaldırılmış.</div>';
           }
           return '<li class="bubble' + (benim ? ' mine' : '') + '">' + kart + (m.metin ? '<p>' + esc(m.metin) + '</p>' : '') + '<small>' + esc(ago(m.t)) +
+            (benim ? ' · <button class="msik" type="button" data-msil="' + esc(m.id) + '">Geri al</button>' : '') +
             (!benim && Veri.mode === "cloud" ? ' · <button class="msik" type="button" data-msik="' + esc(m.id) + '">Şikayet et</button>' : '') + '</small></li>';
         }).join("") : '<li class="none">Henüz mesaj yok. İlk mesajı yaz.</li>';
         var son = $("bubbles").lastElementChild; if (son) son.scrollIntoView({ block: "end" });
