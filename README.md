@@ -119,6 +119,9 @@ Oyundaki mekân fotoğrafları Wikimedia Commons'tandır (`assets/oyun/`, yazar 
 - **Geri al:** Sohbette kendi mesajının altındaki "Geri al" (iki kez dokun) mesajı iki taraftan da siler.
 - **Sohbeti sil:** Mesaj kutusundaki "Sil" ya da sohbetin üstündeki "Sohbeti sil" sohbeti yalnızca senin kutundan kaldırır; karşı taraf görmeye devam eder. İki taraf da silerse mesajlar veritabanından tamamen silinir.
 
+### 19. Misafir modu (jüri ve ziyaretçiler için)
+Giriş ekranındaki **"Misafir olarak keşfet"** ile kayıt olmadan site gezilebilir: akış, gönderi ayrıntıları ve yorumlar, Keşfet, Haritalar, herkese açık profiller, Tarih Yarışması ve Haritada Bul. Beğeni, yorum, kaydetme, gönderme, paylaşım, takip, mesaj, bildirim ve şikayet için "Hesap gerekli" penceresi açılır. Misafirden hiçbir kişisel veri alınmaz; oyun puanı kaydedilmez. Gizli hesapların gönderileri misafire görünmez (veritabanı kuralı). Veritabanı güncellemesi gerekmez.
+
 ### Ücretsiz sınırlar
 Supabase ücretsiz planında 500 MB veritabanı ve 1 GB dosya deposu vardır; video başına en fazla 50 MB yüklenebilir. Kullanılmayan ücretsiz projeler bir hafta hareketsiz kalınca duraklatılır, panelden tek tıkla yeniden açılır.
 

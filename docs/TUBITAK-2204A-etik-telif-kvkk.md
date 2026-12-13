@@ -157,3 +157,9 @@ Kayıt ekranında bu koşullara bağlantı verilir.
 - Ad soyad, e-posta, şifre (özetlenmiş), okul, şube, 13 yaş onayı.
 - Kullanıcının kendi paylaştığı içerikler.
 - Doğum tarihi, okul numarası, telefon numarası ve cihazın anlık konumu toplanmaz.
+
+**Siteyi kayıt olmadan incelemek (misafir modu)**
+- Giriş ekranındaki "Misafir olarak keşfet" düğmesiyle hesap açmadan akış, gönderiler, haritalar, herkese açık profiller ve oyunlar incelenebilir.
+- Misafirden hiçbir kişisel veri alınmaz; misafir veritabanına hiçbir şey yazamaz (sunucu kuralı).
+- Beğeni, yorum, paylaşım, takip ve mesaj için hesap gerekir.
+- Kaynak kodu GitHub'da açıktır; güvenlik, kodun gizliliğine değil sunucudaki erişim kurallarına ve gizli tutulan yönetici anahtarına dayanır.

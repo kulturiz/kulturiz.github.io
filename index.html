@@ -775,6 +775,14 @@ a { color: var(--accent); }
 .login-kvkk { justify-self: center; margin-top: 2px; display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 12px; max-width: 320px; }
 .login-kvkk a { color: rgba(255,255,255,.88); font-size: .78rem; text-decoration: underline; text-underline-offset: 3px; text-shadow: 0 1px 6px rgba(0,0,0,.5); }
 .login-kvkk a:hover { color: #fff; }
+.login-misafir { justify-self: center; border: 0; background: none; padding: 6px 10px; color: #fff; font: inherit; font-weight: 600; font-size: .95rem; text-decoration: underline; text-underline-offset: 4px; text-shadow: 0 1px 6px rgba(0,0,0,.6); cursor: pointer; }
+.misafir-serit { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 4px 10px; padding: 8px 12px; background: color-mix(in srgb, var(--accent) 12%, var(--surface)); border-bottom: 1px solid var(--line); font-size: .86rem; text-align: center; }
+.misafir-serit button { border: 0; background: none; padding: 2px 4px; font: inherit; font-weight: 700; color: var(--accent); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+body.misafir #btn-bell, body.misafir #btn-inbox, body.misafir .hesap-ozel { display: none !important; }
+.mk-dugmeler { display: grid; gap: 10px; }
+.mk-dugmeler .btn { margin: 0; }
+.me-misafir { display: grid; gap: 8px; }
+.me-misafir p { margin: 0 0 4px; color: var(--muted); font-size: .88rem; }
 @media (orientation: portrait) {
   .login-center .login-mark { width: 76px; height: 76px; border-radius: 22px; margin-bottom: 12px; }
   .login-center .wordmark { font-size: clamp(2.3rem, 11vw, 3.2rem); }
@@ -1539,6 +1547,7 @@ img.ev-ic { width: 18px; height: 18px; vertical-align: -4px; margin-right: 4px; 
     <div class="login-actions">
       <button class="btn btn-light" id="btn-signup" type="button">Kayıt Ol</button>
       <button class="btn btn-outline" id="btn-signin" type="button">Giriş Yap</button>
+      <button class="login-misafir" id="btn-misafir" type="button">Misafir olarak keşfet</button>
       <nav class="login-kvkk" aria-label="Yasal bilgiler"><a href="gizlilik.html" target="_blank" rel="noopener">KVKK Metni</a><a href="kosullar.html" target="_blank" rel="noopener">Kullanım Koşulları</a><a href="telif.html" target="_blank" rel="noopener">Telif Bildirimi</a><a href="lisanslar.html" target="_blank" rel="noopener">Lisanslar</a></nav>
     </div>
   </div>
@@ -1565,6 +1574,7 @@ img.ev-ic { width: 18px; height: 18px; vertical-align: -4px; margin-right: 4px; 
     </button>
     </div>
   </header>
+  <aside class="misafir-serit" id="misafir-serit" aria-label="Misafir modu" hidden><span>Misafir olarak geziniyorsun.</span><span><button type="button" data-mk="kayit">Kayıt ol</button> · <button type="button" data-mk="giris">Giriş yap</button></span></aside>
   <main id="view"></main>
 </div>
 
@@ -1579,6 +1589,18 @@ img.ev-ic { width: 18px; height: 18px; vertical-align: -4px; margin-right: 4px; 
     <div class="me" id="me"></div>
     <p class="menu-alt"><a href="gizlilik.html" target="_blank" rel="noopener">KVKK</a> · <a href="kosullar.html" target="_blank" rel="noopener">Koşullar</a> · <a href="telif.html" target="_blank" rel="noopener">Telif bildirimi</a> · <a href="lisanslar.html" target="_blank" rel="noopener">Lisanslar</a></p>
   </nav>
+</div>
+
+<!-- Misafir: hesap gerektiren işlemler -->
+<div class="modal-wrap" id="misafir-kutu" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="mk-baslik">
+    <div class="modal-head">
+      <h2 id="mk-baslik">Hesap gerekli</h2>
+      <button class="icon-btn" data-close="misafir-kutu" type="button" aria-label="Kapat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    </div>
+    <p class="lead">Beğenmek, yorum yapmak, kaydetmek, paylaşmak, takip etmek ve mesajlaşmak için giriş yapmalısın. Misafir olarak gönderilere, haritalara ve oyunlara göz atmaya devam edebilirsin.</p>
+    <div class="mk-dugmeler"><button class="btn btn-primary" type="button" data-mk="kayit">Kayıt Ol</button><button class="btn-sec" type="button" data-mk="giris">Giriş Yap</button></div>
+  </div>
 </div>
 
 <!-- Giriş / Kayıt penceresi -->
@@ -1648,8 +1670,8 @@ img.ev-ic { width: 18px; height: 18px; vertical-align: -4px; margin-right: 4px; 
       <button type="button" data-t="dark">Koyu</button>
     </div>
     <p class="set-label">Gizlilik</p>
-    <label class="set-row anahtar"><span><strong>Gizli hesap</strong> <small>Gönderilerini yalnızca onayladığın takipçiler görür.</small></span><input type="checkbox" id="set-gizli" role="switch"></label>
-    <button class="set-row" type="button" id="set-engeller"><span><strong>Engellenen kişiler</strong></span><span aria-hidden="true">›</span></button>
+    <label class="set-row anahtar hesap-ozel"><span><strong>Gizli hesap</strong> <small>Gönderilerini yalnızca onayladığın takipçiler görür.</small></span><input type="checkbox" id="set-gizli" role="switch"></label>
+    <button class="set-row hesap-ozel" type="button" id="set-engeller"><span><strong>Engellenen kişiler</strong></span><span aria-hidden="true">›</span></button>
     <a class="set-row" href="gizlilik.html" target="_blank" rel="noopener"><span><strong>KVKK Aydınlatma Metni</strong></span><span aria-hidden="true">›</span></a>
     <a class="set-row" href="kosullar.html" target="_blank" rel="noopener"><span><strong>Kullanım koşulları</strong></span><span aria-hidden="true">›</span></a>
     <a class="set-row" href="telif.html" target="_blank" rel="noopener"><span><strong>Telif / içerik kaldırma bildirimi</strong></span><span aria-hidden="true">›</span></a>
@@ -1658,9 +1680,9 @@ img.ev-ic { width: 18px; height: 18px; vertical-align: -4px; margin-right: 4px; 
       <p class="set-label">Uygulama</p>
       <button class="set-row" type="button" id="set-yukle"><span><strong>Ana ekrana ekle</strong><small id="set-yukle-not">Kültürİz telefonunda uygulama gibi açılır.</small></span><span aria-hidden="true">›</span></button>
     </div>
-    <p class="set-label">Hesap</p>
-    <button class="set-row" type="button" id="set-sifre" aria-expanded="false"><span><strong>Şifremi değiştir</strong></span><span aria-hidden="true">›</span></button>
-    <form class="sifre-form form" id="sifre-form" hidden novalidate>
+    <p class="set-label hesap-ozel">Hesap</p>
+    <button class="set-row hesap-ozel" type="button" id="set-sifre" aria-expanded="false"><span><strong>Şifremi değiştir</strong></span><span aria-hidden="true">›</span></button>
+    <form class="sifre-form form hesap-ozel" id="sifre-form" hidden novalidate>
       <div class="field"><label for="sf-eski">Şu anki şifren</label><input id="sf-eski" type="password" autocomplete="current-password"></div>
       <div class="field"><label for="sf-yeni">Yeni şifre</label><input id="sf-yeni" type="password" autocomplete="new-password" placeholder="En az 8 karakter, harf ve rakam"></div>
       <div class="field"><label for="sf-tekrar">Yeni şifre (tekrar)</label><input id="sf-tekrar" type="password" autocomplete="new-password"></div>
@@ -1668,8 +1690,8 @@ img.ev-ic { width: 18px; height: 18px; vertical-align: -4px; margin-right: 4px; 
       <button class="btn btn-primary" type="submit" id="sf-kaydet" style="margin:0">Şifreyi değiştir</button>
     </form>
     <button class="danger" id="btn-logout" type="button">Çıkış Yap</button>
-    <button class="danger-link" id="set-sil" type="button">Hesabımı sil</button>
-    <div class="sil-onay" id="sil-onay" hidden>
+    <button class="danger-link hesap-ozel" id="set-sil" type="button">Hesabımı sil</button>
+    <div class="sil-onay hesap-ozel" id="sil-onay" hidden>
       <p><strong>Hesabın kalıcı olarak silinecek.</strong> Gönderilerin, fotoğrafların, yorumların, beğenilerin, mesajların ve takiplerin geri getirilemez.</p>
       <label class="field"><span>Onaylamak için <b>SİL</b> yaz</span><input id="sil-yazi" autocomplete="off"></label>
       <button class="btn btn-danger" id="sil-evet" type="button" disabled>Hesabımı kalıcı olarak sil</button>
@@ -1950,6 +1972,8 @@ var ORNEK_GONDERILER = true;  // Ayşe, Mehmet ve Elif'in örnek gönderileri ak
         }).catch(function () { cb(null); toast("Sunucuya bağlanılamadı. İnternet bağlantını kontrol et."); });
       },
       onRecovery: function (f) { recoveryCb = f; },
+      // Misafir modu: oturum yoktur; sorgular giriş yapmamış (anon) olarak yapılır, yazma işlemlerine veritabanı zaten izin vermez.
+      misafir: function (u) { current = u; },
       verifyCode: function (email, token) { return ready.then(function () { return sb.auth.verifyOtp({ email: email, token: token, type: "email" }); }).then(chk); },
       resendCode: function (email) { return ready.then(function () { return sb.auth.resend({ type: "signup", email: email, options: { emailRedirectTo: here() } }); }).then(chk); },
       setInfo: function (b) {
@@ -2104,6 +2128,7 @@ var ORNEK_GONDERILER = true;  // Ayşe, Mehmet ve Elif'in örnek gönderileri ak
       },
       deleteTelif: function (id) { return sb.from("telif_bildirimleri").delete().eq("id", id).then(chk); },
       followState: function (uid) {
+        if (current && current.misafir) return Promise.resolve({ ben: "yok", takipci: "–", takip: "–", engelledim: false });
         function say(sutun, deger) { return sb.from("takipler").select("onayli", { count: "exact", head: true }).eq(sutun, deger).eq("onayli", true).then(function (r) { if (r.error) throw sbErr(r.error); return r.count || 0; }); }
         return Promise.all([
           uid === current.uid ? Promise.resolve({ data: null }) : sb.from("takipler").select("onayli").eq("takip_eden", current.uid).eq("takip_edilen", uid).maybeSingle(),
@@ -2296,6 +2321,7 @@ var ORNEK_GONDERILER = true;  // Ayşe, Mehmet ve Elif'in örnek gönderileri ak
     return {
       mode: "local",
       onChange: function (f) { cb = f; emit(); },
+      misafir: function () {},
       onRecovery: function () {},
       verifyCode: function () { return Promise.reject(fail("tg/no-config-reset")); },
       resendCode: function () { return Promise.resolve(); },
@@ -2465,7 +2491,7 @@ var ORNEK_GONDERILER = true;  // Ayşe, Mehmet ve Elif'in örnek gönderileri ak
   var DATA = null, USER = null, ST = null, route = "home";
   function stKey() { return "tg_durum_" + USER.uid; }
   function loadState() { ST = store.get(stKey(), null) || { liked: {}, saved: {}, comments: {} }; ST.gecmis = ST.gecmis || []; }
-  function saveState() { store.set(stKey(), ST); }
+  function saveState() { if (USER && !USER.misafir) store.set(stKey(), ST); }
   function postById(id) { for (var i = 0; i < DATA.gonderiler.length; i++) if (DATA.gonderiler[i].id === id) return DATA.gonderiler[i]; return null; }
   function person(k) { return DATA.kullanicilar[k]; }
   function likeCount(p) { return p.begeni + (ST.liked[p.id] ? 1 : 0); }
@@ -2670,6 +2696,9 @@ var ORNEK_GONDERILER = true;  // Ayşe, Mehmet ve Elif'in örnek gönderileri ak
     if (!USER || !DATA) return;
     setTimeout(yanMenu, 0);
     var h = location.hash.replace("#", "");
+    if (USER.misafir && /^(mesajlar|bildirimler|mesaj-|paylas|duzenle-|profil|kaydedilenler|engellenenler|yonetim|liste-)/.test(h)) {
+      history.replaceState(null, "", location.pathname + location.search); h = ""; setTimeout(girisIste, 0);
+    }
     stopMaps();
     if (h.indexOf("gonderi-") === 0 && postById(h.slice(8))) return renderDetail(postById(h.slice(8)));
     if (h === "kaydedilenler") return renderFeed("saved");
@@ -2778,7 +2807,7 @@ var ORNEK_GONDERILER = true;  // Ayşe, Mehmet ve Elif'in örnek gönderileri ak
     var home = kind !== "saved";
     var list = DATA.gonderiler.filter(function (p) { return home ? akisFiltre(p) : ST.saved[p.id]; });
     var html = (kind === "saved" ? '<h1 class="view-head">Kaydedilenler</h1>' : '<h1 class="sr">Ana sayfa</h1>' +
-      (Veri.mode === "cloud" ? '<div class="akis-sekme" role="tablist"><button type="button" role="tab" data-sekme="herkes" aria-selected="' + (akisSekme === "herkes") + '">Herkes</button><button type="button" role="tab" data-sekme="takip" aria-selected="' + (akisSekme === "takip") + '">Takip ettiklerim</button></div>' : '')) + '<div class="feed">';
+      (Veri.mode === "cloud" && !USER.misafir ? '<div class="akis-sekme" role="tablist"><button type="button" role="tab" data-sekme="herkes" aria-selected="' + (akisSekme === "herkes") + '">Herkes</button><button type="button" role="tab" data-sekme="takip" aria-selected="' + (akisSekme === "takip") + '">Takip ettiklerim</button></div>' : '')) + '<div class="feed">';
     if (!list.length && !(home && dahaVar)) html += home && akisSekme === "takip"
       ? '<div class="empty">' + (TAKIP === null ? 'Takip özelliği için yönetici veritabanı güncellemesini (güncelleme-10) çalıştırmalı.' : 'Takip ettiğin kimse henüz paylaşmadı. Birinin adına basıp profilinden takip edebilirsin.') + '</div>'
       : '<p class="empty">' + (home ? 'Henüz gönderi yok.' : 'Kaydedilen gönderi yok.') + '</p>';
@@ -2830,6 +2859,7 @@ var ORNEK_GONDERILER = true;  // Ayşe, Mehmet ve Elif'in örnek gönderileri ak
     if (io) root.querySelectorAll("video").forEach(function (v) { io.observe(v); });
   }
   function doubleLike(post, slide) {
+    if (USER.misafir) return girisIste();
     var id = post.dataset.id;
     if (!ST.liked[id]) toggleLike(post);
     if (slide) { var h = document.createElement("div"); h.className = "heart-burst"; h.innerHTML = '<img src="assets/ikon-begen.png" alt="Beğenildi">'; slide.appendChild(h); setTimeout(function () { h.remove(); }, 850); }
@@ -2959,7 +2989,8 @@ var ORNEK_GONDERILER = true;  // Ayşe, Mehmet ve Elif'in örnek gönderileri ak
     wireMedia($("view"), true);
     window.scrollTo(0, 0);
     setTimeout(function () { buildLocationMap(p); buildSimilarMap(p); }, 30);
-    if (pendingFocus) { pendingFocus = false; setTimeout(function () { $("h-com").scrollIntoView({ block: "start" }); inp.focus({ preventScroll: true }); }, 120); }
+    if (USER.misafir) { inp.readOnly = true; inp.placeholder = "Yorum yazmak için giriş yap"; inp.addEventListener("click", girisIste); }
+    if (pendingFocus) { pendingFocus = false; setTimeout(function () { $("h-com").scrollIntoView({ block: "start" }); if (!USER.misafir) inp.focus({ preventScroll: true }); }, 120); }
   }
   function loadComments(p) {
     return Veri.comments(p.id).then(function (list) { p._yorumlar = list; if ($("comments") && route === "detail") renderComments(p); })
@@ -3939,7 +3970,7 @@ var ORNEK_GONDERILER = true;  // Ayşe, Mehmet ve Elif'in örnek gönderileri ak
       '<div class="sub-head"><h2>Sıralama</h2><span>Tüm konular</span></div><ol class="lider" id="gm-lider"><li class="none">Kaydediliyor…</li></ol></div>';
     window.scrollTo(0, 0);
     $("yr-tekrar").addEventListener("click", function () { soruYukle().then(yrBasla); });
-    Veri.saveScore("tarih", g.puan).catch(function (err) { toast(errText(err)); }).then(function () { liderYukle("tarih"); });
+    (USER.misafir ? Promise.resolve() : Veri.saveScore("tarih", g.puan)).catch(function (err) { toast(errText(err)); }).then(function () { liderYukle("tarih"); });
   }
   /* ===================== OYUN: HARİTADA BUL ===================== */
   var gmMod = "turkiye", GM = null, gmMap = null, gmLayer = null;
@@ -4003,6 +4034,7 @@ var ORNEK_GONDERILER = true;  // Ayşe, Mehmet ve Elif'in örnek gönderileri ak
   }
   function liderYukle(mod) {
     var k = $("gm-lider"); if (!k) return;
+    if (USER.misafir) { k.innerHTML = '<li class="none">Sıralamayı görmek ve puanını sıralamaya yazdırmak için <button type="button" class="link-btn" data-mk="giris">giriş yap</button>.</li>'; return; }
     k.innerHTML = '<li class="none">Yükleniyor…</li>';
     Veri.leaders(mod).then(function (list) { if ($("gm-lider")) $("gm-lider").innerHTML = liderHTML(list); })
       .catch(function (err) { if ($("gm-lider")) $("gm-lider").innerHTML = '<li class="none">' + esc(errText(err)) + '</li>'; });
@@ -4096,7 +4128,7 @@ var ORNEK_GONDERILER = true;  // Ayşe, Mehmet ve Elif'in örnek gönderileri ak
       '<button class="btn btn-primary" type="button" id="gm-tekrar">Tekrar oyna</button>' +
       '<div class="sub-head"><h2>Sıralama</h2><span>' + (g.mod === "turkiye" ? "Türkiye" : "Dünya") + '</span></div><ol class="lider" id="gm-lider"><li class="none">Kaydediliyor…</li></ol></div>';
     $("gm-tekrar").addEventListener("click", function () { gmMod = g.mod; gmBasla(); });
-    Veri.saveScore(g.mod, toplam).catch(function (err) { toast(errText(err)); }).then(function () { liderYukle(g.mod); });
+    (USER.misafir ? Promise.resolve() : Veri.saveScore(g.mod, toplam)).catch(function (err) { toast(errText(err)); }).then(function () { liderYukle(g.mod); });
   }
 
   /* ===================== PROFİL ===================== */
@@ -4848,11 +4880,12 @@ var ORNEK_GONDERILER = true;  // Ayşe, Mehmet ve Elif'in örnek gönderileri ak
   /* ===================== MENÜ ===================== */
   function renderMenu() {
     var cur = route;
-    var items = MENU.concat(USER.rol === "admin" ? [{ id: "admin", label: "Yönetim", icon: '<path d="M12 3 4 6v6c0 4.5 3.4 8.3 8 9 4.6-.7 8-4.5 8-9V6z"/><path d="m9 12 2 2 4-4"/>' }] : []);
+    var items = (USER.misafir ? MENU.filter(function (m) { return ["share", "saved", "profile"].indexOf(m.id) < 0; }) : MENU).concat(USER.rol === "admin" ? [{ id: "admin", label: "Yönetim", icon: '<path d="M12 3 4 6v6c0 4.5 3.4 8.3 8 9 4.6-.7 8-4.5 8-9V6z"/><path d="m9 12 2 2 4-4"/>' }] : []);
     $("menu-list").innerHTML = items.map(function (m) {
       var ic = m.icon ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + m.icon + '</svg>' : "";
       return '<li><button type="button" data-id="' + m.id + '"' + (m.cls ? ' class="' + m.cls + '"' : "") + (m.id === cur ? ' aria-current="page"' : "") + '>' + ic + '<span>' + m.label + '</span></button></li>';
     }).join("");
+    if (USER.misafir) { $("me").innerHTML = '<div class="me-misafir"><p>Misafir olarak geziniyorsun. Paylaşmak ve etkileşim için hesap aç.</p><button class="btn btn-primary" type="button" data-mk="kayit">Kayıt Ol</button><button class="btn-sec" type="button" data-mk="giris">Giriş Yap</button></div>'; return; }
     $("me").innerHTML = '<div class="me-row">' + avatarHTML(USER.name, "var(--accent)", USER.photo) +
       '<div class="me-id"><strong>' + esc(USER.name) + (USER.rol === "admin" ? ' <span class="badge-admin">Yönetici</span>' : '') + '</strong><span>' + esc(USER.email) + '</span><span>Giriş: ' + esc(USER.method) + '</span></div></div>' +
       '<div class="stats"><div><b>' + myPosts().length + '</b><span>Gönderi</span></div><div><b>' + Object.keys(ST.liked).length + '</b><span>Beğeni</span></div><div><b>' + Object.keys(ST.saved).length + '</b><span>Kayıtlı</span></div></div>';
@@ -4894,6 +4927,11 @@ var ORNEK_GONDERILER = true;  // Ayşe, Mehmet ve Elif'in örnek gönderileri ak
     document.querySelectorAll("#theme-seg button").forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.t === (t || "system"))); });
   }
   $("btn-settings").addEventListener("click", function () {
+    $("btn-logout").textContent = USER.misafir ? "Misafir modundan çık" : "Çıkış Yap";
+    if (USER.misafir) {
+      $("account").innerHTML = '<div class="me-misafir"><p>Misafir olarak geziniyorsun.</p><button class="btn btn-primary" type="button" data-mk="kayit">Kayıt Ol</button><button class="btn-sec" type="button" data-mk="giris">Giriş Yap</button></div>';
+      yukleGoster(); $("settings").hidden = false; return;
+    }
     $("account").innerHTML = avatarHTML(USER.name, "var(--accent)", USER.photo) + '<div><strong>' + esc(USER.name) + '</strong><span>' + esc(USER.email) + '</span><span>Giriş yöntemi: ' + esc(USER.method) + '</span></div>';
     $("set-gizli").checked = !!USER.gizli;
     $("sil-onay").hidden = true; $("sil-yazi").value = ""; $("sil-evet").disabled = true;
@@ -4961,10 +4999,10 @@ var ORNEK_GONDERILER = true;  // Ayşe, Mehmet ve Elif'in örnek gönderileri ak
   }
   function kapatSurpriz() { $("egg-player").innerHTML = ""; }
   new MutationObserver(function () { if ($("egg").hidden) kapatSurpriz(); }).observe($("egg"), { attributes: true, attributeFilter: ["hidden"] });
-  $("btn-logout").addEventListener("click", function () { closeAll(); Veri.signOut(); });
+  $("btn-logout").addEventListener("click", function () { closeAll(); if (USER && USER.misafir) misafirCik(); else Veri.signOut(); });
 
   /* ===================== GENEL ===================== */
-  function closeAll() { ["drawer", "settings", "send", "report", "egg"].concat(authMode === "birth" || (authMode === "newpass" && kurtarma) ? [] : ["auth"]).forEach(function (id) { $(id).hidden = true; }); $("btn-left").getAttribute("aria-expanded") && $("btn-left").setAttribute("aria-expanded", "false"); }
+  function closeAll() { ["drawer", "settings", "send", "report", "egg", "misafir-kutu"].concat(authMode === "birth" || (authMode === "newpass" && kurtarma) ? [] : ["auth"]).forEach(function (id) { $(id).hidden = true; }); $("btn-left").getAttribute("aria-expanded") && $("btn-left").setAttribute("aria-expanded", "false"); }
   document.addEventListener("click", function (e) {
     var am = $("sh-add-menu"); if (am && !am.hidden && !e.target.closest(".add-wrap")) { am.hidden = true; $("sh-add") && $("sh-add").setAttribute("aria-expanded", "false"); }
     var c = e.target.closest("[data-close]"); if (c) { $(c.dataset.close).hidden = true; return; }
@@ -4979,7 +5017,7 @@ var ORNEK_GONDERILER = true;  // Ayşe, Mehmet ve Elif'in örnek gönderileri ak
   (function () {
     var var_ = false;
     try { for (var i = 0; i < localStorage.length; i++) { var k = localStorage.key(i); if (/^sb-.*-auth-token$/.test(k) || k === "tg_oturum") { var_ = true; break; } } } catch (e) {}
-    if (/access_token=|type=signup|type=recovery|type=magiclink/.test(location.hash)) var_ = true;
+    if (/access_token=|type=signup|type=recovery|type=magiclink/.test(location.hash) || misafirIsaretli()) var_ = true;
     if (!var_) return;
     $("login").classList.add("aciliyor");
     setTimeout(function () { $("login").classList.remove("aciliyor"); }, 15000);
@@ -5004,33 +5042,73 @@ var ORNEK_GONDERILER = true;  // Ayşe, Mehmet ve Elif'in örnek gönderileri ak
       : "Bağlantı açılamadı (" + e.replace(/\+/g, " ") + "). Şifremi unuttum'dan yeni bağlantı iste.";
     setTimeout(function () { if (!USER) { openAuth("signin"); msg(metin, ""); } else toast(metin); }, 700);
   })();
-  Veri.onChange(function (u) {
-    if (canliKapat) { canliKapat(); canliKapat = null; }
-    if (u && (u.engel || (u.yasakli && u.rol !== "admin"))) { Veri.signedIn = true; return showBan(u.engel || "hesap"); }
-    Veri.signedIn = !!u;
-    if (!u && engelNeden === "hesap") { engelNeden = null; Veri.access().then(function (d) { if (d.engelli && d.neden === "ip" && !USER) showBan("ip"); }); }
-    USER = u;
-    if (!u) { ST = null; stopMaps(); if (location.hash) history.replaceState(null, "", location.pathname + location.search); showLogin(); return; }
-    loadState(); applyProfile();
+  /* ===================== MİSAFİR MODU ===================== */
+  // Kayıt olmadan yalnızca okuma: akış, keşfet, haritalar, gönderiler, herkese açık profiller ve oyunlar.
+  // Yazma gerektiren her şey "Hesap gerekli" penceresini açar; veritabanı da giriş yapmamış kişinin yazmasına izin vermez.
+  var MISAFIR_ID = "00000000-0000-0000-0000-000000000000";
+  function misafirIsaret(v) { try { if (v) sessionStorage.setItem("tg_misafir", "1"); else sessionStorage.removeItem("tg_misafir"); } catch (e) {} }
+  function misafirIsaretli() { try { return sessionStorage.getItem("tg_misafir") === "1"; } catch (e) { return false; } }
+  function girisIste() { closeAll(); $("misafir-kutu").hidden = false; setTimeout(function () { var b = $("misafir-kutu").querySelector("[data-mk]"); b && b.focus(); }, 50); }
+  function misafirGir() {
+    if (engelNeden === "ip") return showBan("ip");
+    misafirIsaret(true);
+    USER = { uid: MISAFIR_ID, misafir: true, email: "", name: "Misafir", photo: "", method: "Misafir", bio: "", ilgi: [], rol: "misafir", yasakli: false, gizli: false, yasOnayi: true, okul: "", sube: "", okulKurulu: false };
+    Veri.misafir(USER); Veri.signedIn = false;
+    ST = { liked: {}, saved: {}, comments: {}, gecmis: [] }; akisSekme = "herkes";
+    if (!welcome) welcome = "Misafir olarak geziniyorsun. Beğenmek, yorum yapmak ve paylaşmak için giriş yap.";
+    uygulamayiAc();
+  }
+  function misafirCik() {
+    misafirIsaret(false); Veri.misafir(null); USER = null; ST = null; stopMaps();
+    document.body.classList.remove("misafir"); $("misafir-serit").hidden = true;
+    if (location.hash) history.replaceState(null, "", location.pathname + location.search);
+    showLogin();
+  }
+  $("btn-misafir").addEventListener("click", misafirGir);
+  var MISAFIR_KAPALI = '[data-a="like"],[data-a="save"],[data-a="send"],[data-a="report"],[data-a="comment"],[data-yanit],[data-yb],[data-ysik],[data-msik],[data-liste],[data-go="paylas"],#btn-inbox,#btn-bell,#ps-takip,#ps-mesaj,#ps-daha,#drawer button[data-id="share"],#drawer button[data-id="saved"],#drawer button[data-id="profile"]';
+  document.addEventListener("click", function (e) {
+    var mk = e.target.closest("[data-mk]");
+    if (mk) { e.preventDefault(); e.stopPropagation(); closeAll(); openAuth(mk.dataset.mk === "kayit" ? "signup" : "signin"); return; }
+    if (!USER || !USER.misafir || !e.target.closest(MISAFIR_KAPALI)) return;
+    e.preventDefault(); e.stopPropagation(); girisIste();
+  }, true);
+
+  function uygulamayiAc() {
+    var misafir = USER.misafir;
+    document.body.classList.toggle("misafir", !!misafir); $("misafir-serit").hidden = !misafir;
     dataReady.then(function (d) {
       DATA = d; if (!SEED) SEED = d.gonderiler.slice(); buildCatalog();
       return loadUserPosts();
     }).then(function () {
+      if (!USER) return;
       showApp();
       if (welcome) { toast(welcome); welcome = ""; }
+      if (misafir) return;
       var ek = eksikBilgiler();
       if (kurtarma) openAuth("newpass"); else if (ek.yas || ek.okul) openAuth("birth");
       canliBaslat();
       clearInterval(badgeTimer); badgeTimer = setInterval(function () {
-        if (!USER || document.hidden) return;
+        if (!USER || USER.misafir || document.hidden) return;
         rozetGuncelle();
         Veri.access().then(function (d) { if (d.engelli && USER) showBan(d.neden); });
       }, 60000);
     }).catch(function () {
       // Veriler gelmese bile giriş tamamlanır; akış boş gösterilir.
+      if (!USER) return;
       DATA = DATA || { kullanicilar: {}, gonderiler: [], kaynaklar: {} }; SEED = SEED || []; showApp();
       toast("Gönderiler yüklenemedi. İnternet bağlantını kontrol edip sayfayı yenile.");
     });
+  }
+  Veri.onChange(function (u) {
+    if (canliKapat) { canliKapat(); canliKapat = null; }
+    if (u && (u.engel || (u.yasakli && u.rol !== "admin"))) { Veri.signedIn = true; return showBan(u.engel || "hesap"); }
+    Veri.signedIn = !!u;
+    if (!u && engelNeden === "hesap") { engelNeden = null; Veri.access().then(function (d) { if (d.engelli && d.neden === "ip" && !USER) showBan("ip"); }); }
+    if (u) misafirIsaret(false);
+    USER = u;
+    if (!u) { ST = null; stopMaps(); if (misafirIsaretli()) return misafirGir(); if (location.hash) history.replaceState(null, "", location.pathname + location.search); showLogin(); return; }
+    loadState(); applyProfile();
+    uygulamayiAc();
   });
   var genisMi = matchMedia("(min-width: 1000px)");
   function yanMenu() { if (USER && DATA && genisMi.matches && !$("app").hidden) renderMenu(); }
