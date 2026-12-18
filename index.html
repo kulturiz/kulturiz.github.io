@@ -979,6 +979,10 @@ body.in-app::before { content: ""; position: fixed; inset: 0 0 auto; height: env
 .heart-burst { position: absolute; left: 50%; top: 50%; width: 96px; height: 96px; margin: -48px 0 0 -48px; z-index: 3; color: #fff; filter: drop-shadow(0 4px 14px rgba(0,0,0,.4)); pointer-events: none; animation: burst .8s ease forwards; }
 .ok { position: absolute; top: 50%; z-index: 3; width: 34px; height: 34px; margin-top: -17px; display: grid; place-items: center; padding: 0; border: 0; border-radius: 50%; background: rgba(255,255,255,.92); color: #16212b; box-shadow: 0 1px 6px rgba(0,0,0,.35); cursor: pointer; opacity: .9; }
 .ok[hidden] { display: none; }
+.vid-isleme { position: fixed; z-index: 90; right: 12px; bottom: calc(12px + env(safe-area-inset-bottom, 0px)); display: flex; align-items: center; gap: 10px; max-width: min(320px, calc(100% - 24px)); padding: 8px 12px 8px 8px; border-radius: 14px; background: var(--surface); color: var(--fg); box-shadow: var(--shadow), 0 0 0 1px var(--line); font-size: .85rem; font-weight: 600; }
+.vid-isleme[hidden] { display: none; }
+.vi-kutu { width: 56px; height: 56px; flex: none; border-radius: 10px; overflow: hidden; background: #000; }
+.vi-kutu video { width: 100%; height: 100%; object-fit: cover; display: block; }
 .ok svg { width: 18px; height: 18px; }
 .ok:hover, .ok:focus-visible { opacity: 1; background: #fff; }
 .ok-sol { left: 10px; } .ok-sag { right: 10px; }
@@ -1284,9 +1288,9 @@ img.ev-ic { width: 18px; height: 18px; vertical-align: -4px; margin-right: 4px; 
 .lider b { font-variant-numeric: tabular-nums; }
 .lider .none, .lider li.none { color: var(--muted); justify-content: center; border: 0; }
 .game-page { display: flex; flex-direction: column; height: calc(100vh - 57px - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px)); height: calc(100dvh - 57px - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px)); }
-.gm-card { display: flex; flex-direction: column; border-bottom: 1px solid var(--line); background: var(--surface); max-height: 48%; overflow-y: auto; flex: none; }
+.gm-card { display: flex; flex-direction: column; border-bottom: 1px solid var(--line); background: var(--surface); max-height: 42%; overflow-y: auto; flex: none; overscroll-behavior: contain; }
 .gm-card.page-pad { padding: 0; }
-.gm-kapak { position: relative; flex: none; height: clamp(130px, 27vh, 260px); background: #222; overflow: hidden; }
+.gm-kapak { position: relative; flex: none; height: clamp(110px, 24vh, 250px); background: #222; overflow: hidden; }
 .gm-kapak img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .gm-ust { position: absolute; inset: auto 0 0; display: grid; gap: 1px; padding-top: 40px; padding-bottom: 10px; color: #fff; background: linear-gradient(180deg, rgba(0,0,0,0), rgba(0,0,0,.72)); }
 .gm-ust small { font-size: .76rem; font-weight: 600; opacity: .9; font-variant-numeric: tabular-nums; }
@@ -1300,7 +1304,8 @@ img.ev-ic { width: 18px; height: 18px; vertical-align: -4px; margin-right: 4px; 
 .gm-info strong { font-size: 1.12rem; }
 .gm-info span { color: var(--muted); font-size: .88rem; }
 .gm-info p { margin: 4px 0 0; font-size: .88rem; line-height: 1.45; }
-.gm-map { min-height: 200px; cursor: crosshair; }
+.gm-map { min-height: 180px; cursor: crosshair; touch-action: none; }
+.game-page .bigmap { min-height: 180px; }
 .gm-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-top: 10px; padding-bottom: max(10px, env(safe-area-inset-bottom, 0px)); border-top: 1px solid var(--line); background: var(--surface); }
 .gm-bar span { font-size: .92rem; }
 .gm-p { color: var(--accent); }
@@ -2701,6 +2706,7 @@ var ORNEK_GONDERILER = true;  // Ayşe, Mehmet ve Elif'in örnek gönderileri ak
   function router() {
     if (!USER || !DATA) return;
     setTimeout(yanMenu, 0);
+    $("misafir-serit").hidden = !USER.misafir;
     var h = location.hash.replace("#", "");
     if (USER.misafir && /^(mesajlar|bildirimler|mesaj-|paylas|duzenle-|profil|kaydedilenler|engellenenler|yonetim|liste-)/.test(h)) {
       history.replaceState(null, "", location.pathname + location.search); h = ""; setTimeout(girisIste, 0);
@@ -3054,7 +3060,7 @@ var ORNEK_GONDERILER = true;  // Ayşe, Mehmet ve Elif'in örnek gönderileri ak
     function sync() { var z = map.getZoom(); img.setOpacity(z >= 5 ? 0 : 1); if (land) land.setStyle({ fillOpacity: z >= 5 ? 1 : 0, opacity: z >= 5 ? 1 : .8 }); }
     coasts().then(function (g) {
       if (!g || maps.indexOf(map) < 0) return;
-      land = L.geoJSON(g, { interactive: false, style: { color: "#8f8a6e", weight: 1, fillColor: "#e6e0c6", fillOpacity: 1 } }).addTo(map);
+      land = L.geoJSON(g, { interactive: false, renderer: L.canvas({ padding: 0.3 }), smoothFactor: 1.5, style: { color: "#8f8a6e", weight: 1, fillColor: "#e6e0c6", fillOpacity: 1 } }).addTo(map);
       sync();
     });
     map.on("zoomend", sync); sync();
@@ -3397,79 +3403,158 @@ var ORNEK_GONDERILER = true;  // Ayşe, Mehmet ve Elif'in örnek gönderileri ak
 
   // Video küçültme (WhatsApp gibi): en uzun kenar 1280 px, bit hızı süreye göre ayarlanır; hedef en fazla ~14 MB.
   // Yeniden kodlama, videonun içindeki GPS konumu gibi gizli bilgileri de siler. Birkaç karesi denetçiden geçirilir.
-  var VIDEO_HEDEF = 14 * 1000 * 1000;
-  function videoKucult(file, ilerleme) {
+  // Telefon tarayıcıları ekranda görünmeyen videoları durdurduğu için video, işlenirken köşedeki küçük
+  // "Video hazırlanıyor" kartında görünür şekilde oynatılır. Videolar sırayla (aynı anda tek video) işlenir.
+  var VIDEO_HEDEF = 14 * 1000 * 1000, videoSira = Promise.resolve(), sesBaglam = null;
+  // Dosya seçilir seçilmez (kullanıcı dokunuşunun içinde) çağrılır: iPhone'da sesli oynatma ve ses kaydı ancak böyle açılır.
+  function videoOnHazirlik(file) {
+    var v = document.createElement("video"), u = URL.createObjectURL(file);
+    v.playsInline = true; v.setAttribute("playsinline", ""); v.preload = "auto"; v.src = u;
+    var h = { v: v, u: u, basladi: false };
+    try {
+      var AC = window.AudioContext || window.webkitAudioContext;
+      if (AC && !sesBaglam) sesBaglam = new AC();
+      if (sesBaglam && sesBaglam.state === "suspended") sesBaglam.resume().catch(function () {});
+    } catch (e) { sesBaglam = null; }
+    try { var ilk = v.play(); if (ilk && ilk.then) ilk.then(function () { if (!h.basladi) { v.pause(); try { v.currentTime = 0; } catch (e) {} } }, function () {}); } catch (e) {}
+    return h;
+  }
+  var vidKart = null;
+  function vidKartGoster(v, metin) {
+    if (!vidKart) {
+      vidKart = document.createElement("div"); vidKart.className = "vid-isleme"; vidKart.setAttribute("role", "status");
+      vidKart.innerHTML = '<div class="vi-kutu"></div><span class="vi-metin"></span>';
+      document.body.appendChild(vidKart);
+    }
+    var kutu = vidKart.querySelector(".vi-kutu"); if (v && v.parentNode !== kutu) { kutu.innerHTML = ""; kutu.appendChild(v); }
+    vidKart.querySelector(".vi-metin").textContent = metin; vidKart.hidden = false;
+  }
+  function vidKartKapat() { if (vidKart) { vidKart.remove(); vidKart = null; } }
+  function videoKucult(file, ilerleme, h) {
     return new Promise(function (res, rej) {
       var MR = window.MediaRecorder, cv = document.createElement("canvas");
       if (!MR || !cv.captureStream) return rej(new Error("tg/video-destek"));
-      var turler = ["video/mp4;codecs=avc1.42E01E,mp4a.40.2", "video/mp4;codecs=avc1", "video/mp4", "video/webm;codecs=vp9,opus", "video/webm;codecs=vp8,opus", "video/webm"];
+      var turler = ["video/mp4;codecs=avc1.42E01E,mp4a.40.2", "video/mp4;codecs=avc1,mp4a.40.2", "video/mp4;codecs=avc1", "video/mp4", "video/webm;codecs=vp9,opus", "video/webm;codecs=vp8,opus", "video/webm"];
       var mime = turler.filter(function (t) { return MR.isTypeSupported && MR.isTypeSupported(t); })[0];
       if (!mime) return rej(new Error("tg/video-destek"));
-      var v = document.createElement("video"), u = URL.createObjectURL(file), bitti = false, kareler = [], ac = null;
-      v.playsInline = true; v.setAttribute("playsinline", ""); v.preload = "auto"; v.src = u;
-      // Bazı tarayıcılar yalnızca sayfadaki videoların karelerini çözer: görünmez şekilde sayfaya eklenir.
-      v.style.cssText = "position:fixed;left:-10px;top:0;width:2px;height:2px;opacity:0;pointer-events:none";
-      document.body.appendChild(v);
-      function temizle() { try { v.pause(); } catch (e) {} v.remove(); URL.revokeObjectURL(u); if (ac) { try { ac.close(); } catch (e) {} } }
-      v.onerror = function () { temizle(); rej(new Error((file.name || "Video") + " açılamadı.")); };
-      v.onloadedmetadata = function () {
-        var sure = v.duration || 60, w = v.videoWidth || 1280, h = v.videoHeight || 720, k = Math.min(1, 1280 / Math.max(w, h));
-        cv.width = Math.round(w * k / 2) * 2; cv.height = Math.round(h * k / 2) * 2;
-        var ctx = cv.getContext("2d"), akis = cv.captureStream(30);
+      h = h || videoOnHazirlik(file);
+      var v = h.v, u = h.u, bitti = false, kareler = [], kayit = null, bekci = null, sonZaman = -1, sonIlerleme = Date.now();
+      vidKartGoster(v, "Video hazırlanıyor %0 · Bu sayfada kal");
+      function temizle() {
+        bitti = true; clearInterval(bekci); document.removeEventListener("visibilitychange", gorunurluk);
+        try { v.pause(); } catch (e) {} v.removeAttribute("src"); try { v.load(); } catch (e) {} URL.revokeObjectURL(u); vidKartKapat();
+      }
+      function hata(m) { if (bitti) return; try { if (kayit && kayit.state !== "inactive") { kayit.onstop = null; kayit.stop(); } } catch (e) {} temizle(); rej(new Error(m)); }
+      // Sayfadan çıkılınca (ekran kilidi, başka uygulama) kayıt duraklatılır, dönünce kaldığı yerden sürer.
+      function gorunurluk() {
+        if (!kayit || bitti) return;
+        if (document.hidden) { try { v.pause(); if (kayit.state === "recording") kayit.pause(); } catch (e) {} }
+        else { try { if (kayit.state === "paused") kayit.resume(); } catch (e) {} sonIlerleme = Date.now(); v.play().catch(function () {}); }
+      }
+      v.onerror = function () { hata((file.name || "Video") + " açılamadı. Bu video biçimi desteklenmiyor olabilir."); };
+      function basla() {
+        if (h.basladi || bitti) return; h.basladi = true;
+        var sure = isFinite(v.duration) && v.duration > 0 ? v.duration : 60, w = v.videoWidth || 1280, hh = v.videoHeight || 720, k = Math.min(1, 1280 / Math.max(w, hh));
+        cv.width = Math.round(w * k / 2) * 2; cv.height = Math.round(hh * k / 2) * 2;
+        var ctx = cv.getContext("2d"), akis = cv.captureStream(30), sesVar = false;
         // Ses: hoparlöre verilmeden yalnızca kayda yönlendirilir.
         try {
-          var AC = window.AudioContext || window.webkitAudioContext; ac = new AC();
-          var kaynak = ac.createMediaElementSource(v), hedef = ac.createMediaStreamDestination();
-          kaynak.connect(hedef); hedef.stream.getAudioTracks().forEach(function (t) { akis.addTrack(t); });
-        } catch (e) { v.muted = true; }
+          if (sesBaglam && sesBaglam.state === "running") {
+            var kaynak = sesBaglam.createMediaElementSource(v), hedef = sesBaglam.createMediaStreamDestination();
+            kaynak.connect(hedef); hedef.stream.getAudioTracks().forEach(function (t) { akis.addTrack(t); }); sesVar = true;
+          }
+        } catch (e) {}
+        if (!sesVar) v.muted = true;
         var toplamBit = VIDEO_HEDEF * 8 / sure * 0.9, vbit = Math.max(350000, Math.min(2500000, toplamBit - 96000));
-        var kayit = new MR(akis, { mimeType: mime, videoBitsPerSecond: Math.round(vbit), audioBitsPerSecond: 96000 }), parcalar = [];
+        try { kayit = new MR(akis, { mimeType: mime, videoBitsPerSecond: Math.round(vbit), audioBitsPerSecond: 96000 }); }
+        catch (e) { try { kayit = new MR(akis); } catch (e2) { return hata("tg/video-destek"); } }
+        var parcalar = [];
         kayit.ondataavailable = function (e) { if (e.data && e.data.size) parcalar.push(e.data); };
         kayit.onstop = function () {
-          temizle();
-          var blob = new Blob(parcalar, { type: mime.split(";")[0] });
+          if (bitti) return; temizle();
+          var blob = new Blob(parcalar, { type: (kayit.mimeType || mime).split(";")[0] });
+          if (!blob.size) return rej(new Error("Video işlenemedi. Tekrar dene."));
           res({ blob: blob, kareler: kareler });
         };
         var orneklenecek = [0.15, 0.5, 0.85];
         function ciz() {
           if (bitti) return;
-          ctx.drawImage(v, 0, 0, cv.width, cv.height);
-          var oran = v.currentTime / sure;
-          ilerleme && ilerleme(Math.min(99, Math.round(oran * 100)));
-          if (orneklenecek.length && oran >= orneklenecek[0]) {
+          if (v.readyState >= 2) ctx.drawImage(v, 0, 0, cv.width, cv.height);
+          var oran = Math.min(1, v.currentTime / sure), y = Math.min(99, Math.round(oran * 100));
+          ilerleme && ilerleme(y);
+          if (vidKart) vidKart.querySelector(".vi-metin").textContent = "Video hazırlanıyor %" + y + " · Bu sayfada kal";
+          if (orneklenecek.length && oran >= orneklenecek[0] && v.readyState >= 2) {
             orneklenecek.shift();
             var kk = document.createElement("canvas"); kk.width = 224; kk.height = Math.round(224 * cv.height / cv.width) || 224;
             kk.getContext("2d").drawImage(cv, 0, 0, kk.width, kk.height); kareler.push(kk);
           }
-          setTimeout(ciz, 33);
+          if (window.requestAnimationFrame && !document.hidden) requestAnimationFrame(function () { setTimeout(ciz, 16); }); else setTimeout(ciz, 33);
         }
-        v.onended = function () { if (bitti) return; bitti = true; setTimeout(function () { kayit.stop(); }, 150); };
-        var bekleme = setTimeout(function () { if (!bitti) { bitti = true; kayit.stop(); } }, (sure * 2 + 20) * 1000);
+        v.onended = function () { if (bitti) return; setTimeout(function () { if (!bitti && kayit.state !== "inactive") kayit.stop(); }, 150); };
+        // Bekçi: video ilerlemiyorsa yeniden oynatmayı dene; uzun süre takılırsa vazgeç.
+        bekci = setInterval(function () {
+          if (bitti || document.hidden) { sonIlerleme = Date.now(); return; }
+          if (v.currentTime !== sonZaman) { sonZaman = v.currentTime; sonIlerleme = Date.now(); return; }
+          var bekleme = Date.now() - sonIlerleme;
+          if (bekleme > 4000) v.play().catch(function () { v.muted = true; v.play().catch(function () {}); });
+          if (bekleme > 20000) hata("tg/video-takildi");
+        }, 1000);
+        document.addEventListener("visibilitychange", gorunurluk);
+        try { v.currentTime = 0; } catch (e) {}
         kayit.start(1000); ciz();
         var oynat = v.play();
-        if (oynat && oynat.catch) oynat.catch(function () { v.muted = true; v.play().catch(function () { clearTimeout(bekleme); bitti = true; try { kayit.stop(); } catch (e) {} temizle(); rej(new Error("Video işlenemedi. Sayfada kalıp tekrar dene.")); }); });
+        if (oynat && oynat.catch) oynat.catch(function () { v.muted = true; v.play().catch(function () {}); });
+      }
+      if (v.readyState >= 1) basla(); else v.addEventListener("loadedmetadata", basla, { once: true });
+    });
+  }
+  // Küçültülemeyen ama zaten küçük olan videolar için denetim karelerini videoda ileri sararak alır.
+  function videoKareleri(file) {
+    return new Promise(function (res) {
+      var v = document.createElement("video"), u = URL.createObjectURL(file), kareler = [], noktalar = [0.15, 0.5, 0.85], zaman = setTimeout(bitir, 15000);
+      v.muted = true; v.playsInline = true; v.preload = "auto"; v.src = u;
+      function bitir() { clearTimeout(zaman); v.removeAttribute("src"); try { v.load(); } catch (e) {} URL.revokeObjectURL(u); res(kareler); }
+      function sonraki() { if (!noktalar.length) return bitir(); try { v.currentTime = (v.duration || 1) * noktalar.shift(); } catch (e) { bitir(); } }
+      v.onseeked = function () {
+        try { var kk = document.createElement("canvas"); kk.width = 224; kk.height = Math.round(224 * (v.videoHeight || 1) / (v.videoWidth || 1)) || 224; kk.getContext("2d").drawImage(v, 0, 0, kk.width, kk.height); kareler.push(kk); } catch (e) {}
+        sonraki();
       };
+      v.onloadeddata = sonraki; v.onerror = bitir;
+    });
+  }
+  function kareDenetle(kareler) {
+    return Promise.all(kareler.map(function (k) { return denetle(k).catch(function () { return { uygunsuz: false }; }); })).then(function (sonuclar) {
+      var kotu = sonuclar.filter(function (x) { return x.uygunsuz; })[0];
+      if (kotu) throw new Error("Bu video " + kotu.neden + " içerdiği için paylaşılamaz. Hatalı olduğunu düşünüyorsan yöneticiye yaz.");
     });
   }
   // Seçilen bir videoyu arka planda hazırlar (küçültür + denetler). Sonuç pk.hazir sözünde tutulur.
   function videoHazirla(pk) {
-    pk.durum = "Hazırlanıyor %0";
-    pk.hazir = videoKucult(pk.file, function (y) { pk.durum = "Hazırlanıyor %" + y; var t = document.querySelector('[data-durum="' + pk.kimlik + '"]'); if (t) t.textContent = pk.durum; })
-      .then(function (r) {
+    var h = videoOnHazirlik(pk.file);
+    function yaz() { var t = document.querySelector('[data-durum="' + pk.kimlik + '"]'); if (t) t.textContent = pk.durum; }
+    pk.durum = picks.filter(function (x) { return x.tur === "video"; }).length > 1 ? "Sırada" : "Hazırlanıyor %0";
+    var is = videoSira.then(function () {
+      if (picks.indexOf(pk) < 0) throw new Error("tg/iptal");
+      pk.durum = "Hazırlanıyor %0"; yaz();
+      return videoKucult(pk.file, function (y) { pk.durum = "Hazırlanıyor %" + y; yaz(); }, h);
+    });
+    videoSira = is.catch(function () {});
+    pk.hazir = is.then(function (r) {
         if (r.blob.size > 15 * 1024 * 1024) throw new Error((pk.file.name || "Video") + " yeterince küçültülemedi. Daha kısa bir video seç.");
-        return Promise.all(r.kareler.map(function (k) { return denetle(k).catch(function () { return { uygunsuz: false }; }); })).then(function (sonuclar) {
-          var kotu = sonuclar.filter(function (x) { return x.uygunsuz; })[0];
-          if (kotu) throw new Error("Bu video " + kotu.neden + " içerdiği için paylaşılamaz. Hatalı olduğunu düşünüyorsan yöneticiye yaz.");
-          return r.blob;
-        });
+        return kareDenetle(r.kareler).then(function () { return r.blob; });
       }, function (e) {
-        // Tarayıcı video küçültmeyi desteklemiyorsa küçük videolar olduğu gibi yüklenir.
-        if (e && e.message === "tg/video-destek" && pk.file.size <= 15 * 1024 * 1024) return pk.file;
-        if (e && e.message === "tg/video-destek") throw new Error("Bu tarayıcı videoyu küçültemiyor. 15 MB'tan küçük bir video seç ya da Chrome/Safari ile dene.");
+        var m = e && e.message;
+        try { h.v.removeAttribute("src"); URL.revokeObjectURL(h.u); } catch (x) {}
+        if (m === "tg/iptal") throw e;
+        // Küçültme yapılamadıysa zaten küçük (15 MB altı) videolar olduğu gibi yüklenir; yine de denetlenir.
+        if ((m === "tg/video-destek" || m === "tg/video-takildi") && pk.file.size <= 15 * 1024 * 1024)
+          return videoKareleri(pk.file).then(kareDenetle).then(function () { return pk.file; });
+        if (m === "tg/video-destek") throw new Error("Bu tarayıcı videoyu küçültemiyor. 15 MB'tan küçük bir video seç ya da Chrome/Safari ile dene.");
+        if (m === "tg/video-takildi") throw new Error((pk.file.name || "Video") + " işlenirken takıldı. Ekran açıkken bu sayfada kalıp tekrar dene ya da daha kısa bir video seç.");
         throw e;
       });
-    pk.hazir.then(function () { pk.durum = "Hazır"; }, function (e) { pk.durum = "Hata"; pk.hata = e.message; })
-      .then(function () { var t = document.querySelector('[data-durum="' + pk.kimlik + '"]'); if (t) { t.textContent = pk.durum === "Hazır" ? "Hazır ✓" : "Hata"; } if (pk.hata) shErr(pk.hata); });
+    pk.hazir.then(function () { pk.durum = "Hazır"; }, function (e) { if (e && e.message === "tg/iptal") return; pk.durum = "Hata"; pk.hata = e.message; })
+      .then(function () { var t = document.querySelector('[data-durum="' + pk.kimlik + '"]'); if (t) { t.textContent = pk.durum === "Hazır" ? "Hazır ✓" : pk.durum === "Hata" ? "Hata" : pk.durum; } if (pk.hata && picks.indexOf(pk) >= 0) shErr(pk.hata); });
     pk.hazir.catch(function () {});
   }
   // Paylaşmadan önce her dosyayı hazırla: fotoğraf → (HEIC ise çevir) → küçült → denetle; video → hazırlanmış hâli.
@@ -4037,15 +4122,19 @@ var ORNEK_GONDERILER = true;  // Ayşe, Mehmet ve Elif'in örnek gönderileri ak
   // İkisinde de yer adı yok; adlar tahminden sonra çıkar. Esri açılmazsa sitenin kendi fiziki haritasına geçilir.
   var ESRI = "https://server.arcgisonline.com/ArcGIS/rest/services/";
   function fizikiBase(map) {
-    var failed = false;
-    var fiz = L.tileLayer(ESRI + "World_Physical_Map/MapServer/tile/{z}/{y}/{x}", { maxZoom: 6, attribution: "Tiles © Esri — Source: US National Park Service" }).addTo(map);
-    var uydu = L.tileLayer(ESRI + "World_Imagery/MapServer/tile/{z}/{y}/{x}", { minZoom: 7, maxZoom: 18, attribution: "Tiles © Esri — Source: Esri, Maxar, Earthstar Geographics, and the GIS User Community" }).addTo(map);
+    var failed = false, yuklendi = 0, hata = 0;
+    var ayar = { updateWhenZooming: false, updateWhenIdle: true, keepBuffer: 3, crossOrigin: false };
+    var fiz = L.tileLayer(ESRI + "World_Physical_Map/MapServer/tile/{z}/{y}/{x}", Object.assign({ maxZoom: 6, attribution: "Tiles © Esri — Source: US National Park Service" }, ayar)).addTo(map);
+    var uydu = L.tileLayer(ESRI + "World_Imagery/MapServer/tile/{z}/{y}/{x}", Object.assign({ minZoom: 7, maxZoom: 18, attribution: "Tiles © Esri — Source: Esri, Maxar, Earthstar Geographics, and the GIS User Community" }, ayar)).addTo(map);
     function yedek() { if (failed) return; failed = true; map.removeLayer(fiz); map.removeLayer(uydu); localBase(map); map.setMaxZoom(9); if (GM) GM.yedek = true; }
-    fiz.on("tileerror", yedek);
+    // Tek tük karo hatası (zayıf mobil bağlantı) yüzünden haritanın tamamı düşük çözünürlüklü yedeğe geçmesin.
+    fiz.on("tileload", function () { yuklendi++; });
+    fiz.on("tileerror", function () { hata++; if (!yuklendi && hata >= 3) yedek(); });
+    setTimeout(function () { if (!yuklendi && maps.indexOf(map) >= 0 && map.getZoom() <= 6) yedek(); }, 8000);
     map.setMaxZoom(18);
   }
   function etiketKatmani() {
-    return L.tileLayer(ESRI + "Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}", { maxZoom: 18, zIndex: 5, attribution: "Yer adları © Esri" });
+    return L.tileLayer(ESRI + "Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}", { maxZoom: 18, zIndex: 5, updateWhenZooming: false, updateWhenIdle: true, attribution: "Yer adları © Esri" });
   }
   function liderHTML(list) {
     if (!list.length) return '<li class="none">Henüz kimse oynamadı. İlk sen ol.</li>';
@@ -4090,7 +4179,8 @@ var ORNEK_GONDERILER = true;  // Ayşe, Mehmet ve Elif'in örnek gönderileri ak
       '<div class="bigmap gm-map" id="gm-map"></div>' +
       '<div class="gm-bar page-pad"><span id="gm-durum"></span><button class="chip-btn" type="button" id="gm-btn" disabled>Tahmin et</button></div></div>';
     stopMaps();
-    gmMap = newMap("gm-map", { scrollWheelZoom: true, minZoom: 2, worldCopyJump: true }); fizikiBase(gmMap);
+    $("misafir-serit").hidden = true; window.scrollTo(0, 0); gmBoyut();
+    gmMap = newMap("gm-map", { scrollWheelZoom: true, minZoom: 2, worldCopyJump: true, zoomSnap: 1, zoomDelta: 1, wheelPxPerZoomLevel: 120, wheelDebounceTime: 60, bounceAtZoomLimits: false }); fizikiBase(gmMap);
     gmLayer = L.layerGroup().addTo(gmMap);
     gmMap.on("click", function (e) {
       if (!GM || GM.bitti) return;
@@ -4102,7 +4192,18 @@ var ORNEK_GONDERILER = true;  // Ayşe, Mehmet ve Elif'in örnek gönderileri ak
     $("gm-btn").addEventListener("click", function () { if (!GM) return; if (GM.bitti) gmSonraki(); else gmTahmin(); });
     gmTur();
   }
-  function gmGorunum() { if (GM.mod === "turkiye") gmMap.setView([39.1, 35.3], 5); else gmMap.setView([30, 20], 2); }
+  function gmGorunum() { if (GM.mod === "turkiye") gmMap.setView([39.1, 35.3], 5, { animate: false }); else gmMap.setView([30, 20], 2, { animate: false }); }
+  // Oyun ekranı her telefonda tam ekrana sığar: harita ve "Tahmin et" düğmesi kaydırmadan görünür.
+  function gmBoyut() {
+    var g = document.querySelector(".game-page"); if (!g) return;
+    var yuk = window.visualViewport ? visualViewport.height : innerHeight, ust = g.getBoundingClientRect().top + (window.scrollY || 0);
+    g.style.height = Math.max(380, Math.round(yuk - ust)) + "px";
+    if (gmMap) gmMap.invalidateSize({ pan: false });
+  }
+  var gmBoyutZaman = null;
+  function gmBoyutIzle() { if (route !== "game" || !GM) return; clearTimeout(gmBoyutZaman); gmBoyutZaman = setTimeout(gmBoyut, 120); }
+  window.addEventListener("resize", gmBoyutIzle);
+  if (window.visualViewport) visualViewport.addEventListener("resize", gmBoyutIzle);
   function gmKart(x, acik, toplam) {
     var ust = '<small>Tur ' + (GM.i + 1) + '/' + GM_TUR + ' · ' + toplam.toLocaleString("tr-TR") + ' puan</small>' +
       '<strong>' + esc(x.ad) + '</strong><span>' + esc(acik ? (x.bolge || x.kategori || "") : (x.kategori || "") + (x.yazar ? " · " + x.yazar + " paylaştı" : "")) + '</span>';
@@ -4133,7 +4234,7 @@ var ORNEK_GONDERILER = true;  // Ayşe, Mehmet ve Elif'in örnek gönderileri ak
     var toplam = GM.sonuc.reduce(function (s, r) { return s + r.puan; }, 0);
     $("gm-card").innerHTML = gmKart(x, true, toplam);
     if (!GM.yedek) GM.etiket = etiketKatmani().addTo(gmMap);
-    gmMap.invalidateSize();
+    gmMap.invalidateSize({ pan: false });
     gmMap.fitBounds(L.latLngBounds([GM.tahmin, x.koordinat]), { padding: [40, 40], maxZoom: 9, animate: false });
     $("gm-durum").innerHTML = '<b>' + gmKm(d) + '</b> uzaktaydın · <b class="gm-p">+' + puan + '</b>';
     $("gm-btn").textContent = GM.i + 1 < GM_TUR ? "Sonraki" : "Sonucu gör";
