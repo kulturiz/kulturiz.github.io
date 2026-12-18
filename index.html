@@ -1437,6 +1437,9 @@ img.ev-ic { width: 18px; height: 18px; vertical-align: -4px; margin-right: 4px; 
 .edit-btn { border: 0; background: none; padding: 0; color: var(--accent); font-weight: 600; font-size: .85rem; }
 .own-acts .del-post { margin-top: 0; }
 .top-right { display: flex; align-items: center; gap: 2px; }
+/* Küçük telefonlarda (iPhone SE) üst çubuğa dört simge sığsın diye logo yazısı küçülür, en darda yalnızca işaret kalır. */
+@media (max-width: 380px) { .top-right { gap: 0; } .top-right .icon-btn { width: 36px; } .topbar-title .brand { font-size: 1.15rem; } .brand-sm { gap: 6px; } .brand-sm img { width: 26px; height: 26px; } }
+@media (max-width: 340px) { .topbar-title:not(.small) .brand-sm .brand { display: none; } }
 .inbox-btn { position: relative; margin: 0; }
 .badge-n { display: inline-grid; place-items: center; min-width: 18px; height: 18px; padding: 0 5px; border-radius: 999px; background: var(--like); color: #fff; font-size: .7rem; font-weight: 700; font-variant-numeric: tabular-nums; box-sizing: border-box; }
 .inbox-btn .badge-n { position: absolute; top: 2px; right: 0; }
@@ -1571,6 +1574,9 @@ img.ev-ic { width: 18px; height: 18px; vertical-align: -4px; margin-right: 4px; 
     <button class="icon-btn" id="btn-left" type="button" aria-label="Menüyü aç"></button>
     <p class="topbar-title" id="top-title" role="link" tabindex="0" aria-label="Ana sayfaya dön"><span class="brand-sm"><img src="assets/logo-isaret.png" alt="KültürİZ logosu"><span class="brand">Kültür<b>İZ</b></span></span></p>
     <div class="top-right">
+    <button class="icon-btn" id="btn-ara" type="button" aria-label="Kişi ara">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+    </button>
     <button class="icon-btn inbox-btn" id="btn-bell" type="button" aria-label="Bildirimler">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
       <span class="badge-n" id="bell-badge" hidden></span>
@@ -2717,6 +2723,7 @@ var ORNEK_GONDERILER = true;  // Ayşe, Mehmet ve Elif'in örnek gönderileri ak
     rozetGuncelle();
     if (h === "mesajlar") return renderInbox();
     if (h === "bildirimler") return renderNotifs();
+    if (h === "kisi-ara") return renderKisiAra();
     if (h.indexOf("mesaj-") === 0) return renderChat(h.slice(6));
     if (h === "paylas") return renderShare();
     if (h.indexOf("duzenle-") === 0) { var dp = postById(h.slice(8)); if (dp && !dp.ornek && (dp.kendi || USER.rol === "admin")) return renderShare(dp); }
@@ -4854,6 +4861,34 @@ var ORNEK_GONDERILER = true;  // Ayşe, Mehmet ve Elif'in örnek gönderileri ak
   }
   $("btn-inbox").addEventListener("click", function () { go("mesajlar"); });
   $("btn-bell").addEventListener("click", function () { go("bildirimler"); });
+  $("btn-ara").addEventListener("click", function () { go("kisi-ara"); });
+  /* Kişi ara: ada göre kullanıcı bulur, dokununca profili açar. */
+  var araQ = "", araZaman = null;
+  function renderKisiAra() {
+    route = "ara"; setTop("back", "Kişi ara");
+    $("view").innerHTML = '<div class="page page-pad">' +
+      '<label class="search" for="ara-q">' + ICON.search + '<span class="sr">Kişinin adı</span><input id="ara-q" type="search" autocomplete="off" enterkeyhint="search" placeholder="Kişinin adını yaz" value="' + esc(araQ) + '"></label>' +
+      '<ul class="send-list" id="ara-sonuc" aria-live="polite"></ul></div>';
+    var inp = $("ara-q"), kutu = $("ara-sonuc");
+    function ara() {
+      var q = araQ.trim();
+      if (q.length < 2) { kutu.innerHTML = '<li class="none">Aramak için en az 2 harf yaz.</li>'; return; }
+      kutu.innerHTML = '<li class="none">Aranıyor…</li>';
+      Veri.searchUsers(q).then(function (list) {
+        if (route !== "ara" || q !== araQ.trim()) return;
+        list = list.filter(function (u) { return !ENGEL[u.uid] && u.uid !== USER.uid; });
+        list.forEach(function (u) { kisiler[u.uid] = u; });
+        kutu.innerHTML = list.length ? list.map(function (u) {
+          return '<li><button class="kisi-av" type="button" data-kisi="' + esc(u.uid) + '" aria-label="' + esc(u.ad) + ' profilini aç">' + avatarHTML(u.ad, "#5b6b78", u.foto) + '</button>' +
+            '<div class="who"><button class="kisi-ad" type="button" data-kisi="' + esc(u.uid) + '">' + esc(u.ad) + '</button></div>' +
+            '<button class="chip-btn" type="button" data-kisi="' + esc(u.uid) + '">Profil</button></li>';
+        }).join("") : '<li class="none">“' + esc(q) + '” adında kimse bulunamadı.</li>';
+      }).catch(function (err) { if (route === "ara") kutu.innerHTML = '<li class="none">' + esc(errText(err)) + '</li>'; });
+    }
+    inp.addEventListener("input", function () { araQ = this.value; clearTimeout(araZaman); araZaman = setTimeout(ara, 250); });
+    ara();
+    setTimeout(function () { if (route === "ara") inp.focus(); }, 60);
+  }
   function zilGuncelle() {
     if (!USER) return;
     Veri.unreadNotifs().then(function (n) {
@@ -5032,7 +5067,7 @@ var ORNEK_GONDERILER = true;  // Ayşe, Mehmet ve Elif'in örnek gönderileri ak
   $("top-title").addEventListener("click", anaSayfa);
   $("top-title").addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); anaSayfa(); } });
   $("btn-left").addEventListener("click", function () {
-    if (this.dataset.act === "back") { if ((route === "person" || route === "liste" || route === "notifs" || route === "engeller") && history.length > 1) { history.back(); return; } go(route === "chat" ? "mesajlar" : route === "game" || route === "quiz" ? "kesfet" : ""); return; }
+    if (this.dataset.act === "back") { if ((route === "person" || route === "liste" || route === "notifs" || route === "engeller" || route === "ara") && history.length > 1) { history.back(); return; } go(route === "chat" ? "mesajlar" : route === "game" || route === "quiz" ? "kesfet" : ""); return; }
     renderMenu(); $("drawer").hidden = false; this.setAttribute("aria-expanded", "true");
   });
   $("drawer").addEventListener("click", function (e) {
