@@ -1706,6 +1706,7 @@ img.ev-ic { width: 18px; height: 18px; vertical-align: -4px; margin-right: 4px; 
       <p class="form-error" id="sf-hata" role="alert" hidden></p>
       <button class="btn btn-primary" type="submit" id="sf-kaydet" style="margin:0">Şifreyi değiştir</button>
     </form>
+    <button class="set-row hesap-ozel" type="button" id="set-unuttum"><span><strong>Şifremi unuttum</strong> <small id="set-unuttum-not">E-postana şifre sıfırlama bağlantısı gönderilir.</small></span><span aria-hidden="true">›</span></button>
     <button class="danger" id="btn-logout" type="button">Çıkış Yap</button>
     <button class="danger-link hesap-ozel" id="set-sil" type="button">Hesabımı sil</button>
     <div class="sil-onay hesap-ozel" id="sil-onay" hidden>
@@ -4693,7 +4694,8 @@ var ORNEK_GONDERILER = true;  // Ayşe, Mehmet ve Elif'in örnek gönderileri ak
           '<small>Katılım ' + fmtDate(u.t) + ' · ' + u.gonderi + ' gönderi · ' + u.yorum + ' yorum</small></div>' +
           (self ? '<div class="ad-acts"><span class="hint" style="margin:0">Sen</span></div>' :
             '<div class="ad-acts"><button class="btn-sec' + (u.yasakli ? '' : ' danger-txt') + '" type="button" data-ad="ban" data-id="' + esc(u.uid) + '">' + (u.yasakli ? "Yasağı kaldır" : "Yasakla") + '</button>' +
-            '<button class="btn-sec" type="button" data-ad="rol" data-id="' + esc(u.uid) + '">' + (u.rol === "admin" ? "Yöneticiliği al" : "Yönetici yap") + '</button></div>') + '</li>';
+            '<button class="btn-sec" type="button" data-ad="rol" data-id="' + esc(u.uid) + '">' + (u.rol === "admin" ? "Yöneticiliği al" : "Yönetici yap") + '</button>' +
+            (u.eposta ? '<button class="btn-sec" type="button" data-ad="sifre" data-id="' + esc(u.uid) + '">Şifre sıfırlama bağlantısı gönder</button>' : '') + '</div>') + '</li>';
       }).join("") + '</ul>' : '<p class="empty">Henüz üye yok.</p>') + '<div id="ad-ipler"></div>';
       engelliIpCiz();
     }
@@ -4756,6 +4758,18 @@ var ORNEK_GONDERILER = true;  // Ayşe, Mehmet ve Elif'in örnek gönderileri ak
     if (ipb) { ipb.disabled = true; Veri.unbanIp(ipb.dataset.ipkaldir).then(function () { toast("Bağlantı engeli kaldırıldı."); engelliIpCiz(); }).catch(function (err) { ipb.disabled = false; toast(errText(err)); }); return; }
     var b = e.target.closest("[data-ad]"); if (!b) return;
     var id = b.dataset.id, kind = b.dataset.ad;
+    if (kind === "sifre") {
+      // Yönetici şifreyi göremez; kullanıcının e-postasına, yeni şifresini kendisinin belirleyeceği bir bağlantı gönderilir.
+      var su = adUsers.filter(function (x) { return x.uid === id; })[0]; if (!su || !su.eposta) return;
+      if (!b.dataset.armed) {
+        b.dataset.armed = "1"; b.textContent = su.eposta + " adresine gönderilsin mi?";
+        setTimeout(function () { if (b.isConnected && !b.disabled) { delete b.dataset.armed; b.textContent = "Şifre sıfırlama bağlantısı gönder"; } }, 5000); return;
+      }
+      b.disabled = true; b.textContent = "Gönderiliyor…";
+      Veri.reset(su.eposta).then(function () { b.textContent = "Bağlantı gönderildi ✓"; toast(su.ad + " adlı üyenin e-postasına şifre sıfırlama bağlantısı gönderildi."); })
+        .catch(function (err) { b.disabled = false; delete b.dataset.armed; b.textContent = "Şifre sıfırlama bağlantısı gönder"; toast(errText(err)); });
+      return;
+    }
     if ((kind === "post" || kind === "comment") && !b.dataset.armed) {
       b.dataset.armed = "1"; b.textContent = "Emin misin?";
       setTimeout(function () { if (b.isConnected) { delete b.dataset.armed; b.textContent = "Sil"; } }, 4000); return;
@@ -5092,6 +5106,7 @@ var ORNEK_GONDERILER = true;  // Ayşe, Mehmet ve Elif'in örnek gönderileri ak
     }
     $("account").innerHTML = avatarHTML(USER.name, "var(--accent)", USER.photo) + '<div><strong>' + esc(USER.name) + '</strong><span>' + esc(USER.email) + '</span><span>Giriş yöntemi: ' + esc(USER.method) + '</span></div>';
     $("set-gizli").checked = !!USER.gizli;
+    delete $("set-unuttum").dataset.armed; $("set-unuttum-not").textContent = "E-postana şifre sıfırlama bağlantısı gönderilir.";
     $("sil-onay").hidden = true; $("sil-yazi").value = ""; $("sil-evet").disabled = true;
     yukleGoster();
     $("settings").hidden = false;
@@ -5120,6 +5135,14 @@ var ORNEK_GONDERILER = true;  // Ayşe, Mehmet ve Elif'in örnek gönderileri ak
     Veri.changePassword(USER.email, eski, yeni).then(function () {
       $("sifre-form").hidden = true; $("set-sifre").setAttribute("aria-expanded", "false"); toast("Şifren değiştirildi.");
     }).catch(function (err) { hata(errText(err)); }).then(function () { b.disabled = false; b.textContent = "Şifreyi değiştir"; });
+  });
+  $("set-unuttum").addEventListener("click", function () {
+    var b = this, not = $("set-unuttum-not");
+    if (!USER || !USER.email) return;
+    if (!b.dataset.armed) { b.dataset.armed = "1"; not.textContent = USER.email + " adresine bağlantı gönderilsin mi? Onaylamak için tekrar dokun."; return; }
+    delete b.dataset.armed; b.disabled = true; not.textContent = "Gönderiliyor…";
+    Veri.reset(USER.email).then(function () { not.textContent = "Bağlantı " + USER.email + " adresine gönderildi. E-postadaki bağlantıya basıp yeni şifreni belirle (gelmezse gereksiz klasörüne bak)."; })
+      .catch(function (err) { not.textContent = errText(err); }).then(function () { b.disabled = false; });
   });
   $("set-sil").addEventListener("click", function () { $("sil-onay").hidden = !$("sil-onay").hidden; if (!$("sil-onay").hidden) $("sil-yazi").focus(); });
   $("sil-yazi").addEventListener("input", function () { $("sil-evet").disabled = this.value.trim().toLocaleUpperCase("tr") !== "SİL"; });
