@@ -1,5 +1,6 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preload" as="image" type="image/webp" imagesrcset="assets/giris-arka.webp 1600w, assets/giris-arka-3200.webp 3200w" imagesizes="(orientation: portrait) 125vh, 100vw" fetchpriority="high">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob: https://*.supabase.co https://*.googleusercontent.com https://tile.openstreetmap.org https://server.arcgisonline.com; media-src 'self' data: blob: https://*.supabase.co; connect-src 'self' data: blob: https://*.supabase.co wss://*.supabase.co https://nominatim.openstreetmap.org; frame-src 'self' https://maps.google.com https://www.google.com https://www.youtube-nocookie.com https://www.youtube.com; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>KültürİZ</title>
@@ -787,6 +788,11 @@ body.misafir #btn-bell, body.misafir #btn-inbox, body.misafir .hesap-ozel { disp
   .login-center .login-mark { width: 76px; height: 76px; border-radius: 22px; margin-bottom: 12px; }
   .login-center .wordmark { font-size: clamp(2.3rem, 11vw, 3.2rem); }
 }
+/* Kısa telefon ekranlarında logo kutusu gizlenir; görsel ve yazısı kapanmadan görünür ("KültürİZ" yazısı yine üstte durur). */
+@media (orientation: portrait) and (max-height: 760px) {
+  .login-center .login-mark { display: none; }
+  .login-center { gap: 20px; }
+}
 /* Yatay ekran (bilgisayar, yatay tablet/telefon): görsel tam ekran, giriş paneli sağda */
 @media (orientation: landscape) {
   .lb-main { inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 0% 50%; animation: none; -webkit-mask-image: none; mask-image: none; }
@@ -979,6 +985,7 @@ body.in-app::before { content: ""; position: fixed; inset: 0 0 auto; height: env
 .heart-burst { position: absolute; left: 50%; top: 50%; width: 96px; height: 96px; margin: -48px 0 0 -48px; z-index: 3; color: #fff; filter: drop-shadow(0 4px 14px rgba(0,0,0,.4)); pointer-events: none; animation: burst .8s ease forwards; }
 .ok { position: absolute; top: 50%; z-index: 3; width: 34px; height: 34px; margin-top: -17px; display: grid; place-items: center; padding: 0; border: 0; border-radius: 50%; background: rgba(255,255,255,.92); color: #16212b; box-shadow: 0 1px 6px rgba(0,0,0,.35); cursor: pointer; opacity: .9; }
 .ok[hidden] { display: none; }
+.pf-kontrol { display: grid; place-items: center; width: 56px; height: 56px; border-radius: 50%; background: var(--surface); box-shadow: inset 0 0 0 1px var(--line); color: var(--muted); font-size: .62rem; text-align: center; line-height: 1.15; padding: 4px; box-sizing: border-box; }
 .vid-isleme { position: fixed; z-index: 90; right: 12px; bottom: calc(12px + env(safe-area-inset-bottom, 0px)); display: flex; align-items: center; gap: 10px; max-width: min(320px, calc(100% - 24px)); padding: 8px 12px 8px 8px; border-radius: 14px; background: var(--surface); color: var(--fg); box-shadow: var(--shadow), 0 0 0 1px var(--line); font-size: .85rem; font-weight: 600; }
 .vid-isleme[hidden] { display: none; }
 .vi-kutu { width: 56px; height: 56px; flex: none; border-radius: 10px; overflow: hidden; background: #000; }
@@ -1549,7 +1556,7 @@ img.ev-ic { width: 18px; height: 18px; vertical-align: -4px; margin-right: 4px; 
   </div>
 </section>
 <section class="login" id="login" aria-label="Giriş ekranı">
-  <div class="login-bg" aria-hidden="true"><img class="lb-blur" src="assets/giris-arka.jpg" alt="Giriş ekranı arka plan görselinin bulanık kopyası"><img class="lb-main" src="assets/giris-arka.jpg" alt="Türkiye'nin kültürel mekânlarının fotoğraflarından oluşan kolaj ve &quot;Her rota bir iz, her iz bir hikâye&quot; yazısı"></div>
+  <div class="login-bg" aria-hidden="true"><img class="lb-blur" src="assets/giris-bulanik.jpg" alt="Giriş ekranı arka plan görselinin bulanık kopyası" decoding="async"><picture><source type="image/webp" srcset="assets/giris-arka.webp 1600w, assets/giris-arka-3200.webp 3200w" sizes="(orientation: portrait) 125vh, 100vw"><img class="lb-main" src="assets/giris-arka.jpg" width="1600" height="872" fetchpriority="high" decoding="async" alt="Türkiye'nin kültürel mekânlarının fotoğraflarından oluşan kolaj ve &quot;Her rota bir iz, her iz bir hikâye&quot; yazısı"></picture></div>
   <p class="sr">Her rota bir iz, her iz bir hikâye… Türkiye'nin kültürel haritasını birlikte çiziyoruz!</p>
   <div class="login-center">
     <div>
@@ -2310,6 +2317,11 @@ var ORNEK_GONDERILER = true;  // Ayşe, Mehmet ve Elif'in örnek gönderileri ak
       adminComments: function () {
         return sb.from("yorumlar").select("id,gonderi_id,kullanici_id,metin,olusturma,profiller!yorumlar_kullanici_id_fkey(ad)").order("olusturma", { ascending: false }).limit(300).then(chk).then(function (rows) {
           return rows.map(function (r) { return { id: r.id, postId: r.gonderi_id, uid: r.kullanici_id, ad: (r.profiller || {}).ad || "Gezgin", metin: r.metin, t: Date.parse(r.olusturma) }; });
+        });
+      },
+      profilFotolari: function () {
+        return sb.from("profiller").select("id,ad,foto_url").neq("foto_url", "").not("foto_url", "is", null).limit(1000).then(chk).then(function (rows) {
+          return rows.map(function (r) { return { uid: r.id, ad: r.ad, foto: r.foto_url }; });
         });
       },
       setUser: function (uid, alan, deger) {
@@ -4313,9 +4325,17 @@ var ORNEK_GONDERILER = true;  // Ayşe, Mehmet ve Elif'in örnek gönderileri ak
     $("pf-ilgi-list").addEventListener("click", function (e) { var b = e.target.closest("[data-ilgi-sil]"); if (b) { pfIlgi.splice(+b.dataset.ilgiSil, 1); drawIlgi(); } });
     drawIlgi();
     $("pf-photo").addEventListener("change", function () {
-      var f = this.files[0]; if (!f) return;
-      heicCevir(f).then(function (j) { return shrinkImage(j, 256, true); }).then(function (d) { pfPhoto = d; $("pf-av").innerHTML = avatarHTML(USER.name, "var(--accent)", d); })
-        .catch(function (err) { pfErr(err.message); });
+      var f = this.files[0]; this.value = ""; if (!f) return;
+      // Uygunsuz içerik denetimi: fotoğrafın tamamı ve profilde görünecek kare kesiti ayrı ayrı taranır (cihazda).
+      var sbtn = $("pf-form").querySelector('[type="submit"]'); sbtn.disabled = true; pfErr("");
+      $("pf-av").innerHTML = '<span class="pf-kontrol" role="status">Fotoğraf denetleniyor…</span>';
+      function kontrol(blob) { return resimDenetle(blob).catch(function () { return { uygunsuz: false }; }).then(function (r) { if (r.uygunsuz) throw new Error("Bu fotoğraf " + r.neden + " içerdiği için profil fotoğrafı olamaz. Başka bir fotoğraf seç."); }); }
+      heicCevir(f).then(function (j) { return shrinkImage(j, 640, false); })
+        .then(function (b) { return kontrol(b).then(function () { return shrinkImage(b, 256, true); }); })
+        .then(function (d) { return kontrol(dataUrlBlobJ(d)).then(function () { return d; }); })
+        .then(function (d) { pfPhoto = d; $("pf-av").innerHTML = avatarHTML(USER.name, "var(--accent)", d); })
+        .catch(function (err) { $("pf-av").innerHTML = avatarHTML(USER.name, "var(--accent)", pfPhoto === undefined ? USER.photo : pfPhoto); pfErr(err.message); })
+        .then(function () { sbtn.disabled = false; });
     });
     $("pf-photo-rm").addEventListener("click", function () { pfPhoto = ""; $("pf-av").innerHTML = avatarHTML($("pf-name").value || USER.name, "var(--accent)", ""); });
     $("pf-form").addEventListener("submit", function (e) {
@@ -4332,6 +4352,7 @@ var ORNEK_GONDERILER = true;  // Ayşe, Mehmet ve Elif'in örnek gönderileri ak
         .catch(function (err) { sbtn.disabled = false; sbtn.textContent = "Kaydet"; pfErr(errText(err)); });
     });
   }
+  function dataUrlBlobJ(d) { var b = atob(d.split(",")[1]), a = new Uint8Array(b.length); for (var i = 0; i < b.length; i++) a[i] = b.charCodeAt(i); return new Blob([a], { type: "image/jpeg" }); }
   function pfErr(t) { var e = $("pf-err"); e.textContent = t; e.hidden = !t; }
   function drawProfileGrid() {
     var list = pfTab === "gonderi" ? myPosts() : DATA.gonderiler.filter(function (p) { return ST.saved[p.id]; });
@@ -4595,7 +4616,7 @@ var ORNEK_GONDERILER = true;  // Ayşe, Mehmet ve Elif'in örnek gönderileri ak
     var bekleyen = DATA.gonderiler.filter(function (p) { return !p.ornek && !p.gizlendi && !taranan[p.id] && p.medya.some(function (m) { return m.tur === "foto"; }); }).slice(0, 40);
     var k = $("ad-denetci"); if (!k) return;
     k.hidden = false;
-    if (!bekleyen.length) { k.innerHTML = '<div class="dp-ust"><strong>İçerik denetçisi</strong><span>Tüm gönderiler tarandı</span></div><small>Yeni paylaşılan fotoğraflar yönetim sayfasını her açtığında otomatik taranır.</small>'; return; }
+    if (!bekleyen.length) { k.innerHTML = '<div class="dp-ust"><strong>İçerik denetçisi</strong><span>Tüm gönderiler tarandı</span></div><small>Yeni paylaşılan fotoğraflar ve profil fotoğrafları yönetim sayfasını her açtığında otomatik taranır.</small>'; return profilDenetimi(); }
     denetimSuruyor = true;
     var sayac = 0, gizlenen = 0;
     function yaz() { if ($("ad-denetci")) $("ad-denetci").innerHTML = '<div class="dp-ust"><strong>İçerik denetçisi</strong><span>' + sayac + '/' + bekleyen.length + ' gönderi tarandı · ' + gizlenen + ' gizlendi</span></div><small>Fotoğraflar bu cihazda taranır; hiçbir yere gönderilmez.</small>'; }
@@ -4622,6 +4643,32 @@ var ORNEK_GONDERILER = true;  // Ayşe, Mehmet ve Elif'in örnek gönderileri ak
     seq.catch(function () {}).then(function () {
       denetimSuruyor = false;
       if (gizlenen) { toast("İçerik denetçisi " + gizlenen + " gönderiyi gizledi. Gönderiler sekmesinden kontrol et."); if (route === "admin") loadAdmin(); }
+      profilDenetimi();
+    });
+  }
+  // Profil fotoğrafları: daha önce taranmamış olanlar taranır; uygunsuz bulunan profil fotoğrafı kaldırılır.
+  var ppSuruyor = false;
+  function profilDenetimi() {
+    if (ppSuruyor || Veri.mode !== "cloud" || route !== "admin" || !Veri.profilFotolari) return;
+    ppSuruyor = true;
+    var anahtar = "tg_pp_denetlenen_" + USER.uid, taranan = store.get(anahtar, {}), kaldirilan = [];
+    Veri.profilFotolari().then(function (list) {
+      var bekleyen = list.filter(function (u) { return u.foto && !taranan[u.foto] && u.uid !== USER.uid; }).slice(0, 60), seq = Promise.resolve();
+      bekleyen.forEach(function (u) {
+        seq = seq.then(function () {
+          if (route !== "admin") return;
+          if (!safeUrl(u.foto)) { taranan[u.foto] = 1; return; }
+          return new Promise(function (res, rej) { var im = new Image(); im.crossOrigin = "anonymous"; im.onload = function () { res(im); }; im.onerror = rej; im.src = u.foto; })
+            .then(denetle).then(function (r) {
+              taranan[u.foto] = 1;
+              if (r.uygunsuz) return Veri.setUser(u.uid, "foto_url", "").then(function () { kaldirilan.push(u.ad); }).catch(function () { delete taranan[u.foto]; });
+            }, function () {});
+        }).then(function () { store.set(anahtar, taranan); });
+      });
+      return seq;
+    }).catch(function () {}).then(function () {
+      ppSuruyor = false;
+      if (kaldirilan.length) toast("İçerik denetçisi uygunsuz bulduğu " + kaldirilan.length + " profil fotoğrafını kaldırdı: " + kaldirilan.slice(0, 3).join(", ") + (kaldirilan.length > 3 ? "…" : ""));
     });
   }
   var DEPO_SINIR = 1024 * 1048576;

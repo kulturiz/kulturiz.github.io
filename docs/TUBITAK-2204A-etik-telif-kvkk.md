@@ -147,7 +147,7 @@ Kayıt ekranında bu koşullara bağlantı verilir.
 
 **Kötüye kullanıma karşı önlemler**
 - Küfür sansürü.
-- Uygunsuz görsel denetçisi.
+- Uygunsuz görsel denetçisi (gönderi fotoğrafları, videolar ve profil fotoğrafları; cihazda çalışır).
 - Şikâyet sistemi ve otomatik gizleme.
 - Günlük spam sınırları.
 - Hesap ve IP yasağı.
