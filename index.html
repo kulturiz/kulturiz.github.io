@@ -1495,14 +1495,15 @@ img.ev-ic { width: 18px; height: 18px; vertical-align: -4px; margin-right: 4px; 
 .tabs.three { grid-template-columns: repeat(3, 1fr); }
 .tabs.three.four { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .tabs.four button { padding-inline: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.ad-list { list-style: none; margin: 0; padding: 0; display: grid; }
-.ad-list li { display: grid; grid-template-columns: auto 1fr; gap: 12px; align-items: center; padding: 12px 0; border-bottom: 1px solid var(--line); }
-.ad-list li > .ad-main:first-child { grid-column: 1 / 2; }
-.ad-list li:has(> .ad-main:first-child) { grid-template-columns: 1fr; }
-.ad-main { min-width: 0; display: grid; gap: 2px; }
+/* Yönetim listeleri: her tarayıcıda (eski Firefox/Safari dahil) aynı görünsün diye esnek kutu düzeni; :has() gibi yeni özelliklere dayanmaz. */
+.ad-list { list-style: none; margin: 0; padding: 0; display: block; }
+.ad-list li { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 10px 12px; padding: 12px 0; border-bottom: 1px solid var(--line); }
+.ad-list li > .avatar { flex: 0 0 auto; }
+.ad-main { flex: 1 1 220px; min-width: 0; display: flex; flex-direction: column; gap: 2px; color: var(--fg); }
+.ad-main strong { color: var(--fg); overflow-wrap: anywhere; }
 .ad-main p { margin: 0; overflow-wrap: anywhere; }
-.ad-main small { color: var(--muted); font-size: .8rem; }
-.ad-acts { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 8px; }
+.ad-main small { display: block; color: var(--muted); font-size: .8rem; overflow-wrap: anywhere; }
+.ad-acts { flex: 1 1 100%; display: flex; flex-wrap: wrap; gap: 8px; }
 .badge-admin, .badge-ban { display: inline-block; font-size: .68rem; font-weight: 700; padding: 1px 7px; border-radius: 999px; vertical-align: 1px; }
 .badge-admin, .me-id .badge-admin { background: color-mix(in srgb, var(--accent) 16%, transparent); color: var(--accent); }
 .badge-ban { background: color-mix(in srgb, var(--like) 10%, transparent); color: var(--like); }
