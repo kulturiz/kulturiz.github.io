@@ -1144,6 +1144,44 @@ istek("calgi", "Geleneksel bir Türk çalgısı söyle", "Kültür Tarihi", [
     ("Santur", 60), ("Rebap", 85), ("Çeng", 85), ("Sipsi", 85), ("Kabak Kemane", 85), ("Çöğür", 85), ("Iklığ", 100, "Iklığ"),
 ], v=[["çalgı", "müzik aleti", "enstrüman", "telli", "nefesli", "vurmalı"]])
 
+# ---------- sık karıştırılan ama yanlış cevaplar (açıklamalı) ----------
+BB = "Başbakandı; hükümdar değildi."
+EK_TUZAK = {
+    "ingiliz-hukumdar": [
+        ("Winston Churchill", "Churchill Birleşik Krallık başbakanıydı; hükümdar (kral ya da kraliçe) değildi.", "Churchill"),
+        ("Margaret Thatcher", "Thatcher " + BB, "Thatcher"), ("Tony Blair", "Blair " + BB, "Blair"),
+        ("Boris Johnson", "Johnson " + BB), ("David Lloyd George", "Lloyd George " + BB, "Lloyd George"),
+        ("Neville Chamberlain", "Chamberlain " + BB, "Chamberlain"), ("Benjamin Disraeli", "Disraeli " + BB, "Disraeli"),
+        ("William Gladstone", "Gladstone " + BB, "Gladstone"), ("Rishi Sunak", "Sunak " + BB, "Sunak"),
+        ("Prenses Diana", "Diana Galler Prensesiydi; hiç hükümdar olmadı.", "Diana", "Lady Diana"),
+        ("Oliver Cromwell", "Cromwell krallığı kaldırıp Lord Koruyucu oldu; kral olmadı.", "Cromwell"),
+    ],
+    "abd-baskan": [
+        ("Benjamin Franklin", "Franklin kurucu babalardandı ama hiç başkan olmadı.", "Franklin"),
+        ("Alexander Hamilton", "Hamilton Hazine Bakanıydı; başkan olmadı.", "Hamilton"),
+        ("Martin Luther King", "Martin Luther King sivil haklar önderiydi; başkan olmadı.", "Martin Luther King Jr."),
+        ("Kamala Harris", "Harris başkan yardımcısıydı; başkan olmadı.", "Harris"),
+        ("Hillary Clinton", "Hillary Clinton dışişleri bakanıydı; başkan seçilemedi.", "Hillary"),
+    ],
+    "fransa-kral": [
+        ("Charles de Gaulle", "De Gaulle cumhurbaşkanıydı; kral ya da imparator değildi.", "De Gaulle", "Şarl dö Gol"),
+        ("Emmanuel Macron", "Macron cumhurbaşkanı; kral değil.", "Macron"),
+        ("Marie Antoinette", "Marie Antoinette XVI. Louis'nin eşiydi; ülkeyi kendisi yönetmedi.", "Marie Antoinette"),
+        ("Maximilien Robespierre", "Robespierre devrimin önderlerindendi; kral değildi.", "Robespierre"),
+        ("Jeanne d'Arc", "Jeanne d'Arc bir halk kahramanıydı; hükümdar değildi.", "Jan Dark", "Joan of Arc"),
+    ],
+    "rus-car": [
+        ("Vladimir Lenin", "Lenin Sovyet önderiydi; çarlığı yıkanlardandı.", "Lenin"),
+        ("Josef Stalin", "Stalin Sovyet önderiydi; çar değildi.", "Stalin"),
+        ("Vladimir Putin", "Putin devlet başkanı; çar değil.", "Putin"),
+        ("Grigori Rasputin", "Rasputin saraydaki bir mistikti; çar değildi.", "Rasputin"),
+    ],
+}
+for i in ISTEK:
+    for y in EK_TUZAK.pop(i["id"], []):
+        i["y"].append({"a": y[0], "n": y[1], "e": list(y[2:])})
+assert not EK_TUZAK, EK_TUZAK
+
 # ---------- denetim ve yazma ----------
 ids = [i["id"] for i in ISTEK]
 assert len(ids) == len(set(ids))
