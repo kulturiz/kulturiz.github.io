@@ -1240,6 +1240,63 @@ img.ev-ic { width: 18px; height: 18px; vertical-align: -4px; margin-right: 4px; 
 .gizli-serit .btn-sec { justify-self: start; margin-top: 4px; }
 .yr-ic { display: grid; place-items: center; background: linear-gradient(135deg, #8a5a2b, #c9971a) !important; color: #fff; font-family: var(--font-display); font-size: 1.6rem; }
 .yr-ic::after { display: none; }
+.by-ic { background: linear-gradient(180deg, #c8102e 0 33.3%, #fff 33.3% 66.6%, #0055a4 66.6%) !important; }
+.by-ic::after { display: none; }
+.by-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); gap: 10px; margin: 8px 0 24px; }
+.by-kart { display: grid; gap: 6px; align-content: start; padding: 8px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); color: var(--fg); font: inherit; text-align: left; cursor: pointer; }
+.by-kart:hover { border-color: var(--accent); }
+.by-kart canvas, .by-ornek canvas, .by-karsilastir canvas { width: 100%; height: auto; display: block; border-radius: 4px; box-shadow: 0 0 0 1px rgba(0,0,0,.12); }
+.by-ad { font-size: .82rem; font-weight: 600; line-height: 1.25; }
+.by-puan { font-size: .72rem; color: var(--muted); font-weight: 700; }
+.by-puan.iyi { color: var(--accent); }
+.by-ciz { padding-bottom: 28px; }
+.by-ust { display: flex; gap: 14px; align-items: flex-start; justify-content: space-between; margin: 12px 0; }
+.by-baslik { display: grid; gap: 2px; min-width: 0; }
+.by-baslik strong { font-size: 1.15rem; }
+.by-baslik small { color: var(--muted); font-weight: 600; font-size: .78rem; }
+.by-baslik p { margin: 4px 0 0; font-size: .85rem; color: var(--muted); line-height: 1.4; }
+.by-ornek { flex: 0 0 auto; width: 120px; display: grid; gap: 4px; justify-items: center; }
+.by-ornek-yer { width: 100%; }
+.by-tuval-kap { position: relative; width: 100%; max-width: 720px; margin: 0 auto; background: #fff; border-radius: 6px; box-shadow: 0 0 0 1px var(--line), var(--shadow); overflow: hidden; touch-action: none; }
+.by-tuval-kap canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+#by-kilavuz { pointer-events: none; }
+#by-onizle { cursor: crosshair; touch-action: none; }
+.by-arac, .by-satir { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-top: 12px; }
+.by-etiket { font-size: .78rem; font-weight: 700; color: var(--muted); margin: 12px 0 6px; }
+.by-satir .by-etiket { margin: 0 4px 0 0; }
+.by-palet { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.by-renk { width: 34px; height: 34px; border-radius: 50%; border: 0; box-shadow: inset 0 0 0 1px rgba(0,0,0,.25); cursor: pointer; padding: 0; }
+.by-renk[aria-pressed="true"] { outline: 3px solid var(--accent); outline-offset: 2px; }
+.by-ozel { display: inline-flex; align-items: center; gap: 6px; font-size: .8rem; font-weight: 600; cursor: pointer; }
+.by-ozel input { width: 34px; height: 34px; padding: 0; border: 0; border-radius: 50%; background: none; cursor: pointer; }
+.by-alt { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+.by-alt .btn { margin: 0; flex: 1 1 160px; }
+.by-sonuc { position: fixed; inset: 0; z-index: 95; display: grid; place-items: center; padding: 16px; background: rgba(10,14,18,.55); }
+.by-sonuc-kutu { width: min(560px, 100%); max-height: 100%; overflow: auto; box-sizing: border-box; padding: 20px; border-radius: 18px; background: var(--surface); color: var(--fg); box-shadow: var(--shadow); text-align: center; }
+.by-sonuc-kutu h2 { margin: 0; font-family: var(--font-display); font-weight: 400; font-size: 3rem; font-variant-numeric: tabular-nums; }
+.by-sonuc-kutu h2 span { font-size: 1.1rem; color: var(--muted); }
+.by-yildiz { margin: 2px 0 6px; font-size: 1.8rem; color: #e0a800; letter-spacing: 4px; }
+.by-yildiz i { font-style: normal; color: var(--line); }
+.by-karsilastir { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 12px; }
+.by-karsilastir figure { margin: 0; display: grid; gap: 6px; }
+.by-karsilastir figcaption { font-size: .78rem; color: var(--muted); font-weight: 600; }
+@media (min-width: 1000px) { .by-ornek { width: 170px; } }
+.by-arac .chip, .by-satir .chip { padding: 7px 12px; font-size: .86rem; }
+@media (min-width: 1000px) {
+  .page.by-ciz { max-width: 1160px; }
+  .by-duzen { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 24px; align-items: start; }
+  .by-panel { position: sticky; top: 72px; padding: 14px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); }
+  .by-panel .by-arac { margin-top: 0; }
+  .by-tuval-kap { max-height: calc(100vh - 190px); width: auto; max-width: 100%; }
+}
+@media (max-width: 599px) {
+  .by-ust { margin: 8px 0; } .by-ornek { width: 96px; } .by-baslik p { display: none; }
+  .by-arac, .by-satir { margin-top: 8px; gap: 5px; } .by-arac .chip, .by-satir .chip { padding: 6px 10px; font-size: .82rem; }
+  .by-etiket { margin: 8px 0 4px; }
+  .by-palet { flex-wrap: nowrap; overflow-x: auto; padding: 6px; margin: 0 -6px; gap: 8px; scrollbar-width: thin; }
+  .by-renk, .by-ozel input { flex: none; width: 30px; height: 30px; }
+  .by-alt { margin-top: 10px; } .by-alt .btn-sec { padding: 8px 12px; }
+}
 .yr-katlar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 4px; }
 .yr { padding-top: 14px; padding-bottom: 32px; }
 .yr-ust { display: flex; justify-content: space-between; font-weight: 700; font-size: .9rem; color: var(--muted); font-variant-numeric: tabular-nums; }
@@ -2763,6 +2820,8 @@ var ORNEK_GONDERILER = true;  // Ayşe, Mehmet ve Elif'in örnek gönderileri ak
     if (h === "haritalar") return renderMaps();
     if (h === "oyun") return renderGame();
     if (h === "yarisma") return renderQuiz();
+    if (h === "bayrak") return renderBayrak();
+    if (h.indexOf("bayrakciz-") === 0) return renderBayrakCiz(h.slice(10));
     if (h === "profil") return renderProfile();
     if (h.indexOf("liste-takipci-") === 0) return renderFollowList("takipci", h.slice(14));
     if (h.indexOf("liste-takip-") === 0) return renderFollowList("takip", h.slice(12));
@@ -3871,10 +3930,12 @@ var ORNEK_GONDERILER = true;  // Ayşe, Mehmet ve Elif'in örnek gönderileri ak
       '<label class="search" for="ex-q">' + ICON.search + '<span class="sr">Ara</span><input id="ex-q" type="search" autocomplete="off" placeholder="Ara" value="' + esc(exQ) + '"></label>' +
       '<button class="oyun-kutu" type="button" id="ex-oyun"><span class="oyun-kutu-ic" aria-hidden="true"></span><span><strong>Haritada Bul</strong> <small>Mekânların yerini tahmin et, sıralamada yüksel</small></span><span class="gm-ok" aria-hidden="true">›</span></button>' +
       '<button class="oyun-kutu" type="button" id="ex-yarisma"><span class="oyun-kutu-ic yr-ic" aria-hidden="true">?</span><span><strong>Tarih Yarışması</strong> <small>Dünya savaşları, Çanakkale, Balkanlar, Haçlılar ve daha fazlası</small></span><span class="gm-ok" aria-hidden="true">›</span></button>' +
+      '<button class="oyun-kutu" type="button" id="ex-bayrak"><span class="oyun-kutu-ic by-ic" aria-hidden="true"></span><span><strong>Bayrak Çiz</strong> <small>1444\'ten günümüze 117 bayrağı paletle, doldurarak çiz</small></span><span class="gm-ok" aria-hidden="true">›</span></button>' +
       chipsHTML("ex-chips", cats.map(function (c) { return [c, c]; }), exCat) + '<div id="ex-res"></div></div>';
     $("ex-q").addEventListener("input", function () { exQ = this.value; exLimit = 30; drawExplore(); });
     $("ex-oyun").addEventListener("click", function () { go("oyun"); });
     $("ex-yarisma").addEventListener("click", function () { go("yarisma"); });
+    $("ex-bayrak").addEventListener("click", function () { go("bayrak"); });
     $("ex-res").addEventListener("click", function (e) { if (e.target.closest("#ex-more")) { exLimit += 40; drawExplore(); } });
     $("ex-chips").addEventListener("click", function (e) {
       var b = e.target.closest("[data-c]"); if (!b) return; exCat = b.dataset.c;
@@ -4303,6 +4364,220 @@ var ORNEK_GONDERILER = true;  // Ayşe, Mehmet ve Elif'in örnek gönderileri ak
       '<div class="sub-head"><h2>Sıralama</h2><span>' + (g.mod === "turkiye" ? "Türkiye" : "Dünya") + '</span></div><ol class="lider" id="gm-lider"><li class="none">Kaydediliyor…</li></ol></div>';
     $("gm-tekrar").addEventListener("click", function () { gmMod = g.mod; gmBasla(); });
     (USER.misafir ? Promise.resolve() : Veri.saveScore(g.mod, toplam)).catch(function (err) { toast(errText(err)); }).then(function () { liderYukle(g.mod); });
+  }
+
+  /* ===================== BAYRAK ÇİZ ===================== */
+  // Bayraklar data/bayraklar.json'da basit şekillerle tanımlıdır (tools/bayraklar_uret.py üretir); site kendisi çizer.
+  var BAYRAKLAR = null, bayrakYuk = null, bayrakDonem = "hepsi";
+  var DONEMLER = [["hepsi", "Tümü"], ["modern", "Günümüz"], ["ww2", "2. Dünya Savaşı"], ["ww1", "1. Dünya Savaşı"], ["1900", "1900"], ["1760", "1760"], ["1444", "1444"]];
+  function donemAd(k) { for (var i = 0; i < DONEMLER.length; i++) if (DONEMLER[i][0] === k) return DONEMLER[i][1]; return k; }
+  function bayraklarYukle() { return bayrakYuk || (bayrakYuk = getJSON("data/bayraklar.json").then(function (d) { BAYRAKLAR = d; return d; }, function (e) { bayrakYuk = null; throw e; })); }
+  function bayrakBul(id) { return (BAYRAKLAR || []).filter(function (b) { return b.id === id; })[0] || null; }
+  function bayrakRekor() { return store.get("tg_bayrak_" + USER.uid, {}); }
+  function yildizYolu(ctx, cx, cy, R, uc, aci, ic) {
+    var r = R * (ic || (uc === 5 ? 0.382 : 0.5)), a = aci * Math.PI / 180, adim = Math.PI / uc;
+    ctx.beginPath();
+    for (var i = 0; i < uc * 2; i++) { var rr = i % 2 ? r : R, t = a + i * adim; if (i) ctx.lineTo(cx + rr * Math.cos(t), cy + rr * Math.sin(t)); else ctx.moveTo(cx + rr * Math.cos(t), cy + rr * Math.sin(t)); }
+    ctx.closePath();
+  }
+  function cokgenYolu(ctx, pts) { pts.forEach(function (q, i) { if (i) ctx.lineTo(q[0], q[1]); else ctx.moveTo(q[0], q[1]); }); ctx.closePath(); }
+  function bayrakCiz(ctx, f, W, H) {
+    ctx.save(); ctx.scale(W / f.w, H / f.h);
+    ctx.fillStyle = f.bg; ctx.fillRect(0, 0, f.w, f.h);
+    f.sekil.forEach(function (s) {
+      if (s.r) { ctx.fillStyle = s.r[4]; ctx.fillRect(s.r[0], s.r[1], s.r[2], s.r[3]); }
+      else if (s.p) { ctx.fillStyle = s.c; ctx.beginPath(); cokgenYolu(ctx, s.p); ctx.fill(); }
+      else if (s.o) { ctx.fillStyle = s.o[3]; ctx.beginPath(); ctx.arc(s.o[0], s.o[1], s.o[2], 0, Math.PI * 2); ctx.fill(); }
+      else if (s.y) { ctx.fillStyle = s.y[3]; ctx.beginPath(); ctx.moveTo(s.y[0], s.y[1]); ctx.arc(s.y[0], s.y[1], s.y[2], s.y[4] * Math.PI / 180, s.y[5] * Math.PI / 180); ctx.closePath(); ctx.fill(); }
+      else if (s.s) { ctx.fillStyle = s.s[3]; yildizYolu(ctx, s.s[0], s.s[1], s.s[2], s.s[4] || 5, s.s[5] == null ? -90 : s.s[5], s.s[6]); ctx.fill(); }
+      else if (s.l) {
+        ctx.save();
+        if (s.k) { ctx.beginPath(); s.k.forEach(function (pl) { cokgenYolu(ctx, pl); }); ctx.clip(); }
+        ctx.strokeStyle = s.c; ctx.lineWidth = s.w; ctx.lineCap = "butt"; ctx.beginPath(); ctx.moveTo(s.l[0][0], s.l[0][1]); ctx.lineTo(s.l[1][0], s.l[1][1]); ctx.stroke();
+        ctx.restore();
+      }
+    });
+    ctx.restore();
+  }
+  function kucukBayrak(f, gen) {
+    var c = document.createElement("canvas"), h = Math.round(gen * f.h / f.w), o = Math.min(2, window.devicePixelRatio || 1);
+    c.width = gen * o; c.height = h * o; c.style.aspectRatio = f.w + " / " + f.h;
+    bayrakCiz(c.getContext("2d"), f, c.width, c.height); return c;
+  }
+  function bayrakSec(liste, haric) {
+    var rk = bayrakRekor(), yeni = liste.filter(function (b) { return b.id !== haric && !(rk[b.id] >= 75); });
+    var havuz = yeni.length ? yeni : liste.filter(function (b) { return b.id !== haric; });
+    return havuz[Math.floor(Math.random() * havuz.length)] || liste[0];
+  }
+  function donemListesi() { return (BAYRAKLAR || []).filter(function (b) { return bayrakDonem === "hepsi" || b.donem.indexOf(bayrakDonem) >= 0; }); }
+  function renderBayrak() {
+    route = "bayrak"; setTop("back", "Bayrak Çiz");
+    $("view").innerHTML = '<div class="page page-pad game-start">' +
+      '<div class="gm-hero"><h2>Bayrak Çiz</h2><p>Bir bayrak seç; fırça, şekil araçları, doldurma ve renk paletiyle çiz. Bitirince çizimin gerçeğiyle karşılaştırılır ve benzerlik puanı alırsın.</p></div>' +
+      chipsHTML("by-chips", DONEMLER, bayrakDonem) +
+      '<button class="btn btn-primary" type="button" id="by-rastgele">Rastgele bayrak çiz</button>' +
+      '<div class="sub-head"><h2>Bayraklar</h2><span id="by-ozet"></span></div>' +
+      '<div class="by-grid" id="by-grid"><p class="none">Yükleniyor…</p></div></div>';
+    function ciz() {
+      var liste = donemListesi(), rk = bayrakRekor(), biten = liste.filter(function (b) { return rk[b.id] >= 75; }).length;
+      $("by-ozet").textContent = liste.length + " bayrak · " + biten + " tanesi 75+ puanla çizildi";
+      var g = $("by-grid"); g.innerHTML = "";
+      liste.forEach(function (b) {
+        var btn = document.createElement("button"); btn.type = "button"; btn.className = "by-kart"; btn.dataset.bayrak = b.id;
+        btn.setAttribute("aria-label", b.ad + (rk[b.id] != null ? ", en iyi puan " + rk[b.id] : "") + " bayrağını çiz");
+        btn.appendChild(kucukBayrak(b, 120));
+        var ad = document.createElement("span"); ad.className = "by-ad"; ad.textContent = b.ad; btn.appendChild(ad);
+        if (rk[b.id] != null) { var p = document.createElement("span"); p.className = "by-puan" + (rk[b.id] >= 75 ? " iyi" : ""); p.textContent = rk[b.id] + " puan"; btn.appendChild(p); }
+        g.appendChild(btn);
+      });
+    }
+    $("by-chips").addEventListener("click", function (e) {
+      var c = e.target.closest("[data-c]"); if (!c) return; bayrakDonem = c.dataset.c;
+      this.querySelectorAll(".chip").forEach(function (x) { x.setAttribute("aria-pressed", String(x === c)); }); ciz();
+    });
+    $("by-grid").addEventListener("click", function (e) { var k = e.target.closest("[data-bayrak]"); if (k) go("bayrakciz-" + k.dataset.bayrak); });
+    $("by-rastgele").addEventListener("click", function () { var l = donemListesi(); if (l.length) go("bayrakciz-" + bayrakSec(l).id); });
+    bayraklarYukle().then(function () { if (route === "bayrak") ciz(); }).catch(function (err) { if ($("by-grid")) $("by-grid").innerHTML = '<p class="none">' + esc(errText(err)) + '</p>'; });
+  }
+
+  var GENEL_RENK = ["#ffffff", "#000000", "#c8102e", "#8b1a1a", "#f77f00", "#fcd116", "#c9971a", "#7ac943", "#009246", "#00573f", "#6ab2e7", "#0055a4", "#002868", "#6b3fa0", "#8a5a2b", "#9aa0a6"];
+  var BY_ARAC = [["firca", "Fırça"], ["cizgi", "Çizgi"], ["dortgen", "Dörtgen"], ["daire", "Daire"], ["yildiz", "Yıldız"], ["doldur", "Doldur"], ["silgi", "Silgi"]];
+  var BY_KAL = [["4", "İnce"], ["12", "Orta"], ["28", "Kalın"]];
+  function hexRgb(h) { h = h.replace("#", ""); if (h.length === 3) h = h.replace(/(.)/g, "$1$1"); var n = parseInt(h, 16); return [n >> 16 & 255, n >> 8 & 255, n & 255]; }
+  function renderBayrakCiz(id) {
+    route = "bayrakciz"; setTop("back", "Bayrak Çiz");
+    $("view").innerHTML = '<div class="page page-pad"><p class="none">Yükleniyor…</p></div>';
+    bayraklarYukle().then(function () {
+      if (location.hash !== "#bayrakciz-" + id) return;
+      var f = bayrakBul(id);
+      if (!f) { $("view").innerHTML = '<div class="page page-pad"><p class="none">Bayrak bulunamadı.</p></div>'; return; }
+      bayrakTuvali(f);
+    }).catch(function (err) { $("view").innerHTML = '<div class="page page-pad"><p class="none">' + esc(errText(err)) + '</p></div>'; });
+  }
+  function bayrakTuvali(f) {
+    setTop("back", f.ad);
+    var W = 720, H = Math.round(W * f.h / f.w);
+    var renk = f.renkler.filter(function (c) { return c.toLowerCase() !== "#ffffff"; })[0] || f.renkler[0], arac = "doldur", kal = 12, geri = [], kilavuz = false, gizli = false;
+    $("misafir-serit").hidden = true;
+    $("view").innerHTML = '<div class="page page-pad by-ciz"><div class="by-duzen"><div class="by-sol">' +
+      '<div class="by-ust"><div class="by-baslik"><strong>' + esc(f.ad) + '</strong><small>' + f.donem.map(donemAd).join(" · ") + '</small>' + (f.not ? '<p>' + esc(f.not) + '</p>' : '') + '</div>' +
+      '<div class="by-ornek"><span class="by-ornek-yer" id="by-ornek-yer"></span><button class="link-btn" type="button" id="by-gizle" aria-pressed="false">Örneği gizle</button></div></div>' +
+      '<div class="by-tuval-kap" style="aspect-ratio:' + f.w + ' / ' + f.h + '"><canvas id="by-tuval" width="' + W + '" height="' + H + '" aria-label="Çizim alanı"></canvas>' +
+      '<canvas id="by-kilavuz" width="' + W + '" height="' + H + '" aria-hidden="true"></canvas><canvas id="by-onizle" width="' + W + '" height="' + H + '" aria-hidden="true"></canvas></div></div><div class="by-panel">' +
+      '<div class="by-arac" role="toolbar" aria-label="Çizim araçları">' + BY_ARAC.map(function (a) { return '<button type="button" class="chip" data-arac="' + a[0] + '" aria-pressed="' + (a[0] === arac) + '">' + a[1] + '</button>'; }).join("") + '</div>' +
+      '<div class="by-satir"><span class="by-etiket">Kalınlık</span>' + BY_KAL.map(function (k) { return '<button type="button" class="chip" data-kal="' + k[0] + '" aria-pressed="' + (+k[0] === kal) + '">' + k[1] + '</button>'; }).join("") + '</div>' +
+      '<div class="by-etiket">Bu bayrağın renkleri</div><div class="by-palet" id="by-palet1"></div>' +
+      '<div class="by-etiket">Diğer renkler</div><div class="by-palet" id="by-palet2"></div>' +
+      '<div class="by-alt"><button type="button" class="btn-sec" id="by-geri">Geri al</button><button type="button" class="btn-sec" id="by-temizle">Temizle</button>' +
+      '<button type="button" class="btn-sec" id="by-kilavuz-btn" aria-pressed="false">Kılavuz çizgileri</button><button type="button" class="btn btn-primary" id="by-bitir">Bitir ve puanla</button></div>' +
+      '<p class="hint">İpucu: Şeritler için Dörtgen, hilal için önce büyük beyaz daire sonra içine kaydırılmış zemin renginde daire çiz. Dörtgen ve çizgi; kenarlara, ortaya ve üçte birlere kendiliğinden yapışır.</p></div></div></div>';
+    $("by-ornek-yer").appendChild(kucukBayrak(f, 150));
+    var tv = $("by-tuval"), ctx = tv.getContext("2d"), on = $("by-onizle"), oc = on.getContext("2d"), kl = $("by-kilavuz");
+    ctx.fillStyle = "#ffffff"; ctx.fillRect(0, 0, W, H);
+    function paletCiz() {
+      function s(c) { return '<button type="button" class="by-renk" data-renk="' + c + '" style="background:' + c + '" aria-label="Renk ' + c + '" aria-pressed="' + (c.toLowerCase() === renk.toLowerCase()) + '"></button>'; }
+      $("by-palet1").innerHTML = f.renkler.map(s).join("");
+      $("by-palet2").innerHTML = GENEL_RENK.filter(function (c) { return f.renkler.indexOf(c) < 0; }).map(s).join("") +
+        '<label class="by-ozel" title="Özel renk"><input type="color" id="by-ozel" value="' + renk + '" aria-label="Özel renk seç"><span>Özel</span></label>';
+      $("by-ozel").addEventListener("input", function () { renk = this.value; document.querySelectorAll(".by-renk").forEach(function (b) { b.setAttribute("aria-pressed", "false"); }); });
+    }
+    paletCiz();
+    document.querySelector(".by-ciz").addEventListener("click", function (e) {
+      var r = e.target.closest("[data-renk]"), a = e.target.closest("[data-arac]"), k = e.target.closest("[data-kal]");
+      if (r) { renk = r.dataset.renk; document.querySelectorAll(".by-renk").forEach(function (b) { b.setAttribute("aria-pressed", String(b === r)); }); if (arac === "silgi") araciSec("firca"); }
+      if (a) araciSec(a.dataset.arac);
+      if (k) { kal = +k.dataset.kal; document.querySelectorAll("[data-kal]").forEach(function (b) { b.setAttribute("aria-pressed", String(b === k)); }); }
+    });
+    function araciSec(x) { arac = x; document.querySelectorAll("[data-arac]").forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.arac === x)); }); }
+    function kaydet() { geri.push(ctx.getImageData(0, 0, W, H)); if (geri.length > 25) geri.shift(); }
+    function nokta(e) { var r = on.getBoundingClientRect(); return [Math.max(0, Math.min(W, (e.clientX - r.left) * W / r.width)), Math.max(0, Math.min(H, (e.clientY - r.top) * H / r.height))]; }
+    // Dörtgen ve çizgi uçları kenarlara, ortaya, üçte ve dörtte birlere yapışır (şeritli bayraklar kolay çizilsin).
+    function yapis(v, boy) { var t = boy * 0.018, adaylar = [0, 1, 1 / 2, 1 / 3, 2 / 3, 1 / 4, 3 / 4, 1 / 5, 2 / 5, 3 / 5, 4 / 5]; for (var i = 0; i < adaylar.length; i++) { var a = adaylar[i] * boy; if (Math.abs(v - a) < t) return a; } return v; }
+    function sekil(c, x0, y0, x1, y1) {
+      c.fillStyle = c.strokeStyle = arac === "silgi" ? "#ffffff" : renk;
+      if (arac === "dortgen") { var ax = yapis(x0, W), ay = yapis(y0, H), bx = yapis(x1, W), by = yapis(y1, H); c.fillRect(Math.min(ax, bx), Math.min(ay, by), Math.abs(bx - ax), Math.abs(by - ay)); }
+      else if (arac === "cizgi") { c.lineWidth = kal; c.lineCap = "round"; c.beginPath(); c.moveTo(yapis(x0, W), yapis(y0, H)); c.lineTo(yapis(x1, W), yapis(y1, H)); c.stroke(); }
+      else if (arac === "daire") { c.beginPath(); c.arc(x0, y0, Math.hypot(x1 - x0, y1 - y0), 0, Math.PI * 2); c.fill(); }
+      else if (arac === "yildiz") { yildizYolu(c, x0, y0, Math.hypot(x1 - x0, y1 - y0), 5, -90); c.fill(); }
+    }
+    var basla = null, son = null;
+    on.addEventListener("pointerdown", function (e) {
+      e.preventDefault(); on.setPointerCapture(e.pointerId); var p = nokta(e);
+      if (arac === "doldur") { kaydet(); doldur(ctx, W, H, Math.floor(p[0]), Math.floor(p[1]), renk); return; }
+      kaydet(); basla = p; son = p;
+      if (arac === "firca" || arac === "silgi") { ctx.fillStyle = arac === "silgi" ? "#ffffff" : renk; ctx.beginPath(); ctx.arc(p[0], p[1], kal / 2, 0, Math.PI * 2); ctx.fill(); }
+    });
+    on.addEventListener("pointermove", function (e) {
+      if (!basla) return; var p = nokta(e);
+      if (arac === "firca" || arac === "silgi") { ctx.strokeStyle = arac === "silgi" ? "#ffffff" : renk; ctx.lineWidth = kal; ctx.lineCap = ctx.lineJoin = "round"; ctx.beginPath(); ctx.moveTo(son[0], son[1]); ctx.lineTo(p[0], p[1]); ctx.stroke(); son = p; return; }
+      oc.clearRect(0, 0, W, H); oc.globalAlpha = 0.85; sekil(oc, basla[0], basla[1], p[0], p[1]); oc.globalAlpha = 1; son = p;
+    });
+    function bitirHareket() { if (!basla) return; if (arac !== "firca" && arac !== "silgi" && son) { oc.clearRect(0, 0, W, H); sekil(ctx, basla[0], basla[1], son[0], son[1]); } basla = son = null; }
+    on.addEventListener("pointerup", bitirHareket); on.addEventListener("pointercancel", function () { oc.clearRect(0, 0, W, H); basla = son = null; });
+    $("by-geri").addEventListener("click", function () { var g = geri.pop(); if (g) ctx.putImageData(g, 0, 0); });
+    $("by-temizle").addEventListener("click", function () { kaydet(); ctx.fillStyle = "#ffffff"; ctx.fillRect(0, 0, W, H); });
+    $("by-kilavuz-btn").addEventListener("click", function () {
+      kilavuz = !kilavuz; this.setAttribute("aria-pressed", String(kilavuz)); var c = kl.getContext("2d"); c.clearRect(0, 0, W, H);
+      if (!kilavuz) return; c.strokeStyle = "rgba(0,120,255,.45)"; c.lineWidth = 1; c.setLineDash([6, 6]);
+      [1 / 3, 1 / 2, 2 / 3].forEach(function (k) { c.beginPath(); c.moveTo(W * k, 0); c.lineTo(W * k, H); c.moveTo(0, H * k); c.lineTo(W, H * k); c.stroke(); });
+    });
+    $("by-gizle").addEventListener("click", function () { gizli = !gizli; $("by-ornek-yer").style.visibility = gizli ? "hidden" : ""; this.textContent = gizli ? "Örneği göster" : "Örneği gizle"; this.setAttribute("aria-pressed", String(gizli)); });
+    $("by-bitir").addEventListener("click", function () { bayrakSonuc(f, tv, gizli); });
+    bayrakKlavye = function (e) { if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "z") { e.preventDefault(); $("by-geri").click(); } };
+  }
+  var bayrakKlavye = null;
+  document.addEventListener("keydown", function (e) { if (route === "bayrakciz" && bayrakKlavye && !/INPUT|TEXTAREA/.test(e.target.tagName)) bayrakKlavye(e); });
+  // Doldurma (kova): tıklanan noktadaki renge benzer, birbirine bağlı tüm pikselleri boyar.
+  function doldur(ctx, W, H, x, y, hex) {
+    var img = ctx.getImageData(0, 0, W, H), d = img.data, i0 = (y * W + x) * 4, r0 = d[i0], g0 = d[i0 + 1], b0 = d[i0 + 2], yeni = hexRgb(hex);
+    if (Math.abs(r0 - yeni[0]) + Math.abs(g0 - yeni[1]) + Math.abs(b0 - yeni[2]) < 6) return;
+    var gor = new Uint8Array(W * H), yigin = [x, y], tol = 70 * 70 * 3;
+    function benzer(i) { var dr = d[i] - r0, dg = d[i + 1] - g0, db = d[i + 2] - b0; return dr * dr + dg * dg + db * db <= tol; }
+    while (yigin.length) {
+      var py = yigin.pop(), px = yigin.pop(), j = py * W + px;
+      if (px < 0 || py < 0 || px >= W || py >= H || gor[j]) continue;
+      gor[j] = 1; if (!benzer(j * 4)) continue;
+      d[j * 4] = yeni[0]; d[j * 4 + 1] = yeni[1]; d[j * 4 + 2] = yeni[2]; d[j * 4 + 3] = 255;
+      yigin.push(px + 1, py, px - 1, py, px, py + 1, px, py - 1);
+    }
+    ctx.putImageData(img, 0, 0);
+  }
+  // Benzerlik: hedef bayraktaki her renk bölgesi için doğru boyanan piksel oranı hesaplanır, bölgelerin ortalaması alınır
+  // (beyaz zeminli bayrakta boş tuval yüksek puan almasın diye her renk eşit ağırlıklıdır).
+  function bayrakBenzerlik(f, tuval) {
+    var w = 160, h = Math.max(40, Math.round(160 * f.h / f.w));
+    var a = document.createElement("canvas"); a.width = w; a.height = h; var ac = a.getContext("2d"); bayrakCiz(ac, f, w, h);
+    var b = document.createElement("canvas"); b.width = w; b.height = h; var bc = b.getContext("2d"); bc.drawImage(tuval, 0, 0, w, h);
+    var A = ac.getImageData(0, 0, w, h).data, Bd = bc.getImageData(0, 0, w, h).data, pal = f.renkler.map(hexRgb), n = w * h;
+    function enYakin(D, i) { var en = -1, ed = 1e9; for (var k = 0; k < pal.length; k++) { var dr = D[i] - pal[k][0], dg = D[i + 1] - pal[k][1], db = D[i + 2] - pal[k][2], dd = dr * dr + dg * dg + db * db; if (dd < ed) { ed = dd; en = k; } } return [en, ed]; }
+    var top = pal.map(function () { return 0; }), dog = pal.map(function () { return 0; });
+    for (var i = 0; i < n * 4; i += 4) {
+      var t = enYakin(A, i)[0], u = enYakin(Bd, i);
+      top[t]++; if (u[0] === t && u[1] < 95 * 95) dog[t]++;
+    }
+    var toplam = 0, say = 0;
+    top.forEach(function (c, k) { if (c > n * 0.004) { toplam += dog[k] / c; say++; } });
+    return say ? Math.round(toplam / say * 100) : 0;
+  }
+  function bayrakSonuc(f, tuval, gizli) {
+    var puan = bayrakBenzerlik(f, tuval), rk = bayrakRekor(), eski = rk[f.id], yeniRekor = eski == null || puan > eski;
+    if (yeniRekor) { rk[f.id] = puan; store.set("tg_bayrak_" + USER.uid, rk); }
+    var yildiz = puan >= 90 ? 3 : puan >= 75 ? 2 : puan >= 55 ? 1 : 0;
+    var mesaj = puan >= 90 ? "Muhteşem! Neredeyse aynısı." : puan >= 75 ? "Çok iyi! Küçük farklar var." : puan >= 55 ? "Fena değil, biraz daha dikkat." : "Bir daha dene; örneğe bakarak renkleri ve oranları kontrol et.";
+    var kap = document.createElement("div"); kap.className = "by-sonuc"; kap.setAttribute("role", "dialog"); kap.setAttribute("aria-modal", "true"); kap.setAttribute("aria-label", "Bayrak sonucu");
+    kap.innerHTML = '<div class="by-sonuc-kutu"><h2>' + puan + ' <span>/ 100</span></h2><p class="by-yildiz" aria-label="' + yildiz + ' yıldız">' + "★★★".slice(0, yildiz) + '<i>' + "★★★".slice(yildiz) + '</i></p>' +
+      '<p>' + mesaj + (gizli ? ' <b>Ezberden çizdin!</b>' : '') + (yeniRekor && eski != null ? ' <b>Yeni rekor!</b>' : '') + '</p>' +
+      '<div class="by-karsilastir"><figure><span id="by-s1"></span><figcaption>Senin çizimin</figcaption></figure><figure><span id="by-s2"></span><figcaption>Gerçek bayrak</figcaption></figure></div>' +
+      '<div class="by-alt"><button type="button" class="btn-sec" id="by-tekrar">Tekrar dene</button><button type="button" class="btn-sec" id="by-liste">Bayrak listesi</button><button type="button" class="btn btn-primary" id="by-sonraki">Sonraki bayrak</button></div></div>';
+    document.body.appendChild(kap);
+    var kopya = document.createElement("canvas"); kopya.width = tuval.width; kopya.height = tuval.height; kopya.getContext("2d").drawImage(tuval, 0, 0); kopya.style.aspectRatio = f.w + " / " + f.h;
+    $("by-s1").appendChild(kopya); $("by-s2").appendChild(kucukBayrak(f, 300));
+    function kapat() { kap.remove(); }
+    $("by-tekrar").addEventListener("click", function () { kapat(); bayrakTuvali(f); });
+    $("by-liste").addEventListener("click", function () { kapat(); go("bayrak"); });
+    $("by-sonraki").addEventListener("click", function () { kapat(); var l = donemListesi(); go("bayrakciz-" + bayrakSec(l.length ? l : BAYRAKLAR, f.id).id); });
+    window.addEventListener("hashchange", kapat, { once: true });
+    $("by-sonraki").focus();
   }
 
   /* ===================== PROFİL ===================== */
@@ -5163,7 +5438,7 @@ var ORNEK_GONDERILER = true;  // Ayşe, Mehmet ve Elif'in örnek gönderileri ak
   $("top-title").addEventListener("click", anaSayfa);
   $("top-title").addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); anaSayfa(); } });
   $("btn-left").addEventListener("click", function () {
-    if (this.dataset.act === "back") { if ((route === "person" || route === "liste" || route === "notifs" || route === "engeller" || route === "ara") && history.length > 1) { history.back(); return; } go(route === "chat" ? "mesajlar" : route === "game" || route === "quiz" ? "kesfet" : ""); return; }
+    if (this.dataset.act === "back") { if ((route === "person" || route === "liste" || route === "notifs" || route === "engeller" || route === "ara") && history.length > 1) { history.back(); return; } go(route === "chat" ? "mesajlar" : route === "game" || route === "quiz" || route === "bayrak" ? "kesfet" : route === "bayrakciz" ? "bayrak" : ""); return; }
     renderMenu(); $("drawer").hidden = false; this.setAttribute("aria-expanded", "true");
   });
   $("drawer").addEventListener("click", function (e) {
