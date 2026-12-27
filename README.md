@@ -125,6 +125,9 @@ Giriş ekranındaki **"Misafir olarak keşfet"** ile kayıt olmadan site gezileb
 ### 20. Bayrak Çiz oyunu
 Keşfet > **Bayrak Çiz**: 1444, 1760, 1900, 1. ve 2. Dünya Savaşı ile günümüzden 118 bayrak. Araçlar: fırça, çizgi, dörtgen, daire, yıldız, doldurma (kova), silgi; bayrağın kendi renkleri ve genel palet, özel renk seçici; geri al, temizle, kılavuz çizgileri, örneği gizleme (ezberden çizme). Bitirince çizim gerçek bayrakla renk bölgesi bölgesi karşılaştırılır ve 0-100 benzerlik puanı verilir (her renk bölgesi eşit ağırlıklı). En iyi puanlar cihazda saklanır. Bayrak verisi `tools/bayraklar_uret.py` ile üretilir; veritabanı güncellemesi gerekmez.
 
+### 21. Tarih Kazısı oyunu
+Keşfet > **Tarih Kazısı**: açık uçlu tarih istekleri ("Bir Osmanlı padişahı söyle"); oyuncu cevabı 25 saniyede kendisi yazar. Az bilinen doğru cevaplar daha çok puan alır: Toprak 10, Çanak çömlek 30, Sikke 60, Mozaik 85, her isteğin tek saklı cevabı Hazine 100. Her puan 1 santim kazdırır (7 tur, en fazla 7 m). Büyük/küçük harf, Türkçe karakter, Roma rakamı ("II." = "2." = "ikinci") ve "Sultan, Paşa, Savaşı, Devleti" gibi ekler tolere edilir; küçük yazım hatalarında "Bunu mu demek istedin?" sorulur. Sık yapılan hatalara (ör. Mostar Köprüsü'nü Mimar Sinan'ın sanmak) açıklama gösterilir. Günün kazısı herkes için aynıdır ve günde bir kez oynanır; sınırsız kazı rastgeledir. Bitişte kazı defterinde her isteğin hazinesi ve başka cevap örnekleri gösterilir. Cevap bankası (24 istek, 490 cevap) `tools/kazi_uret.py` ile üretilir. Oynanış biçimi açık uçlu "nadir cevap" bilgi oyunlarından esinlenmiştir; ad, tema ve içerik bu projeye özgüdür.
+
 ### Ücretsiz sınırlar
 Supabase ücretsiz planında 500 MB veritabanı ve 1 GB dosya deposu vardır; video başına en fazla 50 MB yüklenebilir. Kullanılmayan ücretsiz projeler bir hafta hareketsiz kalınca duraklatılır, panelden tek tıkla yeniden açılır.
 

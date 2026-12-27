@@ -1242,6 +1242,57 @@ img.ev-ic { width: 18px; height: 18px; vertical-align: -4px; margin-right: 4px; 
 .yr-ic::after { display: none; }
 .by-ic { background: linear-gradient(180deg, #c8102e 0 33.3%, #fff 33.3% 66.6%, #0055a4 66.6%) !important; }
 .by-ic::after { display: none; }
+.kz-ic { display: grid; place-items: center; background: linear-gradient(180deg, #c9a46b 0 30%, #9b6b3d 30% 60%, #5c3b22 60%) !important; font-size: 1.4rem; }
+.kz-ic::after { display: none; }
+.kz-hero b { color: var(--accent); }
+.kz-katlar { list-style: none; margin: 4px 0 0; padding: 0; display: grid; gap: 4px; }
+.kz-katlar li { display: flex; justify-content: space-between; gap: 10px; padding: 8px 12px; border-radius: 10px; color: #fff; font-size: .88rem; }
+.kz-katlar li span { opacity: .9; font-variant-numeric: tabular-nums; }
+.kz-10 { background: #8f6a3c; } .kz-30 { background: #9b5d34; } .kz-60 { background: #7a6a2a; } .kz-85 { background: #3d6b6e; } .kz-100 { background: linear-gradient(90deg, #d9a521, #f3cf55); color: #2e1d00 !important; } .kz-0 { background: #6b7076; }
+.kz-gunluk-bitti { margin: 14px 0 4px; padding: 12px 14px; border-radius: 12px; background: var(--surface); border: 1px solid var(--line); font-size: .92rem; }
+.kz-sinirsiz { width: 100%; margin-top: 10px; padding: 12px; font-size: 1rem; }
+.kz-sayfa { padding-top: 12px; padding-bottom: 32px; }
+.kz-duzen { display: grid; grid-template-columns: minmax(0, 1fr) 64px; gap: 14px; align-items: start; }
+.kz-ust { display: flex; justify-content: space-between; font-size: .86rem; color: var(--muted); margin-bottom: 10px; }
+.kz-ust b { color: var(--fg); }
+.kz-istek { padding: 18px 16px; border-radius: 16px; background: linear-gradient(160deg, #5c3b22, #2e1d10); color: #fff; box-shadow: var(--shadow); }
+.kz-istek small { display: block; color: #f0c674; font-weight: 700; font-size: .74rem; text-transform: uppercase; letter-spacing: .04em; margin-bottom: 6px; }
+.kz-istek p { margin: 0; font-size: 1.2rem; line-height: 1.4; font-weight: 700; }
+.kz-sure { height: 8px; margin-top: 12px; border-radius: 99px; background: var(--line); overflow: hidden; }
+.kz-sure i { display: block; height: 100%; width: 100%; background: var(--accent); transition: width .1s linear; }
+.kz-sure i.az { background: var(--like); }
+.kz-sn { margin: 4px 0 0; text-align: right; font-size: .78rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+.kz-form { display: flex; gap: 8px; margin-top: 8px; }
+.kz-form input { flex: 1; min-width: 0; padding: 12px 14px; border: 1.5px solid var(--line); border-radius: 12px; background: var(--surface); color: var(--fg); font: inherit; font-size: 1.05rem; }
+.kz-form input:focus { outline: none; border-color: var(--accent); }
+.kz-form .btn { margin: 0; width: auto; padding-inline: 22px; }
+.kz-oneri { margin-top: 10px; padding: 12px; border-radius: 12px; border: 1.5px dashed #c9971a; background: var(--surface); display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.kz-oneri[hidden] { display: none; }
+.kz-oneri p { margin: 0 auto 0 0; }
+.kz-oneri .btn { margin: 0; width: auto; }
+.kz-geri { margin-top: 12px; display: grid; gap: 10px; }
+.kz-geri:empty { display: none; }
+.kz-sonuc { display: flex; gap: 12px; align-items: center; padding: 14px; border-radius: 14px; color: #fff; }
+.kz-sonuc b { font-size: 1.6rem; font-variant-numeric: tabular-nums; }
+.kz-sonuc p { margin: 0; line-height: 1.4; }
+.kz-geri .btn { margin: 0; }
+.kz-kuyu { position: sticky; top: 72px; display: grid; gap: 6px; justify-items: center; text-align: center; }
+.kz-kuyu-ic { position: relative; width: 34px; height: 240px; border-radius: 10px; background: linear-gradient(180deg, #c9a46b, #9b6b3d 35%, #5c3b22 70%, #2e1d10); box-shadow: inset 0 0 0 1px rgba(0,0,0,.2); }
+.kz-kazilan { position: absolute; left: 6px; right: 6px; top: 0; border-radius: 0 0 6px 6px; background: rgba(0,0,0,.45); transition: height .6s ease; }
+.kz-isaret { position: absolute; left: 50%; transform: translate(-50%, -50%); font-size: 1.1rem; transition: top .6s ease; }
+.kz-kuyu p { margin: 0; display: grid; font-size: .78rem; } .kz-kuyu small { color: var(--muted); }
+.kz-bitis h2 { font-size: 2.6rem; }
+.kz-cetvel-bas { margin: 18px 0 8px; font-size: 1.05rem; }
+.kz-cetvel { list-style: none; margin: 0 0 18px; padding: 0; display: grid; gap: 10px; }
+.kz-cetvel li { padding: 12px 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); display: grid; gap: 5px; }
+.kz-cetvel p { margin: 0; line-height: 1.4; font-size: .9rem; }
+.kz-c-istek { font-weight: 700; }
+.kz-rozet { display: inline-block; padding: 1px 8px; border-radius: 99px; color: #fff; font-size: .74rem; font-weight: 700; }
+.kz-c-hazine b { color: #a5720a; }
+.kz-c-ornek span { display: inline-block; margin: 2px 2px 0 0; padding: 1px 8px; border-radius: 99px; color: #fff; font-size: .76rem; }
+.kz-c-ornek small, .kz-c-sen small { color: var(--muted); }
+.kz-c-ornek span small { color: rgba(255,255,255,.85); }
+@media (min-width: 1000px) { .page.kz-sayfa { max-width: 820px; } .kz-duzen { grid-template-columns: minmax(0, 1fr) 90px; } .kz-kuyu-ic { height: 320px; } }
 .by-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); gap: 10px; margin: 8px 0 24px; }
 .by-kart { display: grid; gap: 6px; align-content: start; padding: 8px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); color: var(--fg); font: inherit; text-align: left; cursor: pointer; }
 .by-kart:hover { border-color: var(--accent); }
@@ -2790,6 +2841,7 @@ var ORNEK_GONDERILER = true;  // Ayşe, Mehmet ve Elif'in örnek gönderileri ak
     setTimeout(yanMenu, 0);
     $("misafir-serit").hidden = !USER.misafir;
     var h = location.hash.replace("#", "");
+    if (h !== "kazi") { clearInterval(kzSaat); KZ = null; }
     if (USER.misafir && /^(mesajlar|bildirimler|mesaj-|paylas|duzenle-|profil|kaydedilenler|engellenenler|yonetim|liste-)/.test(h)) {
       history.replaceState(null, "", location.pathname + location.search); h = ""; setTimeout(girisIste, 0);
     }
@@ -2821,6 +2873,7 @@ var ORNEK_GONDERILER = true;  // Ayşe, Mehmet ve Elif'in örnek gönderileri ak
     if (h === "oyun") return renderGame();
     if (h === "yarisma") return renderQuiz();
     if (h === "bayrak") return renderBayrak();
+    if (h === "kazi") return renderKazi();
     if (h.indexOf("bayrakciz-") === 0) return renderBayrakCiz(h.slice(10));
     if (h === "profil") return renderProfile();
     if (h.indexOf("liste-takipci-") === 0) return renderFollowList("takipci", h.slice(14));
@@ -3930,12 +3983,14 @@ var ORNEK_GONDERILER = true;  // Ayşe, Mehmet ve Elif'in örnek gönderileri ak
       '<label class="search" for="ex-q">' + ICON.search + '<span class="sr">Ara</span><input id="ex-q" type="search" autocomplete="off" placeholder="Ara" value="' + esc(exQ) + '"></label>' +
       '<button class="oyun-kutu" type="button" id="ex-oyun"><span class="oyun-kutu-ic" aria-hidden="true"></span><span><strong>Haritada Bul</strong> <small>Mekânların yerini tahmin et, sıralamada yüksel</small></span><span class="gm-ok" aria-hidden="true">›</span></button>' +
       '<button class="oyun-kutu" type="button" id="ex-yarisma"><span class="oyun-kutu-ic yr-ic" aria-hidden="true">?</span><span><strong>Tarih Yarışması</strong> <small>Dünya savaşları, Çanakkale, Balkanlar, Haçlılar ve daha fazlası</small></span><span class="gm-ok" aria-hidden="true">›</span></button>' +
+      '<button class="oyun-kutu" type="button" id="ex-kazi"><span class="oyun-kutu-ic kz-ic" aria-hidden="true">⛏</span><span><strong>Tarih Kazısı</strong> <small>Cevabı sen yaz: az bilinen doğru cevap daha derine kazdırır</small></span><span class="gm-ok" aria-hidden="true">›</span></button>' +
       '<button class="oyun-kutu" type="button" id="ex-bayrak"><span class="oyun-kutu-ic by-ic" aria-hidden="true"></span><span><strong>Bayrak Çiz</strong> <small>1444\'ten günümüze 118 bayrağı paletle, doldurarak çiz</small></span><span class="gm-ok" aria-hidden="true">›</span></button>' +
       chipsHTML("ex-chips", cats.map(function (c) { return [c, c]; }), exCat) + '<div id="ex-res"></div></div>';
     $("ex-q").addEventListener("input", function () { exQ = this.value; exLimit = 30; drawExplore(); });
     $("ex-oyun").addEventListener("click", function () { go("oyun"); });
     $("ex-yarisma").addEventListener("click", function () { go("yarisma"); });
     $("ex-bayrak").addEventListener("click", function () { go("bayrak"); });
+    $("ex-kazi").addEventListener("click", function () { go("kazi"); });
     $("ex-res").addEventListener("click", function (e) { if (e.target.closest("#ex-more")) { exLimit += 40; drawExplore(); } });
     $("ex-chips").addEventListener("click", function (e) {
       var b = e.target.closest("[data-c]"); if (!b) return; exCat = b.dataset.c;
@@ -4364,6 +4419,153 @@ var ORNEK_GONDERILER = true;  // Ayşe, Mehmet ve Elif'in örnek gönderileri ak
       '<div class="sub-head"><h2>Sıralama</h2><span>' + (g.mod === "turkiye" ? "Türkiye" : "Dünya") + '</span></div><ol class="lider" id="gm-lider"><li class="none">Kaydediliyor…</li></ol></div>';
     $("gm-tekrar").addEventListener("click", function () { gmMod = g.mod; gmBasla(); });
     (USER.misafir ? Promise.resolve() : Veri.saveScore(g.mod, toplam)).catch(function (err) { toast(errText(err)); }).then(function () { liderYukle(g.mod); });
+  }
+
+  /* ===================== TARİH KAZISI ===================== */
+  // Açık uçlu tarih istekleri: oyuncu cevabı yazar; ne kadar az bilinen bir doğru cevapsa o kadar derine kazar.
+  // Cevap bankası data/kazi.json (tools/kazi_uret.py). Günün kazısı herkes için aynıdır; sınırsız kazı rastgeledir.
+  var KAZI = null, kaziYuk = null, KZ = null, kzSaat = null;
+  var KZ_TUR = 7, KZ_SURE = 25;
+  var KZ_KAT = { 0: ["Boş", "kz-0"], 10: ["Toprak", "kz-10"], 30: ["Çanak çömlek", "kz-30"], 60: ["Sikke", "kz-60"], 85: ["Mozaik", "kz-85"], 100: ["Hazine", "kz-100"] };
+  function kaziYukle() { return kaziYuk || (kaziYuk = getJSON("data/kazi.json").then(function (d) { KAZI = d; return d; }, function (e) { kaziYuk = null; throw e; })); }
+  var KZ_HARF = { "ç": "c", "ğ": "g", "ı": "i", "ö": "o", "ş": "s", "ü": "u", "â": "a", "î": "i", "û": "u", "é": "e", "è": "e", "ë": "e", "ä": "a" };
+  var KZ_ROMA = { i: "1", "ı": "1", ii: "2", iii: "3", iv: "4", v: "5", vi: "6", vii: "7" };
+  var KZ_SIRA = { birinci: "1", ikinci: "2", ucuncu: "3", dorduncu: "4", besinci: "5", altinci: "6", yedinci: "7" };
+  var KZ_DOLGU = {};
+  ("sultan han gazi pasa bey kagan savasi savaslari savas muharebesi muharebeleri meydan kusatmasi harekati harekat cikarmasi baskini " +
+   "devleti devlet imparatorlugu kralligi hanligi beyligi sultanligi kenti antik sehri sehir camii camisi cami kulliyesi kongresi cephesi cemiyeti " +
+   "kanunu kanun fermani inkilabi tapinagi heykeli kalesi ve ile bir the of battle uygarligi medeniyeti oren yeri").split(" ").forEach(function (w) { KZ_DOLGU[w] = 1; });
+  function kzNorm(t) {
+    t = String(t || "").toLocaleLowerCase("tr").normalize("NFC");
+    t = t.replace(/(^|\s)(vii|vi|iv|v|iii|ii|i|ı)\.\s*/g, function (m, a, r) { return a + KZ_ROMA[r] + " "; });
+    t = t.replace(/[çğıöşüâîûéèëä]/g, function (c) { return KZ_HARF[c]; }).replace(/[\u0300-\u036f]/g, "").replace(/['’`]/g, "").replace(/[^a-z0-9]+/g, " ").trim();
+    var w = t ? t.split(" ") : [];
+    w = w.map(function (x) { return x !== "i" && KZ_ROMA[x] ? KZ_ROMA[x] : KZ_SIRA[x] || x; }).filter(function (x) { return !KZ_DOLGU[x] && !(x.length >= 6 && kzDolguYakin(x)); });
+    if (w.length) { var s = w[w.length - 1]; if (s.length > 5) s = s.replace(/(li|lu)?(lar|ler)$/, ""); if (s.length > 6) s = s.replace(/(li|lu)$/, ""); w[w.length - 1] = s; }
+    return w.map(function (x) { return x.length > 3 ? x.replace(/t$/, "d") : x; }).join("");
+  }
+  // "Devletx", "camisii" gibi ek kelimelerdeki yazım hataları da ek sayılır.
+  function kzDolguYakin(x) { for (var k in KZ_DOLGU) if (k.length >= 6 && Math.abs(k.length - x.length) <= 1 && kzMesafe(k, x) <= 1) return true; return false; }
+  function kzMesafe(a, b) {
+    if (Math.abs(a.length - b.length) > 2) return 9;
+    var on = [], i, j; for (j = 0; j <= b.length; j++) on[j] = j;
+    for (i = 1; i <= a.length; i++) { var sol = i, ust = on[0]; on[0] = i; for (j = 1; j <= b.length; j++) { var t = on[j]; on[j] = Math.min(on[j] + 1, sol + 1, ust + (a[i - 1] === b[j - 1] ? 0 : 1)); ust = t; sol = on[j]; } }
+    return on[b.length];
+  }
+  // Sonuç: {tam: cevap} ya da {yanlis: tuzak} ya da {oneri: cevap|tuzak} ya da {}
+  function kzBul(istek, yazi) {
+    var n = kzNorm(yazi); if (!n) return {};
+    function hepsi(liste) { var out = []; liste.forEach(function (c) { [c.a].concat(c.e).forEach(function (al) { out.push([kzNorm(al), c]); }); }); return out; }
+    var C = hepsi(istek.c), Y = hepsi(istek.y), i;
+    for (i = 0; i < C.length; i++) if (C[i][0] === n) return { tam: C[i][1] };
+    for (i = 0; i < Y.length; i++) if (Y[i][0] === n) return { yanlis: Y[i][1] };
+    if (n.length < 4) return {};
+    var en = null, ed = 9;
+    C.concat(Y).forEach(function (x) { var L = x[0].length, sinir = L >= 9 ? 2 : L >= 5 ? 1 : 0; if (!sinir) return; var d = kzMesafe(n, x[0]); if (d <= sinir && d < ed) { ed = d; en = x[1]; } });
+    return en ? { oneri: en, tuzak: istek.y.indexOf(en) >= 0 } : {};
+  }
+  function kzGun() { var d = new Date(); return d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2); }
+  function kzTohum(str) { var h = 2166136261; for (var i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); } return function () { h = Math.imul(h ^ (h >>> 15), 2246822507); h = Math.imul(h ^ (h >>> 13), 3266489909); h ^= h >>> 16; return (h >>> 0) / 4294967296; }; }
+  function kzRekor() { return store.get("tg_kazi_rekor_" + USER.uid, 0); }
+  function kzGunluk() { var g = store.get("tg_kazi_gun_" + USER.uid, null); return g && g.tarih === kzGun() ? g : null; }
+  function kzMetre(p) { return (p / 100).toLocaleString("tr-TR", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " m"; }
+  function renderKazi() {
+    route = "kazi"; setTop("back", "Tarih Kazısı"); KZ = null; clearInterval(kzSaat);
+    var r = kzRekor(), g = kzGunluk();
+    $("view").innerHTML = '<div class="page page-pad game-start">' +
+      '<div class="gm-hero kz-hero"><h2>Tarih Kazısı</h2><p>Her turda bir istek gelir: “Bir Osmanlı padişahı söyle” gibi. ' + KZ_SURE + ' saniye içinde aklına gelen <b>bir</b> cevabı yaz. Herkesin bildiği cevap seni yüzeyde bırakır; az bilinen doğru cevaplar daha derine kazdırır. Her isteğin içinde saklı tek bir <b>hazine</b> var!</p></div>' +
+      '<ul class="kz-katlar">' + [10, 30, 60, 85, 100].map(function (p) { return '<li class="' + KZ_KAT[p][1] + '"><b>' + KZ_KAT[p][0] + '</b><span>' + p + ' puan · ' + kzMetre(p) + '</span></li>'; }).join("") + '</ul>' +
+      '<p class="hint" style="margin-top:6px">' + KZ_TUR + ' tur. Her puan 1 santim kazdırır; en derin kazı 7 metre. Küçük yazım hatalarında “bunu mu demek istedin?” diye sorulur.</p>' +
+      (g ? '<div class="kz-gunluk-bitti">Bugünün kazısını tamamladın: <b>' + g.puan + ' puan · ' + kzMetre(g.puan) + '</b>. Yarın yeni istekler gelecek.</div>' :
+        '<button class="btn btn-primary" type="button" id="kz-gun">Günün kazısı</button>') +
+      '<button class="btn' + (g ? ' btn-primary' : '-sec kz-sinirsiz') + '" type="button" id="kz-sinirsiz">Sınırsız kazı</button>' +
+      '<div class="gm-rekor">En derin kazın: <b>' + (r ? r + " puan · " + kzMetre(r) : "—") + '</b></div></div>';
+    function basla(gunluk) { kaziYukle().then(function () { kzBasla(gunluk); }).catch(function () { toast("Kazı istekleri yüklenemedi. İnternet bağlantını kontrol et."); }); }
+    if ($("kz-gun")) $("kz-gun").addEventListener("click", function () { basla(true); });
+    $("kz-sinirsiz").addEventListener("click", function () { basla(false); });
+  }
+  function kzBasla(gunluk) {
+    var liste = KAZI.slice(), rnd = gunluk ? kzTohum("kazi-" + kzGun()) : Math.random;
+    for (var i = liste.length - 1; i > 0; i--) { var j = Math.floor(rnd() * (i + 1)), t = liste[i]; liste[i] = liste[j]; liste[j] = t; }
+    KZ = { gunluk: gunluk, istekler: liste.slice(0, KZ_TUR), i: 0, puan: 0, sonuc: [] };
+    kzTur();
+  }
+  function kzTur() {
+    clearInterval(kzSaat);
+    var q = KZ.istekler[KZ.i];
+    $("view").innerHTML = '<div class="page page-pad kz-sayfa"><div class="kz-duzen"><div class="kz-ana">' +
+      '<div class="kz-ust"><span>Tur <b>' + (KZ.i + 1) + '</b>/' + KZ_TUR + (KZ.gunluk ? ' · Günün kazısı' : '') + '</span><span>Puan <b>' + KZ.puan + '</b></span></div>' +
+      '<div class="kz-istek"><small>' + esc(q.k) + '</small><p>' + esc(q.s) + '</p></div>' +
+      '<div class="kz-sure" aria-hidden="true"><i id="kz-sure"></i></div><p class="kz-sn" id="kz-sn">' + KZ_SURE + ' sn</p>' +
+      '<form class="kz-form" id="kz-form" autocomplete="off"><label class="sr" for="kz-cevap">Cevabın</label><input id="kz-cevap" maxlength="80" placeholder="Cevabını yaz…" autocapitalize="sentences" enterkeyhint="go"><button class="btn btn-primary" type="submit">Kaz</button></form>' +
+      '<div class="kz-oneri" id="kz-oneri" hidden></div><div class="kz-geri" id="kz-geri" aria-live="polite"></div>' +
+      '</div>' + kzKuyu() + '</div></div>';
+    var bitis = Date.now() + KZ_SURE * 1000, durdu = false, kalanDur = 0;
+    function tik() {
+      if (durdu || !$("kz-sure")) return;
+      var kalan = Math.max(0, bitis - Date.now());
+      $("kz-sure").style.width = (kalan / (KZ_SURE * 10)) + "%"; $("kz-sn").textContent = Math.ceil(kalan / 1000) + " sn";
+      $("kz-sure").classList.toggle("az", kalan < 6000);
+      if (kalan <= 0) { clearInterval(kzSaat); kzCevapla($("kz-cevap").value, true); }
+    }
+    kzSaat = setInterval(tik, 100); tik();
+    setTimeout(function () { var c = $("kz-cevap"); if (c) c.focus(); }, 60);
+    KZ.dur = function (d) { if (d) { durdu = true; kalanDur = bitis - Date.now(); } else { durdu = false; bitis = Date.now() + kalanDur; } };
+    $("kz-form").addEventListener("submit", function (e) { e.preventDefault(); var v = $("kz-cevap").value.trim(); if (!v) { $("kz-cevap").focus(); return; } kzCevapla(v, false); });
+  }
+  function kzKuyu() {
+    var y = Math.min(100, KZ.puan / 7);
+    return '<div class="kz-kuyu" aria-label="Kazı derinliği ' + kzMetre(KZ.puan) + '"><div class="kz-kuyu-ic"><i class="kz-kazilan" style="height:' + y + '%"></i><span class="kz-isaret" style="top:' + y + '%">⛏</span></div><p><b>' + kzMetre(KZ.puan) + '</b><small>derinlik</small></p></div>';
+  }
+  function kzCevapla(yazi, sureBitti) {
+    if (!KZ || KZ.cevaplandi === KZ.i) return;
+    var q = KZ.istekler[KZ.i], b = kzBul(q, yazi);
+    if (b.oneri && !sureBitti) {
+      KZ.dur(true); var o = $("kz-oneri"); o.hidden = false;
+      o.innerHTML = '<p>Bunu mu demek istedin: <b>' + esc(b.oneri.a) + '</b>?</p><button type="button" class="btn btn-primary" id="kz-evet">Evet</button><button type="button" class="btn-sec" id="kz-hayir">Hayır, yazdığım gibi</button>';
+      $("kz-evet").focus();
+      $("kz-evet").addEventListener("click", function () { o.hidden = true; kzSonuc(yazi, b.tuzak ? { yanlis: b.oneri } : { tam: b.oneri }); });
+      $("kz-hayir").addEventListener("click", function () { o.hidden = true; kzSonuc(yazi, {}); });
+      return;
+    }
+    if (b.oneri && sureBitti) b = b.tuzak ? { yanlis: b.oneri } : { tam: b.oneri };
+    kzSonuc(yazi, b, sureBitti && !String(yazi || "").trim());
+  }
+  function kzSonuc(yazi, b, bos) {
+    clearInterval(kzSaat); KZ.cevaplandi = KZ.i;
+    var q = KZ.istekler[KZ.i], p = b.tam ? b.tam.p : 0, kat = KZ_KAT[p];
+    KZ.puan += p; KZ.sonuc.push({ istek: q, yazi: String(yazi || "").trim(), cevap: b.tam || null, tuzak: b.yanlis || null, puan: p, bos: !!bos });
+    var mesaj = bos ? "Süre doldu, cevap yazılmadı." : b.tam ? (p === 100 ? "HAZİNE! Bu isteğin saklı cevabını buldun!" : kat[0] + ": " + esc(b.tam.a)) :
+      b.yanlis ? "Olmadı: " + esc(b.yanlis.n) : "“" + esc(String(yazi).trim()) + "” bu isteğin cevap listesinde yok.";
+    $("kz-form").querySelectorAll("input,button").forEach(function (x) { x.disabled = true; });
+    $("kz-geri").innerHTML = '<div class="kz-sonuc ' + kat[1] + '"><b>+' + p + '</b><p>' + mesaj + '</p></div>' +
+      '<button type="button" class="btn btn-primary" id="kz-devam">' + (KZ.i + 1 < KZ_TUR ? "Sonraki tur" : "Kazıyı bitir") + '</button>';
+    document.querySelector(".kz-kuyu").outerHTML = kzKuyu();
+    document.querySelector(".kz-ust span:last-child").innerHTML = 'Puan <b>' + KZ.puan + '</b>';
+    $("kz-devam").focus();
+    $("kz-devam").addEventListener("click", function () { KZ.i++; if (KZ.i < KZ_TUR) kzTur(); else kzBitir(); });
+  }
+  function kzBitir() {
+    var k = KZ; KZ = null; clearInterval(kzSaat);
+    var eski = kzRekor(), yeni = k.puan > eski;
+    if (yeni) store.set("tg_kazi_rekor_" + USER.uid, k.puan);
+    if (k.gunluk) store.set("tg_kazi_gun_" + USER.uid, { tarih: kzGun(), puan: k.puan });
+    var hazine = k.sonuc.filter(function (s) { return s.puan === 100; }).length;
+    var unvan = k.puan >= 500 ? "Baş Arkeolog" : k.puan >= 350 ? "Kazı Uzmanı" : k.puan >= 200 ? "Hevesli Kazıcı" : k.puan >= 100 ? "Çırak Arkeolog" : "Yüzey Gezgini";
+    $("view").innerHTML = '<div class="page page-pad game-start"><div class="gm-hero gm-son kz-bitis"><small>' + (k.gunluk ? "Günün kazısı" : "Sınırsız kazı") + '</small>' +
+      '<h2>' + kzMetre(k.puan) + '</h2><p class="unvan">' + unvan + ' · ' + k.puan + ' puan' + (hazine ? ' · ' + hazine + ' hazine' : '') + '</p>' + (yeni && eski ? '<p class="gm-yeni">En derin kazın!</p>' : '') + '</div>' +
+      '<h3 class="kz-cetvel-bas">Kazı defteri</h3><ol class="kz-cetvel">' + k.sonuc.map(function (s) {
+        var kat = KZ_KAT[s.puan], hz = s.istek.c.filter(function (c) { return c.p === 100; })[0];
+        var ornek = [10, 30, 60, 85].map(function (p) { var l = s.istek.c.filter(function (c) { return c.p === p && c !== s.cevap; }); return l.length ? l[Math.floor(Math.random() * l.length)] : null; }).filter(Boolean);
+        return '<li><p class="kz-c-istek">' + esc(s.istek.s) + '</p>' +
+          '<p class="kz-c-sen"><span class="kz-rozet ' + kat[1] + '">' + (s.cevap ? kat[0] + ' +' + s.puan : '0') + '</span> ' + (s.bos ? 'Süre doldu' : esc(s.cevap ? s.cevap.a : s.yazi)) + (s.tuzak ? ' <small>(' + esc(s.tuzak.n) + ')</small>' : '') + '</p>' +
+          '<p class="kz-c-hazine">Hazine: <b>' + esc(hz.a) + '</b></p>' +
+          '<p class="kz-c-ornek">Başka cevaplar: ' + ornek.map(function (c) { return '<span class="' + KZ_KAT[c.p][1] + '">' + esc(c.a) + ' <small>' + c.p + '</small></span>'; }).join(" ") + ' <small>· toplam ' + s.istek.c.length + ' doğru cevap</small></p></li>';
+      }).join("") + '</ol>' +
+      '<button class="btn btn-primary" type="button" id="kz-yeni">Yeni kazı</button><button class="btn-sec" type="button" id="kz-don" style="width:100%;margin-top:10px">Tarih Kazısı ana sayfası</button></div>';
+    $("kz-yeni").addEventListener("click", function () { kzBasla(false); });
+    $("kz-don").addEventListener("click", function () { renderKazi(); });
+    window.scrollTo(0, 0);
   }
 
   /* ===================== BAYRAK ÇİZ ===================== */
@@ -5438,7 +5640,7 @@ var ORNEK_GONDERILER = true;  // Ayşe, Mehmet ve Elif'in örnek gönderileri ak
   $("top-title").addEventListener("click", anaSayfa);
   $("top-title").addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); anaSayfa(); } });
   $("btn-left").addEventListener("click", function () {
-    if (this.dataset.act === "back") { if ((route === "person" || route === "liste" || route === "notifs" || route === "engeller" || route === "ara") && history.length > 1) { history.back(); return; } go(route === "chat" ? "mesajlar" : route === "game" || route === "quiz" || route === "bayrak" ? "kesfet" : route === "bayrakciz" ? "bayrak" : ""); return; }
+    if (this.dataset.act === "back") { if ((route === "person" || route === "liste" || route === "notifs" || route === "engeller" || route === "ara") && history.length > 1) { history.back(); return; } go(route === "chat" ? "mesajlar" : route === "game" || route === "quiz" || route === "bayrak" || route === "kazi" ? "kesfet" : route === "bayrakciz" ? "bayrak" : ""); return; }
     renderMenu(); $("drawer").hidden = false; this.setAttribute("aria-expanded", "true");
   });
   $("drawer").addEventListener("click", function (e) {
