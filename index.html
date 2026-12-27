@@ -4447,13 +4447,16 @@ var ORNEK_GONDERILER = true;  // Ayşe, Mehmet ve Elif'in örnek gönderileri ak
   var KZ_DOLGU = {};
   ("sultan han gazi pasa bey kagan savasi savaslari savas muharebesi muharebeleri meydan kusatmasi harekati harekat cikarmasi baskini " +
    "devleti devlet imparatorlugu kralligi hanligi beyligi sultanligi kenti antik sehri sehir camii camisi cami kulliyesi kongresi cephesi cemiyeti " +
-   "kanunu kanun fermani inkilabi tapinagi heykeli kalesi ve ile bir the of battle uygarligi medeniyeti oren yeri boyu hanedani destani alfabesi").split(" ").forEach(function (w) { KZ_DOLGU[w] = 1; });
+   "kanunu kanun fermani inkilabi tapinagi heykeli kalesi ve ile bir the of battle uygarligi medeniyeti oren yeri boyu hanedani destani alfabesi yaziti yazitlari isyani").split(" ").forEach(function (w) { KZ_DOLGU[w] = 1; });
   function kzNorm(t, ham) {
     t = String(t || "").toLocaleLowerCase("tr").normalize("NFC");
     t = t.replace(/(^|\s)(vii|vi|iv|v|iii|ii|i|ı)\.\s*/g, function (m, a, r) { return a + KZ_ROMA[r] + " "; });
     t = t.replace(/[çğıöşüâîûéèëä]/g, function (c) { return KZ_HARF[c]; }).replace(/[\u0300-\u036f]/g, "").replace(/['’`]/g, "").replace(/[^a-z0-9]+/g, " ").trim();
     var w = t ? t.split(" ") : [];
-    w = w.map(function (x) { return x !== "i" && KZ_ROMA[x] ? KZ_ROMA[x] : KZ_SIRA[x] || x; }).filter(function (x) { return ham || (!KZ_DOLGU[x] && !(x.length >= 6 && kzDolguYakin(x))); });
+    w = w.map(function (x) { return x !== "i" && KZ_ROMA[x] ? KZ_ROMA[x] : KZ_SIRA[x] || x; });
+    var suzulen = w.filter(function (x) { return ham || (!KZ_DOLGU[x] && !(x.length >= 6 && kzDolguYakin(x))); });
+    // Bütün kelimeler ek sayıldıysa ("Kanuni", "Han", "Sultan") kelimeler olduğu gibi kalır.
+    if (suzulen.length) w = suzulen;
     if (w.length) { var s = w[w.length - 1]; if (s.length > 5) s = s.replace(/(li|lu)?(lar|ler)$/, ""); if (s.length > 6) s = s.replace(/(li|lu)$/, ""); w[w.length - 1] = s; }
     return w.map(function (x) { return x.length > 3 ? x.replace(/t$/, "d") : x; }).join("");
   }
@@ -4469,7 +4472,10 @@ var ORNEK_GONDERILER = true;  // Ayşe, Mehmet ve Elif'in örnek gönderileri ak
   function kzBul(istek, yazi) {
     var n = kzNorm(yazi); if (!n) return {};
     function hepsi(liste) { var out = []; liste.forEach(function (c) { [c.a].concat(c.e).forEach(function (al) { out.push([kzNorm(al), c]); }); }); return out; }
-    var C = hepsi(istek.c), Y = hepsi(istek.y), i;
+    var C = hepsi(istek.c), Y = hepsi(istek.y), i, nh0 = kzNorm(yazi, true);
+    // Önce ekler silinmeden birebir karşılaştır ("Devlet Giray" ile "Gazi Giray" ayrı kalsın).
+    for (i = 0; i < istek.c.length; i++) if ([istek.c[i].a].concat(istek.c[i].e).some(function (al) { return kzNorm(al, true) === nh0; })) return { tam: istek.c[i] };
+    for (i = 0; i < istek.y.length; i++) if ([istek.y[i].a].concat(istek.y[i].e).some(function (al) { return kzNorm(al, true) === nh0; })) return { yanlis: istek.y[i] };
     for (i = 0; i < C.length; i++) if (C[i][0] === n) return { tam: C[i][1] };
     for (i = 0; i < Y.length; i++) if (Y[i][0] === n) return { yanlis: Y[i][1] };
     if (n.length < 4) return {};
@@ -4492,7 +4498,7 @@ var ORNEK_GONDERILER = true;  // Ayşe, Mehmet ve Elif'in örnek gönderileri ak
       '<ul class="kz-katlar">' + [10, 30, 60, 85, 100].map(function (p) { return '<li class="' + KZ_KAT[p][1] + '"><b>' + KZ_KAT[p][0] + '</b><span>' + p + ' puan · ' + kzMetre(p) + '</span></li>'; }).join("") + '</ul>' +
       '<p class="hint" style="margin-top:6px">' + KZ_TUR + ' tur. Her puan 1 santim kazdırır; en derin kazı 7 metre. Küçük yazım hatalarında “bunu mu demek istedin?” diye sorulur. Listemizde olmayan cevaplar Vikipedi\'de kontrol edilir; doğruysa nadirliğine göre puan alır.</p>' +
       '<div class="kz-modlar"><div><b>Günün kazısı</b><span>Herkese aynı 7 istek, günde bir kez. Puanı diğer kazıcılar belirler: bugün çok kişinin verdiği cevap az, kimsenin düşünmediği cevap çok puan alır. Seri tut, kaç kişiyi geçtiğini gör.</span></div>' +
-      '<div><b>Sınırsız kazı</b><span>100\'ü aşkın istekten her seferinde yeni 7 tanesi; hepsi bitmeden aynı istek tekrar gelmez. Puanlar sabit katmanlara göre verilir; antrenman için ideal.</span></div></div>' +
+      '<div><b>Sınırsız kazı</b><span>200 istekten her seferinde yeni 7 tanesi; hepsi bitmeden aynı istek tekrar gelmez. Puanlar sabit katmanlara göre verilir; antrenman için ideal.</span></div></div>' +
       (g ? '<div class="kz-gunluk-bitti">Bugünün kazısını tamamladın: <b>' + g.puan + ' puan · ' + kzMetre(g.puan) + '</b>. Yarın yeni istekler gelecek.</div>' :
         '<button class="btn btn-primary" type="button" id="kz-gun">Günün kazısı</button>') +
       '<button class="btn' + (g ? ' btn-primary' : '-sec kz-sinirsiz') + '" type="button" id="kz-sinirsiz">Sınırsız kazı</button>' +
@@ -4561,11 +4567,13 @@ var ORNEK_GONDERILER = true;  // Ayşe, Mehmet ve Elif'in örnek gönderileri ak
     return String(yazi).split(/\s+/).map(kzNorm).filter(function (x) { return x.length >= 4; }).some(function (w) { return bk.indexOf(w) >= 0; });
   }
   function kzVikipedi(istek, yazi) {
-    return kzZamanli(KZ_VIKI + "&generator=search&gsrnamespace=0&gsrlimit=5&gsrsearch=" + encodeURIComponent(yazi) + "&prop=categories&clshow=!hidden&cllimit=max", 8000).then(function (d) {
+    return kzZamanli(KZ_VIKI + "&generator=search&gsrnamespace=0&gsrlimit=5&gsrsearch=" + encodeURIComponent(yazi) + "&prop=categories|description|extracts&clshow=!hidden&cllimit=max&exintro=1&explaintext=1&exsentences=2&exlimit=max", 8000).then(function (d) {
       var sayfalar = ((d.query && d.query.pages) || []).slice().sort(function (a, b) { return (a.index || 0) - (b.index || 0); }), bulunan = null;
       sayfalar.some(function (s) {
-        var kat = (s.categories || []).map(function (c) { return String(c.title || "").toLocaleLowerCase("tr"); }).join(" | ");
-        var uygun = kat && istek.v.every(function (grup) { return grup.some(function (re) { try { return new RegExp(re, "i").test(kat); } catch (e) { return false; } }); });
+        // Kural; maddenin kategorilerinde, kısa tanımında ya da ilk cümlelerinde aranır (ör. "Türk dilbilimci ve sözlükbilimci").
+        var kat = (s.categories || []).map(function (c) { return String(c.title || ""); }).concat([s.description || "", String(s.extract || "").slice(0, 400)])
+          .join(" | ").toLocaleLowerCase("tr");
+        var uygun = kat.replace(/[\s|]/g, "") && istek.v.every(function (grup) { return grup.some(function (re) { try { return new RegExp(re, "i").test(kat); } catch (e) { return false; } }); });
         // İlk sonuç (yönlendirmeler dahil en iyi eşleşme) benzerlik aranmadan kabul edilir; diğerleri yazılanla benzemeli.
         if (uygun && (s === sayfalar[0] || kzBenzer(yazi, s.title))) { bulunan = s; return true; }
         return false;
@@ -4639,7 +4647,7 @@ var ORNEK_GONDERILER = true;  // Ayşe, Mehmet ve Elif'in örnek gönderileri ak
       b.genel ? "“" + esc(String(yazi).trim()) + "” isteğin kendisi; somut bir örnek yazmalısın." :
       b.tamListe ? "“" + esc(String(yazi).trim()) + "” bu isteğin cevaplarından biri değil. Bu isteğin bütün doğru cevapları listemizde." :
       b.vikiHata ? "Vikipedi'ye şu an ulaşılamadı, “" + esc(String(yazi).trim()) + "” kontrol edilemedi. İnternet bağlantını kontrol et." :
-      b.en ? "Vikipedi'de “" + esc(b.en) + "” maddesi var ama bu isteğe uymuyor (kategorilerinde isteğin konusu geçmiyor)." :
+      b.en ? "Vikipedi'de “" + esc(b.en) + "” maddesi var ama bu isteğe uymuyor (maddenin tanımında ve kategorilerinde isteğin konusu geçmiyor)." :
       "“" + esc(String(yazi).trim()) + "” için Vikipedi'de bu isteğe uyan bir madde bulunamadı.";
     if (kal) mesaj += '<small>Bugün bu cevabı verenler: ' + Math.round(kal.oran * kal.top) + ' / ' + kal.top + ' kazıcı (yüzde ' + Math.round(kal.oran * 100) + ').</small>';
     $("kz-form").querySelectorAll("input,button").forEach(function (x) { x.disabled = true; });

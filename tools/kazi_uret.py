@@ -799,8 +799,13 @@ istek("bilim-insani", "İslam dünyasından bir bilim insanı söyle (Orta Çağ
     ("Takiyüddin", 60, "Takiyüddin Mehmed"), ("İbn Heysem", 60, "İbn-i Heysem", "Alhazen"), ("Razi", 60, "Ebubekir er-Razi"),
     ("Kindi", 60, "El-Kindi"), ("Battani", 60, "El-Battani"), ("Ömer Hayyam", 60, "Hayyam"), ("İbn Haldun", 30, "İbni Haldun"),
     ("Akşemseddin", 60), ("Nasreddin Tusi", 85, "Tusi"), ("Cabir bin Hayyan", 85, "Cabir"), ("Sabuncuoğlu Şerefeddin", 85),
+    ("Kâşgarlı Mahmud", 30, "Kaşgarlı Mahmut", "Kaşgarlı"), ("Yusuf Has Hacib", 60, "Yusuf Has Hacip"), ("Fergani", 85, "El-Fergani"),
+    ("Zehravi", 85, "Ebu'l-Kasım ez-Zehravi"), ("İbnü'n-Nefis", 85, "İbn Nefis"), ("Sabit bin Kurra", 85), ("Ebu'l-Vefa", 85, "Ebu'l Vefa Buzcani"),
     ("Kadızade-i Rumi", 100, "Kadızade Rumi"),
-], v=[["bilim insan", "matematikçi", "astronom", "hekim", "filozof", "kimyager", "fizikçi", "mühendis", "bilgin"]])
+], v=[["bilim insan", "bilim adam", "matematik", "astronom", "hekim", "tıp", "filozof", "kimya", "fizik", "mühendis", "bilgin", "âlim", "alim",
+       "dilbilim", "dil bilim", "sözlük", "coğrafya", "tarihçi", "botanik", "eczacı", "optik", "simya", "mucit", "düşünür"],
+      ["islam", "müslüman", "arap", "fars", "türk", "iran", "endülüs", "abbasi", "karahanlı", "selçuklu", "horasan", "semerkant", "bağdat",
+       "harezm", "timurlu", "osmanlı", "orta çağ", "(8|9|10|11|12|13|14|15)\\. yüzyıl"]])
 
 istek("yunan-tanri", "Bir Yunan mitolojisi tanrısı ya da tanrıçası söyle", "Antik Çağ", [
     ("Zeus", 10), ("Poseidon", 10), ("Hades", 10), ("Athena", 10), ("Apollon", 10), ("Afrodit", 10, "Aphrodite"),
@@ -1143,6 +1148,9 @@ istek("calgi", "Geleneksel bir Türk çalgısı söyle", "Kültür Tarihi", [
     ("Kemençe", 30), ("Def", 30), ("Kaval", 30), ("Kopuz", 30), ("Tulum", 60), ("Cura", 60), ("Mey", 60), ("Tanbur", 60),
     ("Santur", 60), ("Rebap", 85), ("Çeng", 85), ("Sipsi", 85), ("Kabak Kemane", 85), ("Çöğür", 85), ("Iklığ", 100, "Iklığ"),
 ], v=[["çalgı", "müzik aleti", "enstrüman", "telli", "nefesli", "vurmalı"]])
+
+# ---------- ek istekler (tools/kazi_ek.py) ----------
+exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "kazi_ek.py"), encoding="utf-8").read())
 
 # ---------- sık karıştırılan ama yanlış cevaplar (açıklamalı) ----------
 BB = "Başbakandı; hükümdar değildi."
