@@ -1,7 +1,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="preload" as="image" type="image/webp" imagesrcset="assets/giris-arka.webp 1600w, assets/giris-arka-3200.webp 3200w" imagesizes="(orientation: portrait) 125vh, 100vw" fetchpriority="high">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob: https://*.supabase.co https://*.googleusercontent.com https://tile.openstreetmap.org https://server.arcgisonline.com; media-src 'self' data: blob: https://*.supabase.co; connect-src 'self' data: blob: https://*.supabase.co wss://*.supabase.co https://nominatim.openstreetmap.org; frame-src 'self' https://maps.google.com https://www.google.com https://www.youtube-nocookie.com https://www.youtube.com; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob: https://*.supabase.co https://*.googleusercontent.com https://tile.openstreetmap.org https://server.arcgisonline.com; media-src 'self' data: blob: https://*.supabase.co; connect-src 'self' data: blob: https://*.supabase.co wss://*.supabase.co https://nominatim.openstreetmap.org https://tr.wikipedia.org; frame-src 'self' https://maps.google.com https://www.google.com https://www.youtube-nocookie.com https://www.youtube.com; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>KültürİZ</title>
 <meta name="theme-color" content="#1b5e8c">
@@ -1249,6 +1249,15 @@ img.ev-ic { width: 18px; height: 18px; vertical-align: -4px; margin-right: 4px; 
 .kz-katlar li { display: flex; justify-content: space-between; gap: 10px; padding: 8px 12px; border-radius: 10px; color: #fff; font-size: .88rem; }
 .kz-katlar li span { opacity: .9; font-variant-numeric: tabular-nums; }
 .kz-10 { background: #8f6a3c; } .kz-30 { background: #9b5d34; } .kz-60 { background: #7a6a2a; } .kz-85 { background: #3d6b6e; } .kz-100 { background: linear-gradient(90deg, #d9a521, #f3cf55); color: #2e1d00 !important; } .kz-0 { background: #6b7076; }
+.kz-modlar { display: grid; gap: 8px; margin: 12px 0 4px; }
+.kz-modlar div { display: grid; gap: 2px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); font-size: .86rem; }
+.kz-modlar span { color: var(--muted); line-height: 1.45; }
+.kz-sonuc small { display: block; margin-top: 3px; opacity: .9; font-size: .8rem; }
+.kz-bakiliyor { display: flex; align-items: center; gap: 10px; margin: 0; }
+.kz-bakiliyor .donen { border-color: var(--line); border-top-color: var(--accent); }
+.kz-seri { margin: 8px 0 0; font-weight: 700; }
+.kz-yuzde { margin: 4px 0 0; color: var(--muted); }
+@media (min-width: 600px) { .kz-modlar { grid-template-columns: 1fr 1fr; } }
 .kz-gunluk-bitti { margin: 14px 0 4px; padding: 12px 14px; border-radius: 12px; background: var(--surface); border: 1px solid var(--line); font-size: .92rem; }
 .kz-sinirsiz { width: 100%; margin-top: 10px; padding: 12px; font-size: 1rem; }
 .kz-sayfa { padding-top: 12px; padding-bottom: 32px; }
@@ -2255,6 +2264,9 @@ var ORNEK_GONDERILER = true;  // Ayşe, Mehmet ve Elif'in örnek gönderileri ak
         });
       },
       storage: function () { return sb.rpc("depolama_durumu").then(chk); },
+      kaziDagilim: function (g, i) { return ready.then(function () { return sb.rpc("kazi_dagilim", { g: g, i: i }); }).then(chk); },
+      kaziKaydet: function (row) { row.kullanici_id = current.uid; return sb.from("kazi_cevaplar").insert(row).then(chk); },
+      kaziGunPuanlar: function (g) { return ready.then(function () { return sb.rpc("kazi_gun_puanlar", { g: g }); }).then(chk).then(function (r) { return (r || []).map(function (x) { return x.puan; }); }); },
       access: function () { return erisim(); },
       hidePost: function (id, gizle, neden) {
         return sb.from("gonderiler").update({ gizlendi: gizle, gizlenme_nedeni: gizle ? (neden || "Yönetici tarafından gizlendi.") : "" }).eq("id", id).select("id").then(chk)
@@ -2549,6 +2561,7 @@ var ORNEK_GONDERILER = true;  // Ayşe, Mehmet ve Elif'in örnek gönderileri ak
       },
       markRead: function (uid) { var me = USER.uid, list = store.get("tg_mesajlar", []); list.forEach(function (m) { if (m.to === me && m.from === uid) m.okundu = true; }); store.set("tg_mesajlar", list); return Promise.resolve(); },
       storage: function () { return Promise.resolve(null); },
+      kaziDagilim: function () { return Promise.resolve([]); }, kaziKaydet: function () { return Promise.resolve(); }, kaziGunPuanlar: function () { return Promise.resolve([]); },
       access: function () { return Promise.resolve({ engelli: false }); },
       hidePost: function () { return Promise.reject(fail("tg/telif-yok")); },
       telifList: function () { return Promise.resolve([]); }, deleteTelif: function () { return Promise.resolve(); },
@@ -4434,13 +4447,13 @@ var ORNEK_GONDERILER = true;  // Ayşe, Mehmet ve Elif'in örnek gönderileri ak
   var KZ_DOLGU = {};
   ("sultan han gazi pasa bey kagan savasi savaslari savas muharebesi muharebeleri meydan kusatmasi harekati harekat cikarmasi baskini " +
    "devleti devlet imparatorlugu kralligi hanligi beyligi sultanligi kenti antik sehri sehir camii camisi cami kulliyesi kongresi cephesi cemiyeti " +
-   "kanunu kanun fermani inkilabi tapinagi heykeli kalesi ve ile bir the of battle uygarligi medeniyeti oren yeri").split(" ").forEach(function (w) { KZ_DOLGU[w] = 1; });
-  function kzNorm(t) {
+   "kanunu kanun fermani inkilabi tapinagi heykeli kalesi ve ile bir the of battle uygarligi medeniyeti oren yeri boyu hanedani destani alfabesi").split(" ").forEach(function (w) { KZ_DOLGU[w] = 1; });
+  function kzNorm(t, ham) {
     t = String(t || "").toLocaleLowerCase("tr").normalize("NFC");
     t = t.replace(/(^|\s)(vii|vi|iv|v|iii|ii|i|ı)\.\s*/g, function (m, a, r) { return a + KZ_ROMA[r] + " "; });
     t = t.replace(/[çğıöşüâîûéèëä]/g, function (c) { return KZ_HARF[c]; }).replace(/[\u0300-\u036f]/g, "").replace(/['’`]/g, "").replace(/[^a-z0-9]+/g, " ").trim();
     var w = t ? t.split(" ") : [];
-    w = w.map(function (x) { return x !== "i" && KZ_ROMA[x] ? KZ_ROMA[x] : KZ_SIRA[x] || x; }).filter(function (x) { return !KZ_DOLGU[x] && !(x.length >= 6 && kzDolguYakin(x)); });
+    w = w.map(function (x) { return x !== "i" && KZ_ROMA[x] ? KZ_ROMA[x] : KZ_SIRA[x] || x; }).filter(function (x) { return ham || (!KZ_DOLGU[x] && !(x.length >= 6 && kzDolguYakin(x))); });
     if (w.length) { var s = w[w.length - 1]; if (s.length > 5) s = s.replace(/(li|lu)?(lar|ler)$/, ""); if (s.length > 6) s = s.replace(/(li|lu)$/, ""); w[w.length - 1] = s; }
     return w.map(function (x) { return x.length > 3 ? x.replace(/t$/, "d") : x; }).join("");
   }
@@ -4460,8 +4473,10 @@ var ORNEK_GONDERILER = true;  // Ayşe, Mehmet ve Elif'in örnek gönderileri ak
     for (i = 0; i < C.length; i++) if (C[i][0] === n) return { tam: C[i][1] };
     for (i = 0; i < Y.length; i++) if (Y[i][0] === n) return { yanlis: Y[i][1] };
     if (n.length < 4) return {};
-    var en = null, ed = 9;
+    var en = null, ed = 9, nh = kzNorm(yazi, true);
     C.concat(Y).forEach(function (x) { var L = x[0].length, sinir = L >= 9 ? 2 : L >= 5 ? 1 : 0; if (!sinir) return; var d = kzMesafe(n, x[0]); if (d <= sinir && d < ed) { ed = d; en = x[1]; } });
+    // Ekler silinmeden de karşılaştır ("Osman Gazx" → "Osman Gazi").
+    if (!en) istek.c.concat(istek.y).forEach(function (c) { [c.a].concat(c.e).forEach(function (al) { var h = kzNorm(al, true), L = h.length, sinir = L >= 9 ? 2 : L >= 5 ? 1 : 0; if (!sinir) return; var d = kzMesafe(nh, h); if (d <= sinir && d < ed) { ed = d; en = c; } }); });
     return en ? { oneri: en, tuzak: istek.y.indexOf(en) >= 0 } : {};
   }
   function kzGun() { var d = new Date(); return d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2); }
@@ -4475,7 +4490,9 @@ var ORNEK_GONDERILER = true;  // Ayşe, Mehmet ve Elif'in örnek gönderileri ak
     $("view").innerHTML = '<div class="page page-pad game-start">' +
       '<div class="gm-hero kz-hero"><h2>Tarih Kazısı</h2><p>Her turda bir istek gelir: “Bir Osmanlı padişahı söyle” gibi. ' + KZ_SURE + ' saniye içinde aklına gelen <b>bir</b> cevabı yaz. Herkesin bildiği cevap seni yüzeyde bırakır; az bilinen doğru cevaplar daha derine kazdırır. Her isteğin içinde saklı tek bir <b>hazine</b> var!</p></div>' +
       '<ul class="kz-katlar">' + [10, 30, 60, 85, 100].map(function (p) { return '<li class="' + KZ_KAT[p][1] + '"><b>' + KZ_KAT[p][0] + '</b><span>' + p + ' puan · ' + kzMetre(p) + '</span></li>'; }).join("") + '</ul>' +
-      '<p class="hint" style="margin-top:6px">' + KZ_TUR + ' tur. Her puan 1 santim kazdırır; en derin kazı 7 metre. Küçük yazım hatalarında “bunu mu demek istedin?” diye sorulur.</p>' +
+      '<p class="hint" style="margin-top:6px">' + KZ_TUR + ' tur. Her puan 1 santim kazdırır; en derin kazı 7 metre. Küçük yazım hatalarında “bunu mu demek istedin?” diye sorulur. Listemizde olmayan cevaplar Vikipedi\'de kontrol edilir; doğruysa nadirliğine göre puan alır.</p>' +
+      '<div class="kz-modlar"><div><b>Günün kazısı</b><span>Herkese aynı 7 istek, günde bir kez. Puanı diğer kazıcılar belirler: bugün çok kişinin verdiği cevap az, kimsenin düşünmediği cevap çok puan alır. Seri tut, kaç kişiyi geçtiğini gör.</span></div>' +
+      '<div><b>Sınırsız kazı</b><span>100\'ü aşkın istekten rastgele 7 tanesi, istediğin kadar. Puanlar sabit katmanlara göre verilir; antrenman için ideal.</span></div></div>' +
       (g ? '<div class="kz-gunluk-bitti">Bugünün kazısını tamamladın: <b>' + g.puan + ' puan · ' + kzMetre(g.puan) + '</b>. Yarın yeni istekler gelecek.</div>' :
         '<button class="btn btn-primary" type="button" id="kz-gun">Günün kazısı</button>') +
       '<button class="btn' + (g ? ' btn-primary' : '-sec kz-sinirsiz') + '" type="button" id="kz-sinirsiz">Sınırsız kazı</button>' +
@@ -4509,6 +4526,7 @@ var ORNEK_GONDERILER = true;  // Ayşe, Mehmet ve Elif'in örnek gönderileri ak
       if (kalan <= 0) { clearInterval(kzSaat); kzCevapla($("kz-cevap").value, true); }
     }
     kzSaat = setInterval(tik, 100); tik();
+    if (KZ.gunluk && Veri.kaziDagilim) Veri.kaziDagilim(kzGun(), q.id).then(function (d) { if (KZ) { KZ.dagilim = KZ.dagilim || {}; KZ.dagilim[q.id] = d || []; } }, function () {});
     setTimeout(function () { var c = $("kz-cevap"); if (c) c.focus(); }, 60);
     KZ.dur = function (d) { if (d) { durdu = true; kalanDur = bitis - Date.now(); } else { durdu = false; bitis = Date.now() + kalanDur; } };
     $("kz-form").addEventListener("submit", function (e) { e.preventDefault(); var v = $("kz-cevap").value.trim(); if (!v) { $("kz-cevap").focus(); return; } kzCevapla(v, false); });
@@ -4517,55 +4535,155 @@ var ORNEK_GONDERILER = true;  // Ayşe, Mehmet ve Elif'in örnek gönderileri ak
     var y = Math.min(100, KZ.puan / 7);
     return '<div class="kz-kuyu" aria-label="Kazı derinliği ' + kzMetre(KZ.puan) + '"><div class="kz-kuyu-ic"><i class="kz-kazilan" style="height:' + y + '%"></i><span class="kz-isaret" style="top:' + y + '%">⛏</span></div><p><b>' + kzMetre(KZ.puan) + '</b><small>derinlik</small></p></div>';
   }
+  // ---------- Vikipedi doğrulaması: listede olmayan cevap Türkçe Vikipedi'de aranır, kategorileri isteğin kuralına uyarsa doğru sayılır ----------
+  var KZ_VIKI = "https://tr.wikipedia.org/w/api.php?format=json&formatversion=2&origin=*&action=query";
+  function kzZamanli(url, ms) {
+    var c = window.AbortController ? new AbortController() : null, t = setTimeout(function () { if (c) c.abort(); }, ms);
+    return fetch(url, c ? { signal: c.signal } : {}).then(function (r) { clearTimeout(t); if (!r.ok) throw new Error("viki " + r.status); return r.json(); },
+      function (e) { clearTimeout(t); throw e; });
+  }
+  // Bulunan madde gerçekten yazılan şey mi? (ör. "imparator" yazıp "Roma İmparatorluğu" maddesine çıkılmasın)
+  function kzBenzer(yazi, baslik) {
+    var n = kzNorm(yazi), t = kzNorm(String(baslik).replace(/\s*\(.*?\)\s*/g, " "));
+    if (!n || !t) return false;
+    if (n === t || kzMesafe(n, t) <= (Math.max(n.length, t.length) >= 9 ? 2 : 1)) return true;
+    if (n.length >= 5 && t.indexOf(n) >= 0) return true;
+    if (t.length >= 5 && n.indexOf(t) >= 0) return true;
+    var bk = String(baslik).replace(/\(.*?\)/g, " ").split(/\s+/).map(kzNorm).filter(function (x) { return x.length >= 4; });
+    return String(yazi).split(/\s+/).map(kzNorm).filter(function (x) { return x.length >= 4; }).some(function (w) { return bk.indexOf(w) >= 0; });
+  }
+  function kzVikipedi(istek, yazi) {
+    return kzZamanli(KZ_VIKI + "&generator=search&gsrnamespace=0&gsrlimit=5&gsrsearch=" + encodeURIComponent(yazi) + "&prop=categories&clshow=!hidden&cllimit=max", 8000).then(function (d) {
+      var sayfalar = ((d.query && d.query.pages) || []).slice().sort(function (a, b) { return (a.index || 0) - (b.index || 0); }), bulunan = null;
+      sayfalar.some(function (s) {
+        var kat = (s.categories || []).map(function (c) { return String(c.title || "").toLocaleLowerCase("tr"); }).join(" | ");
+        var uygun = kat && istek.v.every(function (grup) { return grup.some(function (re) { try { return new RegExp(re, "i").test(kat); } catch (e) { return false; } }); });
+        // İlk sonuç (yönlendirmeler dahil en iyi eşleşme) benzerlik aranmadan kabul edilir; diğerleri yazılanla benzemeli.
+        if (uygun && (s === sayfalar[0] || kzBenzer(yazi, s.title))) { bulunan = s; return true; }
+        return false;
+      });
+      if (!bulunan) return { yok: true };
+      // Nadirlik: maddenin kaç dilde yazıldığı (çok dilde maddesi olan şey daha bilinendir).
+      return kzZamanli(KZ_VIKI + "&prop=langlinks&lllimit=max&titles=" + encodeURIComponent(bulunan.title), 8000).then(function (d2) {
+        var p = ((d2.query && d2.query.pages) || [])[0] || {}, dil = (p.langlinks || []).length + 1;
+        if (d2["continue"]) dil = 500;
+        return { a: bulunan.title, p: dil >= 60 ? 30 : dil >= 20 ? 60 : 85, viki: true, dil: dil };
+      }, function () { return { a: bulunan.title, p: 60, viki: true, dil: 0 }; });
+    });
+  }
+  // Günün kazısı: bir cevabın puanı o gün diğer oyuncuların aynı cevabı ne sıklıkla verdiğine göre belirlenir.
+  function kzKalabalik(istekId, cevapAd) {
+    var d = KZ && KZ.dagilim && KZ.dagilim[istekId]; if (!d) return null;
+    var top = 0, ayni = 0; d.forEach(function (r) { top += r.sayi; if (r.cevap === cevapAd) ayni = r.sayi; });
+    if (top < 5) return null;
+    var oran = ayni / top;
+    return { oran: oran, top: top, puan: oran >= 0.3 ? 10 : oran >= 0.15 ? 30 : oran >= 0.06 ? 60 : 85 };
+  }
   function kzCevapla(yazi, sureBitti) {
-    if (!KZ || KZ.cevaplandi === KZ.i) return;
-    var q = KZ.istekler[KZ.i], b = kzBul(q, yazi);
+    if (!KZ || KZ.cevaplandi === KZ.i || KZ.bekliyor) return;
+    var q = KZ.istekler[KZ.i], b = kzBul(q, yazi), bos = !String(yazi || "").trim();
     if (b.oneri && !sureBitti) {
       KZ.dur(true); var o = $("kz-oneri"); o.hidden = false;
       o.innerHTML = '<p>Bunu mu demek istedin: <b>' + esc(b.oneri.a) + '</b>?</p><button type="button" class="btn btn-primary" id="kz-evet">Evet</button><button type="button" class="btn-sec" id="kz-hayir">Hayır, yazdığım gibi</button>';
       $("kz-evet").focus();
       $("kz-evet").addEventListener("click", function () { o.hidden = true; kzSonuc(yazi, b.tuzak ? { yanlis: b.oneri } : { tam: b.oneri }); });
-      $("kz-hayir").addEventListener("click", function () { o.hidden = true; kzSonuc(yazi, {}); });
+      $("kz-hayir").addEventListener("click", function () { o.hidden = true; kzKontrol(q, yazi); });
       return;
     }
     if (b.oneri && sureBitti) b = b.tuzak ? { yanlis: b.oneri } : { tam: b.oneri };
-    kzSonuc(yazi, b, sureBitti && !String(yazi || "").trim());
+    if (b.tam || b.yanlis || bos) return kzSonuc(yazi, b, bos);
+    kzKontrol(q, yazi);
+  }
+  // Listede yoksa: kuralı olan isteklerde Vikipedi'ye sorulur.
+  // Cevap yalnızca isteğin kendi kelimelerinden oluşuyorsa ("Roma imparatoru söyle" → "imparator") örnek sayılmaz.
+  function kzIstekKelimesi(q, yazi) {
+    var ik = String(q.s).split(/\s+/).map(kzNorm).filter(function (x) { return x.length >= 4; });
+    var yk = String(yazi).split(/\s+/).map(kzNorm).filter(function (x) { return x.length >= 3; });
+    return yk.length > 0 && yk.every(function (w) { return ik.some(function (t) { return t.indexOf(w) === 0 || w.indexOf(t) === 0; }); });
+  }
+  function kzKontrol(q, yazi) {
+    if (kzIstekKelimesi(q, yazi)) return kzSonuc(yazi, { genel: true });
+    if (!q.v || !window.fetch) return kzSonuc(yazi, { tamListe: true });
+    KZ.dur(true); KZ.bekliyor = true;
+    $("kz-form").querySelectorAll("input,button").forEach(function (x) { x.disabled = true; });
+    var o = $("kz-oneri"); o.hidden = false; o.innerHTML = '<p class="kz-bakiliyor"><span class="donen" aria-hidden="true"></span> “' + esc(yazi) + '” Vikipedi\'de kontrol ediliyor…</p>';
+    var i0 = KZ.i;
+    kzVikipedi(q, yazi).then(function (r) { return r; }, function () { return { hata: true }; }).then(function (r) {
+      if (!KZ || KZ.i !== i0) return;
+      KZ.bekliyor = false; o.hidden = true;
+      if (r.a) kzSonuc(yazi, { tam: r }); else kzSonuc(yazi, r.hata ? { vikiHata: true } : { vikiYok: true });
+    });
   }
   function kzSonuc(yazi, b, bos) {
     clearInterval(kzSaat); KZ.cevaplandi = KZ.i;
-    var q = KZ.istekler[KZ.i], p = b.tam ? b.tam.p : 0, kat = KZ_KAT[p];
-    KZ.puan += p; KZ.sonuc.push({ istek: q, yazi: String(yazi || "").trim(), cevap: b.tam || null, tuzak: b.yanlis || null, puan: p, bos: !!bos });
-    var mesaj = bos ? "Süre doldu, cevap yazılmadı." : b.tam ? (p === 100 ? "HAZİNE! Bu isteğin saklı cevabını buldun!" : kat[0] + ": " + esc(b.tam.a)) :
-      b.yanlis ? "Olmadı: " + esc(b.yanlis.n) : "“" + esc(String(yazi).trim()) + "” bu isteğin cevap listesinde yok.";
+    var q = KZ.istekler[KZ.i], p = b.tam ? b.tam.p : 0, kal = null;
+    if (b.tam && KZ.gunluk && p !== 100) { kal = kzKalabalik(q.id, b.tam.a); if (kal) p = kal.puan; }
+    var kat = KZ_KAT[p];
+    KZ.puan += p; KZ.sonuc.push({ istek: q, yazi: String(yazi || "").trim(), cevap: b.tam || null, tuzak: b.yanlis || null, puan: p, bos: !!bos, kal: kal });
+    var mesaj = bos ? "Süre doldu, cevap yazılmadı." :
+      b.tam ? (p === 100 ? "HAZİNE! Bu isteğin saklı cevabını buldun!" : kat[0] + ": " + esc(b.tam.a) +
+        (b.tam.viki ? '<small>Listemizde yoktu; Vikipedi\'de doğrulandı' + (b.tam.dil ? ' (' + b.tam.dil + ' dilde maddesi var)' : '') + '.</small>' : '')) :
+      b.yanlis ? "Olmadı: " + esc(b.yanlis.n) :
+      b.genel ? "“" + esc(String(yazi).trim()) + "” isteğin kendisi; somut bir örnek yazmalısın." :
+      b.tamListe ? "“" + esc(String(yazi).trim()) + "” bu isteğin cevaplarından biri değil. Bu isteğin bütün doğru cevapları listemizde." :
+      b.vikiHata ? "Vikipedi'ye şu an ulaşılamadı, “" + esc(String(yazi).trim()) + "” kontrol edilemedi. İnternet bağlantını kontrol et." :
+      "“" + esc(String(yazi).trim()) + "” için Vikipedi'de bu isteğe uyan bir madde bulunamadı.";
+    if (kal) mesaj += '<small>Bugün bu cevabı verenler: ' + Math.round(kal.oran * kal.top) + ' / ' + kal.top + ' kazıcı (yüzde ' + Math.round(kal.oran * 100) + ').</small>';
     $("kz-form").querySelectorAll("input,button").forEach(function (x) { x.disabled = true; });
     $("kz-geri").innerHTML = '<div class="kz-sonuc ' + kat[1] + '"><b>+' + p + '</b><p>' + mesaj + '</p></div>' +
       '<button type="button" class="btn btn-primary" id="kz-devam">' + (KZ.i + 1 < KZ_TUR ? "Sonraki tur" : "Kazıyı bitir") + '</button>';
     document.querySelector(".kz-kuyu").outerHTML = kzKuyu();
     document.querySelector(".kz-ust span:last-child").innerHTML = 'Puan <b>' + KZ.puan + '</b>';
+    // Günün kazısında cevap (kimlik gösterilmeden) istatistik için kaydedilir.
+    if (KZ.gunluk && USER && !USER.misafir && Veri.mode === "cloud") {
+      Veri.kaziKaydet({ gun: kzGun(), istek: q.id, cevap: b.tam ? String(b.tam.a).slice(0, 120) : "-", puan: p }).catch(function (e) {
+        if (!KZ.kayitUyari && /kazi_cevap|schema cache|does not exist/i.test((e && (e.ham || e.message)) || "")) { KZ.kayitUyari = true; toast("Günün kazısı istatistikleri için yönetici güncelleme-16'yı çalıştırmalı."); }
+      });
+    }
     $("kz-devam").focus();
     $("kz-devam").addEventListener("click", function () { KZ.i++; if (KZ.i < KZ_TUR) kzTur(); else kzBitir(); });
+  }
+  function kzSeri() {
+    var s = store.get("tg_kazi_seri_" + USER.uid, { son: "", seri: 0 }), bugun = kzGun(), d = new Date(); d.setDate(d.getDate() - 1);
+    var dun = d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2);
+    if (s.son === bugun) return s.seri;
+    s.seri = s.son === dun ? s.seri + 1 : 1; s.son = bugun; store.set("tg_kazi_seri_" + USER.uid, s); return s.seri;
   }
   function kzBitir() {
     var k = KZ; KZ = null; clearInterval(kzSaat);
     var eski = kzRekor(), yeni = k.puan > eski;
     if (yeni) store.set("tg_kazi_rekor_" + USER.uid, k.puan);
-    if (k.gunluk) store.set("tg_kazi_gun_" + USER.uid, { tarih: kzGun(), puan: k.puan });
+    var seri = 0;
+    if (k.gunluk) { store.set("tg_kazi_gun_" + USER.uid, { tarih: kzGun(), puan: k.puan }); seri = kzSeri(); }
     var hazine = k.sonuc.filter(function (s) { return s.puan === 100; }).length;
     var unvan = k.puan >= 500 ? "Baş Arkeolog" : k.puan >= 350 ? "Kazı Uzmanı" : k.puan >= 200 ? "Hevesli Kazıcı" : k.puan >= 100 ? "Çırak Arkeolog" : "Yüzey Gezgini";
-    $("view").innerHTML = '<div class="page page-pad game-start"><div class="gm-hero gm-son kz-bitis"><small>' + (k.gunluk ? "Günün kazısı" : "Sınırsız kazı") + '</small>' +
-      '<h2>' + kzMetre(k.puan) + '</h2><p class="unvan">' + unvan + ' · ' + k.puan + ' puan' + (hazine ? ' · ' + hazine + ' hazine' : '') + '</p>' + (yeni && eski ? '<p class="gm-yeni">En derin kazın!</p>' : '') + '</div>' +
+    $("view").innerHTML = '<div class="page page-pad game-start"><div class="gm-hero gm-son kz-bitis"><small>' + (k.gunluk ? "Günün kazısı · " + kzGun().split("-").reverse().join(".") : "Sınırsız kazı") + '</small>' +
+      '<h2>' + kzMetre(k.puan) + '</h2><p class="unvan">' + unvan + ' · ' + k.puan + ' puan' + (hazine ? ' · ' + hazine + ' hazine' : '') + '</p>' +
+      (yeni && eski ? '<p class="gm-yeni">En derin kazın!</p>' : '') +
+      (k.gunluk ? '<p class="kz-seri">🔥 ' + seri + ' günlük seri</p><p class="kz-yuzde" id="kz-yuzde"></p>' : '') + '</div>' +
       '<h3 class="kz-cetvel-bas">Kazı defteri</h3><ol class="kz-cetvel">' + k.sonuc.map(function (s) {
         var kat = KZ_KAT[s.puan], hz = s.istek.c.filter(function (c) { return c.p === 100; })[0];
-        var ornek = [10, 30, 60, 85].map(function (p) { var l = s.istek.c.filter(function (c) { return c.p === p && c !== s.cevap; }); return l.length ? l[Math.floor(Math.random() * l.length)] : null; }).filter(Boolean);
+        var ornek = [10, 30, 60, 85].map(function (p) { var l = s.istek.c.filter(function (c) { return c.p === p && (!s.cevap || c.a !== s.cevap.a); }); return l.length ? l[Math.floor(Math.random() * l.length)] : null; }).filter(Boolean);
         return '<li><p class="kz-c-istek">' + esc(s.istek.s) + '</p>' +
-          '<p class="kz-c-sen"><span class="kz-rozet ' + kat[1] + '">' + (s.cevap ? kat[0] + ' +' + s.puan : '0') + '</span> ' + (s.bos ? 'Süre doldu' : esc(s.cevap ? s.cevap.a : s.yazi)) + (s.tuzak ? ' <small>(' + esc(s.tuzak.n) + ')</small>' : '') + '</p>' +
+          '<p class="kz-c-sen"><span class="kz-rozet ' + kat[1] + '">' + (s.cevap ? kat[0] + ' +' + s.puan : '0') + '</span> ' + (s.bos ? 'Süre doldu' : esc(s.cevap ? s.cevap.a : s.yazi)) +
+          (s.cevap && s.cevap.viki ? ' <small>(Vikipedi ile doğrulandı)</small>' : '') + (s.kal ? ' <small>(bugün ' + s.kal.top + ' kazıcıdan ' + Math.round(s.kal.oran * s.kal.top) + ' kişi aynı cevabı verdi)</small>' : '') +
+          (s.tuzak ? ' <small>(' + esc(s.tuzak.n) + ')</small>' : '') + '</p>' +
           '<p class="kz-c-hazine">Hazine: <b>' + esc(hz.a) + '</b></p>' +
-          '<p class="kz-c-ornek">Başka cevaplar: ' + ornek.map(function (c) { return '<span class="' + KZ_KAT[c.p][1] + '">' + esc(c.a) + ' <small>' + c.p + '</small></span>'; }).join(" ") + ' <small>· toplam ' + s.istek.c.length + ' doğru cevap</small></p></li>';
+          '<p class="kz-c-ornek">Başka cevaplar: ' + ornek.map(function (c) { return '<span class="' + KZ_KAT[c.p][1] + '">' + esc(c.a) + ' <small>' + c.p + '</small></span>'; }).join(" ") + ' <small>· listede ' + s.istek.c.length + ' cevap' + (s.istek.v ? ', diğerleri Vikipedi ile kontrol edilir' : '') + '</small></p></li>';
       }).join("") + '</ol>' +
-      '<button class="btn btn-primary" type="button" id="kz-yeni">Yeni kazı</button><button class="btn-sec" type="button" id="kz-don" style="width:100%;margin-top:10px">Tarih Kazısı ana sayfası</button></div>';
+      '<button class="btn btn-primary" type="button" id="kz-yeni">Sınırsız kazı</button><button class="btn-sec" type="button" id="kz-don" style="width:100%;margin-top:10px">Tarih Kazısı ana sayfası</button></div>';
     $("kz-yeni").addEventListener("click", function () { kzBasla(false); });
     $("kz-don").addEventListener("click", function () { renderKazi(); });
     window.scrollTo(0, 0);
+    if (k.gunluk) {
+      Veri.kaziGunPuanlar(kzGun()).then(function (l) {
+        var y = $("kz-yuzde"); if (!y) return;
+        if (!USER.misafir && l.indexOf(k.puan) < 0) l = l.concat([k.puan]);
+        if (l.length < 3) { y.textContent = "Bugün henüz az kişi kazdı; akşama doğru tekrar bak, sıralaman değişebilir."; return; }
+        var alt = l.filter(function (x) { return x < k.puan; }).length;
+        y.textContent = "Bugün " + l.length + " kazıcı arasında senden sığda kalan: " + alt + " kişi (yüzde " + Math.round(alt / l.length * 100) + ").";
+      }).catch(function () {});
+    }
   }
 
   /* ===================== BAYRAK ÇİZ ===================== */
