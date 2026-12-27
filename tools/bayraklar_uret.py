@@ -203,6 +203,9 @@ ekle("jm", "Jamaika", [M], 60, 30, "#000000",
      [{"p": [[0, 0], [60, 0], [30, 15]], "c": "#009b3a"}, {"p": [[0, 30], [60, 30], [30, 15]], "c": "#009b3a"}] + capraz("#fed100", 4, 60, 30))
 
 # ================= 1444 =================
+ekle("osmanli-1444", "Osmanlı Devleti (1444)", [Y14], 850, 552, "#cb1a22",
+     [{"o": [442, 278, 163, "#fcde02"]}, {"o": [483.5, 278, 133.5, "#cb1a22"]}],
+     "Erken dönem Osmanlı'yı temsil eden, kırmızı zemin üzerinde sarı hilalli bayrak. II. Murad ve Fatih Sultan Mehmed dönemi.")
 ekle("ing-1444", "İngiltere Krallığı (Aziz George Haçı)", [Y14, Y17], 30, 20, "#ffffff", haç("#ce1124", 13, 17, 8, 12, 30, 20),
      "Haçlı Seferleri döneminden beri İngiltere'nin simgesidir.")
 ekle("isk-1444", "İskoçya Krallığı (Aziz Andreas Haçı)", [Y14], 30, 20, "#005eb8", capraz("#ffffff", 4, 30, 20))
