@@ -1240,9 +1240,11 @@ img.ev-ic { width: 18px; height: 18px; vertical-align: -4px; margin-right: 4px; 
 .gizli-serit .btn-sec { justify-self: start; margin-top: 4px; }
 .yr-ic { display: grid; place-items: center; background: linear-gradient(135deg, #8a5a2b, #c9971a) !important; color: #fff; font-family: var(--font-display); font-size: 1.6rem; }
 .yr-ic::after { display: none; }
-.by-ic { background: linear-gradient(180deg, #c8102e 0 33.3%, #fff 33.3% 66.6%, #0055a4 66.6%) !important; }
+/* Rus İmparatorluğu bayrağı (siyah-sarı-beyaz) */
+.by-ic { background: linear-gradient(180deg, #000 0 33.3%, #ffcc00 33.3% 66.6%, #fff 66.6%) !important; }
 .by-ic::after { display: none; }
-.kz-ic { display: grid; place-items: center; background: linear-gradient(180deg, #c9a46b 0 30%, #9b6b3d 30% 60%, #5c3b22 60%) !important; font-size: 1.4rem; }
+/* Gerçek amonit fosili fotoğrafı (Wikimedia Commons, CC BY-SA 4.0; bkz. lisanslar.html) */
+.kz-ic { background: url(assets/fosil-amonit.webp) center / 42px no-repeat, radial-gradient(circle at 40% 35%, #d8bc8c, #a77c4b 70%, #84603a) !important; }
 .kz-ic::after { display: none; }
 .kz-hero b { color: var(--accent); }
 .kz-katlar { list-style: none; margin: 4px 0 0; padding: 0; display: grid; gap: 4px; }
@@ -4002,7 +4004,7 @@ var ORNEK_GONDERILER = true;  // Ayşe, Mehmet ve Elif'in örnek gönderileri ak
       '<label class="search" for="ex-q">' + ICON.search + '<span class="sr">Ara</span><input id="ex-q" type="search" autocomplete="off" placeholder="Ara" value="' + esc(exQ) + '"></label>' +
       '<button class="oyun-kutu" type="button" id="ex-oyun"><span class="oyun-kutu-ic" aria-hidden="true"></span><span><strong>Haritada Bul</strong> <small>Mekânların yerini tahmin et, sıralamada yüksel</small></span><span class="gm-ok" aria-hidden="true">›</span></button>' +
       '<button class="oyun-kutu" type="button" id="ex-yarisma"><span class="oyun-kutu-ic yr-ic" aria-hidden="true">?</span><span><strong>Tarih Yarışması</strong> <small>Dünya savaşları, Çanakkale, Balkanlar, Haçlılar ve daha fazlası</small></span><span class="gm-ok" aria-hidden="true">›</span></button>' +
-      '<button class="oyun-kutu" type="button" id="ex-kazi"><span class="oyun-kutu-ic kz-ic" aria-hidden="true">⛏</span><span><strong>Tarih Kazısı</strong> <small>Cevabı sen yaz: az bilinen doğru cevap daha derine kazdırır</small></span><span class="gm-ok" aria-hidden="true">›</span></button>' +
+      '<button class="oyun-kutu" type="button" id="ex-kazi"><span class="oyun-kutu-ic kz-ic" aria-hidden="true"></span><span><strong>Tarih Kazısı</strong> <small>Cevabı sen yaz: az bilinen doğru cevap daha derine kazdırır</small></span><span class="gm-ok" aria-hidden="true">›</span></button>' +
       '<button class="oyun-kutu" type="button" id="ex-bayrak"><span class="oyun-kutu-ic by-ic" aria-hidden="true"></span><span><strong>Bayrak Çiz</strong> <small>1444\'ten günümüze 118 bayrağı paletle, doldurarak çiz</small></span><span class="gm-ok" aria-hidden="true">›</span></button>' +
       chipsHTML("ex-chips", cats.map(function (c) { return [c, c]; }), exCat) + '<div id="ex-res"></div></div>';
     $("ex-q").addEventListener("input", function () { exQ = this.value; exLimit = 30; drawExplore(); });

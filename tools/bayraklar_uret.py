@@ -227,7 +227,7 @@ ekle("gb-1707", "Büyük Britanya Krallığı", [Y17], 60, 30, "#012169", union_
      "1707'de İngiltere ve İskoçya birleşince ortaya çıktı; İrlanda haçı henüz yoktu.")
 ekle("fr-kralliyet", "Fransa Krallığı (Beyaz Sancak)", [Y17], 30, 20, "#ffffff", [],
      "Kraliyet donanması beyaz sancak kullanırdı.")
-ekle("ru-1760", "Rus İmparatorluğu", [Y17, Y19, W1], 30, 20, "#ffffff", yatay(["#ffffff", "#0039a6", "#d52b1e"]))
+ekle("ru-1760", "Rus İmparatorluğu", [Y17, Y19, W1], 30, 20, "#ffffff", yatay(["#000000", "#ffcc00", "#ffffff"]))
 ekle("nl-1760", "Birleşik Eyaletler (Hollanda Cumhuriyeti)", [Y17], 30, 20, "#ae1c28", yatay(["#ae1c28", "#ffffff", "#21468b"]))
 ekle("habsburg", "Habsburg Monarşisi", [Y17], 30, 20, "#000000", yatay(["#000000", "#fcd116"]),
      "Siyah ve sarı, Habsburg hanedanının renkleriydi.")
