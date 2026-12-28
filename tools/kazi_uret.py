@@ -1178,6 +1178,10 @@ EK_TUZAK = {
         ("Maximilien Robespierre", "Robespierre devrimin önderlerindendi; kral değildi.", "Robespierre"),
         ("Jeanne d'Arc", "Jeanne d'Arc bir halk kahramanıydı; hükümdar değildi.", "Jan Dark", "Joan of Arc"),
     ],
+    "makam": [(c, c + " bir çalgıdır; makam değildir. Makam, ezginin dizisi ve seyridir (ör. Rast, Hicaz, Uşşak).") for c in
+              ["Kanun", "Ney", "Ud", "Tanbur", "Kemençe", "Bağlama", "Kudüm", "Rebab", "Santur", "Def", "Klarnet", "Keman"]] +
+             [("Gazel", "Gazel bir şiir/okuma biçimidir; makam değildir."), ("Şarkı", "Şarkı bir form adıdır; makam değildir."),
+              ("Peşrev", "Peşrev bir saz eseri formudur; makam değildir."), ("Usul", "Usul ritim kalıbıdır; makam değildir.")],
     "rus-car": [
         ("Vladimir Lenin", "Lenin Sovyet önderiydi; çarlığı yıkanlardandı.", "Lenin"),
         ("Josef Stalin", "Stalin Sovyet önderiydi; çar değildi.", "Stalin"),

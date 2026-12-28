@@ -127,6 +127,7 @@ Keşfet > **Bayrak Çiz**: 1444, 1760, 1900, 1. ve 2. Dünya Savaşı ile günü
 
 ### 21. Tarih Kazısı oyunu
 Keşfet > **Tarih Kazısı**: açık uçlu tarih istekleri ("Bir Osmanlı padişahı söyle"); oyuncu cevabı 25 saniyede kendisi yazar. Az bilinen doğru cevaplar daha çok puan alır: Toprak 10, Çanak çömlek 30, Sikke 60, Mozaik 85, her isteğin tek saklı cevabı Hazine 100. Her puan 1 santim kazdırır (7 tur, en fazla 7 m).
+- **Yanlış cevap turu bitirmez:** uyarı verilir, cevap sayılmaz ve süre bitene kadar yeniden denenebilir; aynı yanlış yeniden denetlenmez. Süre biterse 0 puan.
 - **Soru bankası:** 200 istek, 4.170 hazır cevap (`tools/kazi_uret.py` + `tools/kazi_ek.py` → `data/kazi.json`). Sınırsız kazıda bütün istekler bitmeden aynı istek tekrar gelmez; sık karıştırılan yanlış cevaplar (ör. hükümdar sorusunda Churchill) açıklamalı gösterilir.
 - **Cevap kontrolü:** büyük/küçük harf, Türkçe karakter, Roma rakamı ("II." = "2." = "ikinci"), "Sultan/Paşa/Savaşı/Devleti" gibi ekler ve küçük yazım hataları tolere edilir ("Bunu mu demek istedin?"). Sık yapılan hatalara açıklama gösterilir.
 - **Vikipedi doğrulaması:** listede olmayan cevap oyuncunun tarayıcısından Türkçe Vikipedi'de aranır; bulunan maddenin kategorileri, kısa tanımı ya da ilk cümleleri isteğin kuralına uyuyorsa (ör. "Roma imparatorları") cevap doğru sayılır ve maddenin kaç dilde yazıldığına göre puan alır (60+ dil: 30, 20+: 60, daha az: 85). Cevap listesi tam olan isteklerde (36 padişah, yedi harika vb.) bu kontrol yapılmaz. İsteğin kendi kelimesini yazmak ("imparator") puan almaz.

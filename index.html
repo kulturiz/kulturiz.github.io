@@ -1284,6 +1284,12 @@ img.ev-ic { width: 18px; height: 18px; vertical-align: -4px; margin-right: 4px; 
 .kz-sonuc { display: flex; gap: 12px; align-items: center; padding: 14px; border-radius: 14px; color: #fff; }
 .kz-sonuc b { font-size: 1.6rem; font-variant-numeric: tabular-nums; }
 .kz-sonuc p { margin: 0; line-height: 1.4; }
+.kz-uyari { padding: 12px 14px; border-radius: 14px; border: 1px solid #c9a227; background: rgba(201, 162, 39, .12); }
+.kz-uyari p { margin: 0; line-height: 1.4; }
+.kz-uyari small { display: block; margin-top: 4px; color: var(--muted); font-size: .8rem; }
+.kz-salla { animation: kzSalla .35s; }
+@keyframes kzSalla { 20%, 60% { transform: translateX(-6px); } 40%, 80% { transform: translateX(6px); } }
+@media (prefers-reduced-motion: reduce) { .kz-salla { animation: none; } }
 .kz-geri .btn { margin: 0; }
 .kz-kuyu { position: sticky; top: 72px; display: grid; gap: 6px; justify-items: center; text-align: center; }
 .kz-kuyu-ic { position: relative; width: 34px; height: 240px; border-radius: 10px; background: linear-gradient(180deg, #c9a46b, #9b6b3d 35%, #5c3b22 70%, #2e1d10); box-shadow: inset 0 0 0 1px rgba(0,0,0,.2); }
@@ -4542,7 +4548,7 @@ var ORNEK_GONDERILER = true;  // Ayşe, Mehmet ve Elif'in örnek gönderileri ak
     kzSaat = setInterval(tik, 100); tik();
     if (KZ.gunluk && Veri.kaziDagilim) Veri.kaziDagilim(kzGun(), q.id).then(function (d) { if (KZ) { KZ.dagilim = KZ.dagilim || {}; KZ.dagilim[q.id] = d || []; } }, function () {});
     setTimeout(function () { var c = $("kz-cevap"); if (c) c.focus(); }, 60);
-    KZ.dur = function (d) { if (d) { durdu = true; kalanDur = bitis - Date.now(); } else { durdu = false; bitis = Date.now() + kalanDur; } };
+    KZ.dur = function (d) { if (d) { if (!durdu) { durdu = true; kalanDur = bitis - Date.now(); } } else if (durdu) { durdu = false; bitis = Date.now() + kalanDur; } };
     $("kz-form").addEventListener("submit", function (e) { e.preventDefault(); var v = $("kz-cevap").value.trim(); if (!v) { $("kz-cevap").focus(); return; } kzCevapla(v, false); });
   }
   function kzKuyu() {
@@ -4581,7 +4587,8 @@ var ORNEK_GONDERILER = true;  // Ayşe, Mehmet ve Elif'in örnek gönderileri ak
       if (!bulunan) {
         // Yazılana benzeyen bir madde bulunduysa oyuncuya hangi maddenin isteğe uymadığı söylenir.
         var ilk = sayfalar[0];
-        return { yok: true, en: ilk && kzBenzer(yazi, ilk.title) ? ilk.title : "" };
+        var benzer = ilk && kzBenzer(yazi, ilk.title);
+        return { yok: true, en: benzer ? ilk.title : "", tanim: benzer ? String(ilk.description || "").slice(0, 90) : "" };
       }
       // Nadirlik: maddenin kaç dilde yazıldığı (çok dilde maddesi olan şey daha bilinendir).
       return kzZamanli(KZ_VIKI + "&prop=langlinks&lllimit=max&titles=" + encodeURIComponent(bulunan.title), 8000).then(function (d2) {
@@ -4602,6 +4609,9 @@ var ORNEK_GONDERILER = true;  // Ayşe, Mehmet ve Elif'in örnek gönderileri ak
   function kzCevapla(yazi, sureBitti) {
     if (!KZ || KZ.cevaplandi === KZ.i || KZ.bekliyor) return;
     var q = KZ.istekler[KZ.i], b = kzBul(q, yazi), bos = !String(yazi || "").trim();
+    // Bu turda zaten denenmiş yanlış bir cevap yeniden denetlenmez.
+    var dn = (KZ.denenen && KZ.denenen[KZ.i]) || [], nk = kzNorm(yazi, true);
+    if (!bos && !b.tam && dn.some(function (x) { return kzNorm(x, true) === nk; })) return kzSonuc(yazi, { tekrar: true }, false, sureBitti);
     if (b.oneri && !sureBitti) {
       KZ.dur(true); var o = $("kz-oneri"); o.hidden = false;
       o.innerHTML = '<p>Bunu mu demek istedin: <b>' + esc(b.oneri.a) + '</b>?</p><button type="button" class="btn btn-primary" id="kz-evet">Evet</button><button type="button" class="btn-sec" id="kz-hayir">Hayır, yazdığım gibi</button>';
@@ -4611,8 +4621,8 @@ var ORNEK_GONDERILER = true;  // Ayşe, Mehmet ve Elif'in örnek gönderileri ak
       return;
     }
     if (b.oneri && sureBitti) b = b.tuzak ? { yanlis: b.oneri } : { tam: b.oneri };
-    if (b.tam || b.yanlis || bos) return kzSonuc(yazi, b, bos);
-    kzKontrol(q, yazi);
+    if (b.tam || b.yanlis || bos) return kzSonuc(yazi, b, bos, sureBitti);
+    kzKontrol(q, yazi, sureBitti);
   }
   // Listede yoksa: kuralı olan isteklerde Vikipedi'ye sorulur.
   // Cevap yalnızca isteğin kendi kelimelerinden oluşuyorsa ("Roma imparatoru söyle" → "imparator") örnek sayılmaz.
@@ -4621,9 +4631,9 @@ var ORNEK_GONDERILER = true;  // Ayşe, Mehmet ve Elif'in örnek gönderileri ak
     var yk = String(yazi).split(/\s+/).map(kzNorm).filter(function (x) { return x.length >= 3; });
     return yk.length > 0 && yk.every(function (w) { return ik.some(function (t) { return t.indexOf(w) === 0 || w.indexOf(t) === 0; }); });
   }
-  function kzKontrol(q, yazi) {
-    if (kzIstekKelimesi(q, yazi)) return kzSonuc(yazi, { genel: true });
-    if (!q.v || !window.fetch) return kzSonuc(yazi, { tamListe: true });
+  function kzKontrol(q, yazi, sureBitti) {
+    if (kzIstekKelimesi(q, yazi)) return kzSonuc(yazi, { genel: true }, false, sureBitti);
+    if (!q.v || !window.fetch) return kzSonuc(yazi, { tamListe: true }, false, sureBitti);
     KZ.dur(true); KZ.bekliyor = true;
     $("kz-form").querySelectorAll("input,button").forEach(function (x) { x.disabled = true; });
     var o = $("kz-oneri"); o.hidden = false; o.innerHTML = '<p class="kz-bakiliyor"><span class="donen" aria-hidden="true"></span> “' + esc(yazi) + '” Vikipedi\'de kontrol ediliyor…</p>';
@@ -4631,24 +4641,46 @@ var ORNEK_GONDERILER = true;  // Ayşe, Mehmet ve Elif'in örnek gönderileri ak
     kzVikipedi(q, yazi).then(function (r) { return r; }, function () { return { hata: true }; }).then(function (r) {
       if (!KZ || KZ.i !== i0) return;
       KZ.bekliyor = false; o.hidden = true;
-      if (r.a) kzSonuc(yazi, { tam: r }); else kzSonuc(yazi, r.hata ? { vikiHata: true } : { vikiYok: true, en: r.en || "" });
+      if (r.a) kzSonuc(yazi, { tam: r }); else kzSonuc(yazi, r.hata ? { vikiHata: true } : { vikiYok: true, en: r.en || "", tanim: r.tanim || "" }, false, sureBitti);
     });
   }
-  function kzSonuc(yazi, b, bos) {
+  // Yanlış cevabın açıklaması (uyarıda da, süre bitince de kullanılır).
+  function kzYanlisMesaj(yazi, b) {
+    var t = "“" + esc(String(yazi || "").trim()) + "”";
+    return b.tekrar ? t + " bu turda zaten denendi; bu isteğe uymuyor." :
+      b.yanlis ? "Olmadı: " + esc(b.yanlis.n) :
+      b.genel ? t + " isteğin kendisi; somut bir örnek yazmalısın." :
+      b.tamListe ? t + " bu isteğin cevaplarından biri değil. Bu isteğin bütün doğru cevapları listemizde." :
+      b.vikiHata ? "Vikipedi'ye şu an ulaşılamadı, " + t + " kontrol edilemedi. İnternet bağlantını kontrol et." :
+      b.en ? "Vikipedi'de “" + esc(b.en) + "” maddesi var" + (b.tanim ? " (" + esc(b.tanim) + ")" : "") + " ama bu isteğe uymuyor." :
+      t + " için Vikipedi'de bu isteğe uyan bir madde bulunamadı.";
+  }
+  // Yanlış cevap turu bitirmez: uyarı gösterilir, cevap sayılmaz ve süre bitene kadar yeniden denenebilir.
+  function kzUyari(yazi, b) {
+    var t = String(yazi || "").trim(); KZ.denenen = KZ.denenen || {};
+    var d = KZ.denenen[KZ.i] = KZ.denenen[KZ.i] || [];
+    if (!b.tekrar && d.indexOf(t) < 0) d.push(t);
+    $("kz-form").querySelectorAll("input,button").forEach(function (x) { x.disabled = false; });
+    var c = $("kz-cevap"); c.value = "";
+    $("kz-geri").innerHTML = '<div class="kz-uyari" role="status"><p>' + kzYanlisMesaj(yazi, b) + '</p><small>Cevap sayılmadı; süre bitene kadar başka bir cevap dene.</small>' +
+      (d.length ? '<small>Denediklerin: ' + d.map(esc).join(", ") + '</small>' : '') + '</div>';
+    var f = $("kz-form"); f.classList.remove("kz-salla"); void f.offsetWidth; f.classList.add("kz-salla");
+    KZ.dur(false); c.focus();
+  }
+  function kzSonuc(yazi, b, bos, sureBitti) {
+    if (!b.tam && !bos && !sureBitti) return kzUyari(yazi, b);
     clearInterval(kzSaat); KZ.cevaplandi = KZ.i;
+    var dn = (KZ.denenen && KZ.denenen[KZ.i]) || [];
+    if (bos && dn.length) yazi = dn[dn.length - 1];
     var q = KZ.istekler[KZ.i], p = b.tam ? b.tam.p : 0, kal = null;
     if (b.tam && KZ.gunluk && p !== 100) { kal = kzKalabalik(q.id, b.tam.a); if (kal) p = kal.puan; }
     var kat = KZ_KAT[p];
-    KZ.puan += p; KZ.sonuc.push({ istek: q, yazi: String(yazi || "").trim(), cevap: b.tam || null, tuzak: b.yanlis || null, puan: p, bos: !!bos, kal: kal });
-    var mesaj = bos ? "Süre doldu, cevap yazılmadı." :
-      b.tam ? (p === 100 ? "HAZİNE! Bu isteğin saklı cevabını buldun!" : kat[0] + ": " + esc(b.tam.a) +
+    KZ.puan += p; KZ.sonuc.push({ istek: q, yazi: String(yazi || "").trim(), cevap: b.tam || null, tuzak: b.yanlis || null, puan: p, bos: !!bos && !dn.length, kal: kal });
+    var mesaj = b.tam ? (p === 100 ? "HAZİNE! Bu isteğin saklı cevabını buldun!" : kat[0] + ": " + esc(b.tam.a) +
         (b.tam.viki ? '<small>Listemizde yoktu; Vikipedi\'de doğrulandı' + (b.tam.dil ? ' (' + b.tam.dil + ' dilde maddesi var)' : '') + '.</small>' : '')) :
-      b.yanlis ? "Olmadı: " + esc(b.yanlis.n) :
-      b.genel ? "“" + esc(String(yazi).trim()) + "” isteğin kendisi; somut bir örnek yazmalısın." :
-      b.tamListe ? "“" + esc(String(yazi).trim()) + "” bu isteğin cevaplarından biri değil. Bu isteğin bütün doğru cevapları listemizde." :
-      b.vikiHata ? "Vikipedi'ye şu an ulaşılamadı, “" + esc(String(yazi).trim()) + "” kontrol edilemedi. İnternet bağlantını kontrol et." :
-      b.en ? "Vikipedi'de “" + esc(b.en) + "” maddesi var ama bu isteğe uymuyor (maddenin tanımında ve kategorilerinde isteğin konusu geçmiyor)." :
-      "“" + esc(String(yazi).trim()) + "” için Vikipedi'de bu isteğe uyan bir madde bulunamadı.";
+      bos ? (dn.length ? "Süre doldu, doğru bir cevap bulamadın." : "Süre doldu, cevap yazılmadı.") :
+      "Süre doldu. " + kzYanlisMesaj(yazi, b);
+    if (dn.length && !b.tam) mesaj += '<small>Denediklerin: ' + dn.map(esc).join(", ") + '</small>';
     if (kal) mesaj += '<small>Bugün bu cevabı verenler: ' + Math.round(kal.oran * kal.top) + ' / ' + kal.top + ' kazıcı (yüzde ' + Math.round(kal.oran * 100) + ').</small>';
     $("kz-form").querySelectorAll("input,button").forEach(function (x) { x.disabled = true; });
     $("kz-geri").innerHTML = '<div class="kz-sonuc ' + kat[1] + '"><b>+' + p + '</b><p>' + mesaj + '</p></div>' +
