@@ -1246,6 +1246,10 @@ img.ev-ic { width: 18px; height: 18px; vertical-align: -4px; margin-right: 4px; 
 /* Gerçek amonit fosili fotoğrafı (Wikimedia Commons, CC BY-SA 4.0; bkz. lisanslar.html) */
 .kz-ic { background: url(assets/fosil-amonit.webp) center / 42px no-repeat, radial-gradient(circle at 40% 35%, #d8bc8c, #a77c4b 70%, #84603a) !important; }
 .kz-ic::after { display: none; }
+/* Sınır Çiz ve Hâkimiyet simgeleri Natural Earth verisinden üretilmiş gerçek haritalardır (tools/dunya_uret.py) */
+.sn-ic { background: url(assets/oyun-sinir.webp) center / cover !important; }
+.hk-ic { background: url(assets/oyun-hakimiyet.webp) center / cover !important; }
+.sn-ic::after, .hk-ic::after { display: none; }
 .kz-hero b { color: var(--accent); }
 .kz-katlar { list-style: none; margin: 4px 0 0; padding: 0; display: grid; gap: 4px; }
 .kz-katlar li { display: flex; justify-content: space-between; gap: 10px; padding: 8px 12px; border-radius: 10px; color: #fff; font-size: .88rem; }
@@ -2863,6 +2867,7 @@ var ORNEK_GONDERILER = true;  // Ayşe, Mehmet ve Elif'in örnek gönderileri ak
     $("misafir-serit").hidden = !USER.misafir;
     var h = location.hash.replace("#", "");
     if (h !== "kazi") { clearInterval(kzSaat); KZ = null; }
+    if (disCikis) { try { disCikis(); } catch (e) {} disCikis = null; }
     if (USER.misafir && /^(mesajlar|bildirimler|mesaj-|paylas|duzenle-|profil|kaydedilenler|engellenenler|yonetim|liste-)/.test(h)) {
       history.replaceState(null, "", location.pathname + location.search); h = ""; setTimeout(girisIste, 0);
     }
@@ -2895,6 +2900,8 @@ var ORNEK_GONDERILER = true;  // Ayşe, Mehmet ve Elif'in örnek gönderileri ak
     if (h === "yarisma") return renderQuiz();
     if (h === "bayrak") return renderBayrak();
     if (h === "kazi") return renderKazi();
+    if (h === "sinir") return disOyun("sinir", "Sınır Çiz", "assets/js/sinir.js");
+    if (h === "hakimiyet") return disOyun("hakimiyet", "Hâkimiyet", "assets/js/hakimiyet.js");
     if (h.indexOf("bayrakciz-") === 0) return renderBayrakCiz(h.slice(10));
     if (h === "profil") return renderProfile();
     if (h.indexOf("liste-takipci-") === 0) return renderFollowList("takipci", h.slice(14));
@@ -2912,6 +2919,30 @@ var ORNEK_GONDERILER = true;  // Ayşe, Mehmet ve Elif'in örnek gönderileri ak
     v.insertBefore(h, v.firstChild);
   }).observe($("view"), { childList: true });
   function go(hash) { if (location.hash.replace("#", "") === hash) router(); else location.hash = hash; }
+
+  // ---------- Ayrı dosyadaki oyunlar (Sınır Çiz, Hâkimiyet): yalnızca açıldıklarında yüklenir ----------
+  var betikler = {}, disCikis = null;
+  function betikYukle(src) {
+    return betikler[src] || (betikler[src] = new Promise(function (ok, red) {
+      var e = document.createElement("script"); e.src = src + "?s=" + SURUM_OYUN; e.async = true;
+      e.onload = ok; e.onerror = function () { delete betikler[src]; e.remove(); red(new Error("Oyun dosyası yüklenemedi. İnternet bağlantını kontrol et.")); };
+      document.head.appendChild(e);
+    }));
+  }
+  var SURUM_OYUN = "1";
+  window.KulturIz = {
+    $: $, esc: esc, store: store, toast: toast, go: go, getJSON: getJSON, errText: errText,
+    kullanici: function () { return USER; }, rota: function () { return route; },
+    cikisAyarla: function (f) { disCikis = f; }
+  };
+  function disOyun(ad, baslik, src) {
+    route = ad; setTop("back", baslik);
+    $("view").innerHTML = '<div class="page page-pad"><p class="none">Yükleniyor…</p></div>';
+    betikYukle("assets/js/dunya.js").then(function () { return betikYukle(src); }).then(function () {
+      if (route !== ad) return;
+      window.KulturIzOyun[ad]($("view"));
+    }).catch(function (err) { if (route === ad) $("view").innerHTML = '<div class="page page-pad"><p class="none">' + esc(errText(err)) + '</p></div>'; });
+  }
 
   function setTop(mode, title) {
     var b = $("btn-left");
@@ -4006,12 +4037,16 @@ var ORNEK_GONDERILER = true;  // Ayşe, Mehmet ve Elif'in örnek gönderileri ak
       '<button class="oyun-kutu" type="button" id="ex-yarisma"><span class="oyun-kutu-ic yr-ic" aria-hidden="true">?</span><span><strong>Tarih Yarışması</strong> <small>Dünya savaşları, Çanakkale, Balkanlar, Haçlılar ve daha fazlası</small></span><span class="gm-ok" aria-hidden="true">›</span></button>' +
       '<button class="oyun-kutu" type="button" id="ex-kazi"><span class="oyun-kutu-ic kz-ic" aria-hidden="true"></span><span><strong>Tarih Kazısı</strong> <small>Cevabı sen yaz: az bilinen doğru cevap daha derine kazdırır</small></span><span class="gm-ok" aria-hidden="true">›</span></button>' +
       '<button class="oyun-kutu" type="button" id="ex-bayrak"><span class="oyun-kutu-ic by-ic" aria-hidden="true"></span><span><strong>Bayrak Çiz</strong> <small>1444\'ten günümüze 119 bayrağı paletle, doldurarak çiz</small></span><span class="gm-ok" aria-hidden="true">›</span></button>' +
+      '<button class="oyun-kutu" type="button" id="ex-sinir"><span class="oyun-kutu-ic sn-ic" aria-hidden="true"></span><span><strong>Sınır Çiz</strong> <small>Silinen ülke sınırını haritaya parmağınla çiz, gerçeğiyle karşılaştır</small></span><span class="gm-ok" aria-hidden="true">›</span></button>' +
+      '<button class="oyun-kutu" type="button" id="ex-hakimiyet"><span class="oyun-kutu-ic hk-ic" aria-hidden="true"></span><span><strong>Hâkimiyet</strong> <small>Bugünün dünyasında bir ülke seç: ekonomi, ordu, diplomasi ve savaş</small></span><span class="gm-ok" aria-hidden="true">›</span></button>' +
       chipsHTML("ex-chips", cats.map(function (c) { return [c, c]; }), exCat) + '<div id="ex-res"></div></div>';
     $("ex-q").addEventListener("input", function () { exQ = this.value; exLimit = 30; drawExplore(); });
     $("ex-oyun").addEventListener("click", function () { go("oyun"); });
     $("ex-yarisma").addEventListener("click", function () { go("yarisma"); });
     $("ex-bayrak").addEventListener("click", function () { go("bayrak"); });
     $("ex-kazi").addEventListener("click", function () { go("kazi"); });
+    $("ex-sinir").addEventListener("click", function () { go("sinir"); });
+    $("ex-hakimiyet").addEventListener("click", function () { go("hakimiyet"); });
     $("ex-res").addEventListener("click", function (e) { if (e.target.closest("#ex-more")) { exLimit += 40; drawExplore(); } });
     $("ex-chips").addEventListener("click", function (e) {
       var b = e.target.closest("[data-c]"); if (!b) return; exCat = b.dataset.c;
@@ -5813,7 +5848,7 @@ var ORNEK_GONDERILER = true;  // Ayşe, Mehmet ve Elif'in örnek gönderileri ak
   $("top-title").addEventListener("click", anaSayfa);
   $("top-title").addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); anaSayfa(); } });
   $("btn-left").addEventListener("click", function () {
-    if (this.dataset.act === "back") { if ((route === "person" || route === "liste" || route === "notifs" || route === "engeller" || route === "ara") && history.length > 1) { history.back(); return; } go(route === "chat" ? "mesajlar" : route === "game" || route === "quiz" || route === "bayrak" || route === "kazi" ? "kesfet" : route === "bayrakciz" ? "bayrak" : ""); return; }
+    if (this.dataset.act === "back") { if ((route === "person" || route === "liste" || route === "notifs" || route === "engeller" || route === "ara") && history.length > 1) { history.back(); return; } go(route === "chat" ? "mesajlar" : route === "game" || route === "quiz" || route === "bayrak" || route === "kazi" || route === "sinir" || route === "hakimiyet" ? "kesfet" : route === "bayrakciz" ? "bayrak" : ""); return; }
     renderMenu(); $("drawer").hidden = false; this.setAttribute("aria-expanded", "true");
   });
   $("drawer").addEventListener("click", function (e) {

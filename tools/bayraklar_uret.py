@@ -278,12 +278,12 @@ ekle("cekoslovakya", "Çekoslovakya", [W2], 30, 20, "#ffffff", yatay(["#ffffff",
      "Bugün Çekya aynı bayrağı kullanıyor.")
 ekle("bulgar-car", "Bulgaristan Çarlığı", [W1, W2], 30, 20, "#ffffff", yatay(["#ffffff", "#00966e", "#d62612"]))
 ekle("macar-kr", "Macaristan Krallığı (sivil)", [W2], 30, 20, "#ce2939", yatay(["#ce2939", "#ffffff", "#477050"]))
-# Nazi Almanyası: özgün bayraktaki gamalı haç (nefret sembolü) gösterilmez; yerine siyah bir çarpı konmuştur.
-ekle("de-1935", "Nazi Almanyası (1935-1945)", [W2], 50, 30, "#dd0000", [
+# Almanya (1935-1945): özgün bayraktaki sembol gösterilmez; yerine siyah bir çarpı konmuştur.
+ekle("de-1935", "Almanya (1935-1945)", [W2], 50, 30, "#dd0000", [
     {"o": [23, 15, 11.9, "#ffffff"]},
     {"l": [[16.6, 8.6], [29.4, 21.4]], "w": 3.2, "c": "#000000"},
     {"l": [[29.4, 8.6], [16.6, 21.4]], "w": 3.2, "c": "#000000"}],
-    "Özgün bayrakta, beyaz dairenin içinde Nazi Partisi'nin gamalı haçı vardı. Nefret sembolü olduğu için burada çarpıyla değiştirildi; bugün Almanya dahil birçok ülkede bu sembolün kullanımı yasaktır.")
+    "2. Dünya Savaşı yıllarında Almanya'nın kullandığı bayrak. Özgün bayraktaki sembol bu sitede gösterilmez; yerine çarpı konmuştur.")
 
 # ---------- denetim ----------
 ids = [b["id"] for b in B]

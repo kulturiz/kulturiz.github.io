@@ -135,6 +135,14 @@ Keşfet > **Tarih Kazısı**: açık uçlu tarih istekleri ("Bir Osmanlı padiş
 - **Sınırsız kazı:** rastgele 7 istek, sabit katman puanları, istenildiği kadar oynanır.
 Oynanış biçimi açık uçlu "nadir cevap" bilgi oyunlarından esinlenmiştir; ad, tema ve içerik bu projeye özgüdür.
 
+### 22. Sınır Çiz oyunu
+
+Keşfet > **Sınır Çiz**: haritadan bir ülkenin sınırları silinir (kıyılar ve komşular kalır); oyuncu ülkeyi parmağıyla çizer. Puan, çizilen alanla gerçek ülkenin kesişiminin birleşimine oranıdır (0-100). 168 ülke, kıtaya göre süzme, ülke başına rekor. Kod: `assets/js/sinir.js` (yalnızca açılınca yüklenir).
+
+### 23. Hâkimiyet (strateji oyunu)
+
+Keşfet > **Hâkimiyet**: bugünün dünyasında sıra tabanlı strateji (her tur bir ay). 175 ülke birer bölgedir; gelir GSYİH'den, insan gücü nüfustan hesaplanır. Asker alma (para + insan gücü), bakım gideri, asker taşıma, saldırı (savunan avantajlı, şanslı), savaş ilanı, barış, ittifak, 10 turluk saldırmazlık paktı ve hediye. NATO ve KGAÖ üyeleri başlangıçta müttefiktir; müttefikler saldırıya uğrayanı savunur. Yapay zekâ ülkeler asker alır, sınıra yığar, kazanabileceği savaşları açar ve barış ister; hassas/tartışmalı bölgelere (Filistin, İsrail, Kıbrıs, Tayvan, Kosova vb.) kendiliğinden savaş açmaz. Bölgelerin yarısını alan kazanır. Oyun cihazda kaydedilir. Kod: `assets/js/hakimiyet.js`; ortak harita: `assets/js/dunya.js`; veri: `tools/dunya_uret.py` → `data/dunya.json` (Natural Earth, kamu malı).
+
 ### Ücretsiz sınırlar
 Supabase ücretsiz planında 500 MB veritabanı ve 1 GB dosya deposu vardır; video başına en fazla 50 MB yüklenebilir. Kullanılmayan ücretsiz projeler bir hafta hareketsiz kalınca duraklatılır, panelden tek tıkla yeniden açılır.
 
