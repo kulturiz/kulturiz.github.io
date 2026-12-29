@@ -141,7 +141,17 @@ Keşfet > **Sınır Çiz**: haritadan bir ülkenin sınırları silinir (kıyıl
 
 ### 23. Hâkimiyet (strateji oyunu)
 
-Keşfet > **Hâkimiyet**: bugünün dünyasında sıra tabanlı strateji (her tur bir ay). 175 ülke birer bölgedir; gelir GSYİH'den, insan gücü nüfustan hesaplanır. Asker alma (para + insan gücü), bakım gideri, asker taşıma, saldırı (savunan avantajlı, şanslı), savaş ilanı, barış, ittifak, 10 turluk saldırmazlık paktı ve hediye. NATO ve KGAÖ üyeleri başlangıçta müttefiktir; müttefikler saldırıya uğrayanı savunur. Yapay zekâ ülkeler asker alır, sınıra yığar, kazanabileceği savaşları açar ve barış ister; hassas/tartışmalı bölgelere (Filistin, İsrail, Kıbrıs, Tayvan, Kosova vb.) kendiliğinden savaş açmaz. Bölgelerin yarısını alan kazanır. Oyun cihazda kaydedilir. Kod: `assets/js/hakimiyet.js`; ortak harita: `assets/js/dunya.js`; veri: `tools/dunya_uret.py` → `data/dunya.json` (Natural Earth, kamu malı).
+Keşfet > **Hâkimiyet**: bugünün dünyasında sıra tabanlı strateji (her tur bir ay). 175 ülke, gerçek il sınırlarından birleştirilmiş **610 eyalete** bölünmüştür (Türkiye: İstanbul, İzmir, Ankara, Adana, Diyarbakır, Trabzon). Gelir GSYİH'den, insan gücü nüfustan; eyaletler şehir nüfuslarına göre pay alır.
+
+- Asker alma (para + insan gücü), bakım gideri; ordular her tur bir eyalet ilerler, "komşu eyaletlerden asker topla" kısayolu.
+- Savunma: işgal altı ×1,15, anavatan ×1,3, başkent ×1,6, kale başına +0,25. Başkenti düşen ülkenin geliri %25 azalır ve barışa yatkınlaşır.
+- Yatırım: sanayi (eyalet geliri +%25, 3 seviye) ve kale (2 seviye).
+- İşgal altındaki eyalette 3'ten az asker varsa halk ayaklanabilir; eyalet asıl ülkesine döner, yok olmuş ülke yeniden kurulur.
+- Diplomasi: savaş ilanı, barış (işgal edilen eyaletler işgalcide kalır), ittifak, 10 turluk saldırmazlık paktı, hediye; NATO ve KGAÖ başlangıçta müttefiktir. Diplomasi haritası (◐).
+- Yapay zekâ: asker alır, işgal eyaletlerine garnizon koyar, birliklerini cepheye yürütür, kazanabileceği savaşları açar, barış ister. Hassas/tartışmalı bölgelere (Filistin, İsrail, Kıbrıs, Tayvan, Kosova vb.) kendiliğinden savaş açmaz.
+- Eyaletlerin %40'ını alan kazanır. Oyun cihazda kaydedilir.
+
+Kod: `assets/js/hakimiyet.js`; ortak görünüm: `assets/js/dunya.js`; veri: `tools/eyalet_uret.py` → `data/eyaletler.json` (Natural Earth Admin-1 + Populated Places, kamu malı; shapely gerekir).
 
 ### Ücretsiz sınırlar
 Supabase ücretsiz planında 500 MB veritabanı ve 1 GB dosya deposu vardır; video başına en fazla 50 MB yüklenebilir. Kullanılmayan ücretsiz projeler bir hafta hareketsiz kalınca duraklatılır, panelden tek tıkla yeniden açılır.
