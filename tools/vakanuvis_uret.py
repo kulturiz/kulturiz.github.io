@@ -128,6 +128,58 @@ S = [
 ("Sultanahmet Camii'nin ____ minaresi vardır.", "6", ["altı"], "Altı minare, yapıldığı dönemde Mekke'deki Mescid-i Haram'la eşitlik tartışmasına yol açmıştı."),
 ]
 
+# Botların yazacağı inandırıcı yalanlar (doğru cevaba göre). Sayısal cevaplarda botlar gerçeğe yakın sayı uydurur.
+BOT = {
+    "Avni": ["Fatihi", "Sultani", "Mehmedi", "Gazi"], "Muhibbi": ["Kanuni", "Adli", "Sultani", "Muhteşem"], "Selimi": ["Yavuzi", "Kahri", "Şahi", "Adli"],
+    "Kanuni Sultan Süleyman": ["II. Abdülhamid", "IV. Murad", "Fatih Sultan Mehmed", "I. Ahmed"],
+    "marangozluk": ["hat sanatı", "okçuluk", "saat tamiri", "bahçıvanlık"], "Tahtakale": ["Eminönü", "Beyazıt", "Galata", "Üsküdar"],
+    "narh": ["yasak", "vergi", "gümrük", "kota"], "Kağıthane": ["Göksu", "Alibey", "Ayamama", "Küçüksu"],
+    "Gerçek Davud Ağa": ["Hezarfen Ahmed Çelebi", "İbrahim Müteferrika", "Kâtip Çelebi", "Lagari Hasan Çelebi"],
+    "kazan": ["bayrak", "sancak", "kılıç", "çadır"], "tuğ": ["sancak", "çadır", "mızrak", "kazan"], "kös": ["nakkare", "zil", "def", "nevbet"],
+    "Baklava Alayı": ["Helva Sohbeti", "Şerbet Alayı", "Lokma Günü", "Tatlı Bayramı"], "sarayda": ["Manisa'da", "Amasya'da", "Bursa'da", "Edirne'de"],
+    "Kaşıkçı Elması": ["Ay Yıldız Elması", "Fatih Elması", "Hünkâr Elması", "Topkapı Pırlantası"], "Kayseri": ["Sivas", "Konya", "Karaman", "Eskişehir"],
+    "Sai Mustafa Çelebi": ["Evliya Çelebi", "Baki", "Nefi", "Kâtip Çelebi"], "Süleymaniye": ["Selimiye", "Şehzade", "Mihrimah Sultan", "Fatih"],
+    "Şahi": ["Balyemez", "Havan", "Kolomborna", "Ejder"], "şer'iye sicili": ["tahrir defteri", "ruznamçe", "divan defteri", "kanunname"],
+    "Topkapı": ["Dolmabahçe", "Yıldız", "Beylerbeyi", "Çırağan"], "ceylan": ["dana", "keçi", "deve", "at"],
+    "İzmir-Aydın": ["İstanbul-Edirne", "Bursa-Mudanya", "Haydarpaşa-İzmit", "Mersin-Adana"], "ikinci": ["üçüncü", "ilk", "dördüncü", "beşinci"],
+    "Japonya": ["Çin", "Hindistan", "Endonezya", "Kore"], "Hiei": ["Yamato", "Fuji", "Asahi", "Sakura"],
+    "matematik": ["tarih", "Fransızca", "coğrafya", "hat"], "Panama": ["Kalkuta", "Bosfor", "Şark", "Neptün"],
+    "Liman von Sanders": ["Enver Paşa", "Esat Paşa", "Kâzım Karabekir", "Fevzi Çakmak"], "Sakarya": ["Kocatepe", "Dumlupınar", "Yıldırım", "Akıncı"],
+    "Foks": ["Karabaş", "Paşa", "Fındık", "Duman"], "Kasapyan": ["Bilezikçiyan", "Ayvazyan", "Hacıbekiroğlu", "Karakaşyan"],
+    "Darülmesai": ["Kızılay", "Darülaceze", "Darüşşafaka", "Himaye-i Etfal"], "Atatürk": ["Türkoğlu", "Ulu", "Başbuğ", "Önder"],
+    "göğe ait": ["gök gibi", "göçebe", "yiğit kız", "uçan kız"],
+    "Gül Esin": ["Saadet Kaya", "Melek Arslan", "Nimet Yılmaz", "Hatice Çiftçi"], "Müfide İlhan": ["Nermin Aksoy", "Leman Yücel", "Sabahat Er", "Türkan Demir"],
+    "Süreyya Ağaoğlu": ["Bedia Akarsu", "Şükûfe Nihal", "Nezihe Tekin", "Mihrünnisa Şen"], "Safiye Ali": ["Zehra Fevzi", "Fatma Nur", "Leyla Saz", "Melahat Kurt"],
+    "Afife Jale": ["Bedia Muvahhit", "Neyyire Neyir", "Şaziye Moral", "Cahide Sonku"], "Keriman Halis": ["Feriha Tevfik", "Naşide Saffet", "Günseli Başar", "Mübeccel Namık"],
+    "Devrim": ["Anadol", "Murat", "Ankara", "Yıldız"], "benzin": ["akü", "su", "yağ", "fren"],
+    "İstanbul Teknik Üniversitesi": ["TRT", "Ankara Radyosu", "Boğaziçi Üniversitesi", "Hava Kuvvetleri"],
+    "Orhan Arda": ["Sedad Hakkı Eldem", "Vedat Tek", "Mimar Kemaleddin", "Seyfi Arkan"], "Yaşar Erkan": ["Yaşar Doğu", "Hamit Kaplan", "Celal Atik", "Nasuh Akar"],
+    "İtalyan": ["Alman", "İsviçreli", "Fransız", "İspanyol"], "Avrupa": ["Asya", "dünya", "Akdeniz", "Ortadoğu"],
+    "Mısır": ["Asur", "Babil", "Pers", "Urartu"], "Birleşmiş Milletler": ["Avrupa Parlamentosu", "NATO", "UNESCO", "Louvre"],
+    "Lidyalılar": ["Sümerler", "Fenikeliler", "Hititler", "Frigler"], "Selçuk": ["Bergama", "Milas", "Didim", "Kuşadası"],
+    "Bodrum": ["Milas", "Marmaris", "Datça", "Fethiye"], "Demre": ["Kaş", "Fethiye", "Kemer", "Side"],
+    "Heinrich Schliemann": ["Arthur Evans", "Howard Carter", "Carl Humann", "Lord Elgin"], "Berlin": ["Londra", "Paris", "Viyana", "Münih"],
+    "Champollion": ["Thomas Young", "Napolyon", "Howard Carter", "Flinders Petrie"], "Londra": ["Paris", "Kahire", "Berlin", "İskenderiye"],
+    "Makedon": ["Mısırlı", "Romalı", "Pers", "Nubyalı"], "Flavius": ["Neron", "Augustus", "Sezar", "Hadrianus"],
+    "Medusa": ["aslan", "boğa", "Zeus", "kartal"], "Justinianus": ["Konstantin", "Theodosius", "Herakleios", "Valens"],
+    "Cenevizliler": ["Venedikliler", "Bizanslılar", "Osmanlılar", "Latinler"], "yılan": ["akrep", "örümcek", "arı", "çıyan"],
+    "güzel": ["kanlı", "büyük", "kutsal", "eski"], "Mümtaz Mahal": ["Nur Cihan", "Cihan Ara", "Gevher Şad", "Ercüment Banu"],
+    "Hiram Bingham": ["Howard Carter", "Francisco Pizarro", "Alexander von Humboldt", "Percy Fawcett"], "Fransa": ["İngiltere", "İspanya", "Kanada", "Hollanda"],
+    "futbol": ["kart", "satranç", "beyzbol", "kriket"], "Alan Turing": ["John von Neumann", "Charles Babbage", "Niels Bohr", "Albert Einstein"],
+    "küf": ["toz", "ekmek kırıntısı", "süt", "çamur"], "ortalama": ["kısa", "çok kısa", "cüce", "uzun"],
+    "Harezmi": ["Farabi", "İbn-i Sina", "Biruni", "Cabir"], "fil": ["deve", "kartal", "kale", "su"],
+    "El-Kanun fi't-Tıb": ["Kitabü'ş-Şifa", "Tıbb-ı Nebevi", "El-Havi", "Zahire"], "Vilhelm Thomsen": ["Wilhelm Radloff", "Ármin Vámbéry", "Max Müller", "Friedrich Hirth"],
+    "Ali Emiri": ["Ahmed Vefik Paşa", "Ziya Gökalp", "Fuad Köprülü", "Necib Asım"], "harita": ["takvim", "şecere", "kaside", "dua"],
+    "Dresden": ["Berlin", "Londra", "Paris", "Viyana"], "Farsça": ["Arapça", "Türkçe", "Çağatayca", "Rumca"],
+    "duvarı": ["çatısı", "penceresi", "mezar taşı", "bekçisi"], "annesi": ["kız kardeşi", "dedesi", "ninesi", "babası"],
+    "Orhan": ["Ulu", "Yeşil", "Emir Sultan", "Muradiye"], "Somut Olmayan Kültürel Miras": ["Dünya Mirası", "Dünya Belleği", "Gastronomi Mirası", "Yaşayan Hazineler"],
+    "Etiyopya": ["Yemen", "Mısır", "Arabistan", "Hindistan"], "Rize": ["Trabzon", "Artvin", "Giresun", "Ordu"],
+    "Turkish delight": ["Turkish candy", "Sultan's sweet", "Istanbul jelly", "Ottoman gum"], "Amerikan": ["İngiliz", "Fransız", "misyoner", "Alman"],
+    "Mekteb-i Sultani": ["Mekteb-i Harbiye", "Darülfünun", "Mekteb-i Mülkiye", "Darüşşafaka"], "Mavi": ["Beyaz", "Yeşil", "Altın", "Turkuaz"],
+    "Kanuni": [], "Üsküdar": ["Kadıköy", "Beşiktaş", "Eyüp", "Fındıklı"], "roket": ["balon", "kanat", "uçurtma", "sal"],
+    "Cihannüma": ["Kitab-ı Bahriye", "Menazır", "Acaibü'l-Mahlukat", "Seyahatname"],
+}
+
 
 def main():
     kok = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -135,10 +187,12 @@ def main():
     for i, (s, c, e, a) in enumerate(S):
         assert "____" in s and s.count("____") == 1, s
         assert 0 < len(c) <= 40, c
-        out.append({"id": i + 1, "s": s, "c": c, "e": e, "a": a})
+        b = [x for x in BOT.get(c, []) if x.lower() != c.lower() and x.lower() not in [y.lower() for y in e]]
+        out.append({"id": i + 1, "s": s, "c": c, "e": e, "a": a, "b": b})
     assert len({q["s"] for q in out}) == len(out)
     json.dump(out, open(os.path.join(kok, "data", "vakanuvis.json"), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
-    print(len(out), "soru")
+    sayisal = [q for q in out if not q["b"] and not all(ch.isdigit() or ch in ".:" for ch in q["c"])]
+    print(len(out), "soru;", sum(1 for q in out if q["b"]), "soruda hazır bot yalanı; bot yalanı olmayan sözel soru:", [q["c"] for q in sayisal])
 
 
 if __name__ == "__main__":

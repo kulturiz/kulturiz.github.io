@@ -162,6 +162,7 @@ Keşfet > **Vakanüvis**: arkadaşlarla canlı oynanan blöf oyunu. Oda sahibi "
 - 30 saniye: yalanlar ve gerçek karıştırılır; herkes doğru olduğunu düşündüğüne oy verir (kendi yalanına veremez).
 - Sonuç: kim neyi yazdı, kim neye kandı açılır; gerçek bilginin açıklaması gösterilir. Doğruyu bulan +1000, yalanına kanan her oyuncu için +500.
 - 5, 8 ya da 10 tur; sonunda kürsü ve "Aynı odada yeni oyun".
+- **Bot odası:** kod yerine `000000` yazınca (ya da `#vk-000000`) Naima, Peçevi ve Âşıkpaşazade adlı üç botla internet gerektirmeden oynanır. Botlar her soru için hazırlanmış inandırıcı yalanlardan (sayısal sorularda gerçeğe yakın sayılardan) birini yazar, gerçeği yaklaşık %40 olasılıkla bulur, bazen oyuncunun yalanına kanar.
 
 Teknik: Supabase Realtime yayın (broadcast) ve katılım (presence) kanalları; **veritabanına hiçbir şey yazılmaz, SQL güncellemesi gerekmez**. Odayı oda sahibinin cihazı yönetir (soruları seçer, yalanları denetler, puanlar, durumu yayınlar); doğru cevap oylama bitene kadar oyunculara gönderilmez. Oda sahibi ayrılırsa oyun biter. Kod: `assets/js/vakanuvis.js`.
 

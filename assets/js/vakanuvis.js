@@ -63,17 +63,22 @@
   }
 
   // ---------- oda ----------
+  // Bot odası (kod 000000): internet gerekmez; oyuncu oda sahibidir, üç bot onunla oynar.
+  var BOTLAR = [{ uid: "bot-naima", ad: "Naima (bot)", foto: "" }, { uid: "bot-pecevi", ad: "Peçevi (bot)", foto: "" }, { uid: "bot-asikpasazade", ad: "Âşıkpaşazade (bot)", foto: "" }];
+  var BOT_KOD = "000000";
   function odaAc(kod, kurucu) {
     odaKapat();
-    var ben = benKim();
-    oda = { kod: kod, ben: ben, kurucu: kurucu, D: null, alindi: 0, uyeler: [ben], benimYalan: "", benimOy: null, red: "", hostYok: 0, ekranAnahtar: "" };
+    var ben = benKim(), bot = kod === BOT_KOD;
+    if (bot) kurucu = true;
+    oda = { kod: kod, ben: ben, kurucu: kurucu, bot: bot, D: null, alindi: 0, uyeler: bot ? [ben].concat(BOTLAR) : [ben], benimYalan: "", benimOy: null, red: "", hostYok: 0, ekranAnahtar: "", plan: null };
     if (kurucu) oda.H = { ayar: { tur: 5 }, oyuncular: {}, asama: "lobi", tur: 0, sorular: [], yalanlar: {}, secenekler: [], oylar: {}, bitis: 0, son: 0 };
-    oda.kanal = Kanal(kod, ben, {
+    oda.kanal = bot ? { gonder: function () {}, kapat: function () {} } : Kanal(kod, ben, {
       hazir: function () { if (oda && oda.kurucu) { hostUyeler(); yayinla(); } },
       hata: function () { if (oda) { K.toast("Canlı bağlantı kurulamadı. İnternetini kontrol edip tekrar dene."); } },
       uyeler: function (l) { if (!oda) return; oda.uyeler = l; if (oda.kurucu) { hostUyeler(); yayinla(); } else ciz(); },
       mesaj: function (t, v) { if (oda) mesajAl(t, v); }
     });
+    if (bot) { soruYukle().then(function () { if (oda && oda.bot) { hostUyeler(); yayinla(); } }); }
     clearInterval(saat);
     saat = setInterval(tik, 250);
     K.cikisAyarla(function () { odaKapat(); });
@@ -193,6 +198,7 @@
   }
   function tik() {
     if (!oda) return;
+    if (oda.bot) botlar();
     if (oda.kurucu) {
       var H = oda.H;
       if (H.bitis && Date.now() >= H.bitis) { if (H.asama === "yaz") oyAsamasi(); else if (H.asama === "oy") sonucAsamasi(); else if (H.asama === "sonuc") sonraki(); }
@@ -211,6 +217,75 @@
       b.style.width = Math.min(100, kalan / toplam * 100) + "%"; b.classList.toggle("az", kalan < 8);
       if (sn) sn.textContent = Math.ceil(kalan) + " sn";
     }
+  }
+
+  // ---------- botlar ----------
+  function botlar() {
+    var H = oda.H; if (H.asama !== "yaz" && H.asama !== "oy") return;
+    var anahtar = H.asama + H.tur;
+    if (!oda.plan || oda.plan.anahtar !== anahtar) {
+      // Her bot bu aşamada rastgele bir anda hamle yapar (insan gibi)
+      oda.plan = { anahtar: anahtar, zaman: {} };
+      BOTLAR.forEach(function (b) { oda.plan.zaman[b.uid] = Date.now() + (H.asama === "yaz" ? 4000 + Math.random() * 18000 : 2500 + Math.random() * 10000); });
+    }
+    BOTLAR.forEach(function (b) {
+      if (Date.now() < oda.plan.zaman[b.uid]) return;
+      var q = H.sorular[H.tur - 1];
+      if (H.asama === "yaz" && !H.yalanlar[b.uid]) hostYalan(b.uid, H.tur, botYalan(q));
+      else if (H.asama === "oy" && !H.oylar[b.uid] && !oyVeremez(b.uid)) { var id = botOy(b.uid); if (id) hostOy(b.uid, H.tur, id); }
+    });
+  }
+  // Yalan: sayı ise gerçeğe yakın bir sayı, değilse bankadaki başka sorulardan biçimce benzeyen bir cevap
+  function botYalan(q) {
+    var c = String(q.c).trim(), m, alinan = Object.keys(oda.H.yalanlar).map(function (u) { return norm(oda.H.yalanlar[u]); });
+    // Önce soruya özel hazırlanmış inandırıcı yalanlardan, kimsenin yazmadığı biri
+    var hazir = karistir((q.b || []).filter(function (x) { return alinan.indexOf(norm(x)) < 0 && !dogruMu(q, x); }));
+    if (hazir.length) return hazir[0];
+    for (var deneme = 0; deneme < 25; deneme++) {
+      m = sayiYalan(c) || benzerCevap(q);
+      if (m && !dogruMu(q, m) && Object.keys(oda.H.yalanlar).every(function (u) { return norm(oda.H.yalanlar[u]) !== norm(m); })) return m;
+    }
+    return m;
+  }
+  function sayiYalan(c) {
+    var saat = c.match(/^(\d{1,2})[.:](\d{2})$/);
+    if (saat) { var dk = (+saat[1] * 60 + +saat[2] + (Math.random() < 0.5 ? -1 : 1) * (20 + Math.floor(Math.random() * 200)) + 1440) % 1440; return ("0" + Math.floor(dk / 60)).slice(-2) + "." + ("0" + dk % 60).slice(-2); }
+    if (!/^[\d.]+$/.test(c)) return null;
+    var binlik = /\.\d{3}$/.test(c), n = +c.replace(/\./g, ""); if (!isFinite(n)) return null;
+    var y;
+    if (n >= 1000 && n <= 2100 && !binlik) y = n + (Math.random() < 0.5 ? -1 : 1) * (3 + Math.floor(Math.random() * 70));
+    else if (n < 12) y = Math.max(1, n + (Math.random() < 0.5 ? -1 : 1) * (1 + Math.floor(Math.random() * 4)));
+    else y = Math.round(n * (0.55 + Math.random() * 0.95));
+    if (y === n) y = n + 1;
+    if (binlik || y >= 10000) { y = Math.round(y / 100) * 100; return y.toLocaleString("tr-TR"); }
+    return String(y);
+  }
+  function benzerCevap(q) {
+    var c = String(q.c), kelime = c.split(/\s+/).length, buyuk = c.charAt(0) !== c.charAt(0).toLocaleLowerCase("tr");
+    var aday = [];
+    SORULAR.forEach(function (x) {
+      if (x.id === q.id) return;
+      [x.c].concat(x.e).forEach(function (a) {
+        if (/^[\d.:]+$/.test(a)) return;
+        var p = 0, ak = a.split(/\s+/).length, ab = a.charAt(0) !== a.charAt(0).toLocaleLowerCase("tr");
+        if (ab === buyuk) p += 3; if (ak === kelime) p += 2; else if (Math.abs(ak - kelime) === 1) p += 1;
+        if (Math.abs(a.length - c.length) <= Math.max(3, c.length * 0.4)) p += 1;
+        aday.push({ a: a, p: p + Math.random() * 1.5 });
+      });
+    });
+    aday.sort(function (a, b) { return b.p - a.p; });
+    var en = aday.slice(0, 12); return en.length ? en[Math.floor(Math.random() * en.length)].a : "bilinmiyor";
+  }
+  // Oy: bot gerçeği yaklaşık %40 olasılıkla bulur; yanılırsa rastgele bir yalanı seçer (oyuncunun yalanına biraz daha kolay kanar)
+  function botOy(uid) {
+    var H = oda.H, uygun = H.secenekler.filter(function (x) { return (x.yazarlar || []).indexOf(uid) < 0; });
+    if (!uygun.length) return null;
+    var dogru = uygun.filter(function (x) { return x.dogru; })[0];
+    if (dogru && Math.random() < 0.4) return dogru.id;
+    var yalanlar = uygun.filter(function (x) { return !x.dogru; }); if (!yalanlar.length) return dogru ? dogru.id : null;
+    var agirlik = yalanlar.map(function (x) { return (x.yazarlar || []).indexOf(oda.ben.uid) >= 0 ? 1.6 : 1; }), top = agirlik.reduce(function (a, b) { return a + b; }, 0), r = Math.random() * top;
+    for (var i = 0; i < yalanlar.length; i++) { r -= agirlik[i]; if (r <= 0) return yalanlar[i].id; }
+    return yalanlar[0].id;
   }
 
   // ---------- oyuncu eylemleri (oda sahibi de oyuncudur) ----------
@@ -255,12 +330,13 @@
       'herkes boşluğa inandırıcı bir <b>yalan</b> yazar. Gerçek cevap yalanların arasına karıştırılır ve herkes doğru olduğunu düşündüğünü seçer.</p>' +
       '<ul class="vk-kurallar"><li>Doğru cevabı bulursan <b>+1000</b></li><li>Senin yalanına kanan her oyuncu için <b>+500</b></li><li>En iyi 3-8 kişiyle oynanır; oda sahibi bir kod alır, arkadaşları davet bağlantısıyla girer.</li></ul></div>' +
       (!uye ? '<div class="vk-uyari">Canlı odalara yalnızca üyeler katılabilir. <button type="button" class="btn-sec" id="vk-giris">Giriş yap ya da kayıt ol</button></div>' :
-       !cevrim ? '<div class="vk-uyari">Canlı oyun yalnızca çevrimiçi sitede (kulturiz.github.io) çalışır.</div>' :
+       !cevrim ? '<div class="vk-uyari">Canlı oyun yalnızca çevrimiçi sitede (kulturiz.github.io) çalışır. Botlarla oynamak için: <button type="button" class="btn-sec" id="vk-botla">Bot odasına gir</button></div>' :
        '<button class="btn btn-primary" type="button" id="vk-kur">Oda kur ve arkadaşlarını davet et</button>' +
-       '<div class="vk-kart"><h3>Bir odaya katıl</h3><p>Arkadaşının paylaştığı bağlantıya dokun ya da 6 haneli oda kodunu yaz.</p>' +
+       '<div class="vk-kart"><h3>Bir odaya katıl</h3><p>Arkadaşının paylaştığı bağlantıya dokun ya da 6 haneli oda kodunu yaz. Botlarla oynamak için <b>000000</b> yaz.</p>' +
        '<form class="vk-form" id="vk-katil"><label class="sr" for="vk-kod">Oda kodu</label><input id="vk-kod" maxlength="6" autocapitalize="characters" autocomplete="off" placeholder="Oda kodu (ör. K7TR2A)"><button class="btn btn-primary" type="submit">Katıl</button></form></div>') +
       '<p class="hk-bilgi" style="font-size:.82rem;color:var(--muted)">Oyunda yazılanlar hiçbir yerde saklanmaz; yalnızca o anda odadaki oyunculara iletilir.</p></div>';
     if ($("vk-giris")) $("vk-giris").addEventListener("click", function () { K.girisIste(); });
+    if ($("vk-botla")) $("vk-botla").addEventListener("click", function () { history.replaceState(null, "", "#vk-" + BOT_KOD); odaAc(BOT_KOD, true); });
     if ($("vk-kur")) $("vk-kur").addEventListener("click", function () { var kod = yeniKod(); history.replaceState(null, "", "#vk-" + kod); odaAc(kod, true); });
     if ($("vk-katil")) $("vk-katil").addEventListener("submit", function (e) {
       e.preventDefault(); var kod = $("vk-kod").value.toUpperCase().replace(/[^A-Z0-9]/g, "");
@@ -327,8 +403,9 @@
   }
   function lobiHTML() {
     var D = oda.D, sahip = D.host === oda.ben.uid, on = Object.keys(cevrimici()).length;
-    return '<p style="margin:0;color:var(--muted);text-align:center">Oda kodu</p><div class="vk-kod">' + esc(oda.kod) + '</div>' +
-      '<div class="vk-satir"><button type="button" class="btn btn-primary" id="vk-paylas">Davet bağlantısını paylaş</button><button type="button" class="btn-sec" id="vk-kopyala">Bağlantıyı kopyala</button></div>' +
+    return (oda.bot ? '<div class="vk-kart"><h3>Bot odası</h3><p>Osmanlı vakanüvislerinin adını taşıyan üç bot seninle oynayacak. İnternet bağlantısı gerekmez; puanlar sıralamaya yazılmaz.</p></div>' :
+      '<p style="margin:0;color:var(--muted);text-align:center">Oda kodu</p><div class="vk-kod">' + esc(oda.kod) + '</div>' +
+      '<div class="vk-satir"><button type="button" class="btn btn-primary" id="vk-paylas">Davet bağlantısını paylaş</button><button type="button" class="btn-sec" id="vk-kopyala">Bağlantıyı kopyala</button></div>') +
       '<div class="vk-kart"><h3>Oyuncular (<span id="vk-sayi">' + on + '</span>)</h3><div id="vk-lobi-oyuncular"></div></div>' +
       (sahip ? '<div class="vk-kart"><h3>Tur sayısı</h3><div class="chips" id="vk-tur">' + [5, 8, 10].map(function (n) { return '<button type="button" class="chip" data-n="' + n + '" aria-pressed="' + (D.ayar.tur === n) + '">' + n + ' tur</button>'; }).join("") + '</div></div>' +
         '<button type="button" class="btn btn-primary" id="vk-basla">Oyunu başlat</button><p id="vk-az" style="color:var(--muted);font-size:.85rem;margin:0;text-align:center">Başlatmak için en az 2 oyuncu gerekir (en eğlencelisi 3+).</p>'
@@ -415,8 +492,10 @@
   window.KulturIzOyun.vakanuvis = function (k) {
     kok = k; stil();
     var h = location.hash.replace("#", ""), u = K.kullanici();
+    var kod0 = h.indexOf("vk-") === 0 ? h.slice(3).toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 6) : "";
+    if (kod0 === BOT_KOD && u && !u.misafir) { if (oda && oda.kod === kod0) { ciz(); return; } return odaAc(kod0, true); }
     if (h.indexOf("vk-") === 0 && u && !u.misafir && (K.sb() || window.KZ_ODA_YEREL)) {
-      var kod = h.slice(3).toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 6);
+      var kod = kod0;
       if (oda && oda.kod === kod) { ciz(); return; }
       soruYukle().catch(function () {});
       return odaAc(kod, false);
