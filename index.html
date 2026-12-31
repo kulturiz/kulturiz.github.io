@@ -4209,7 +4209,7 @@ var ORNEK_GONDERILER = true;  // Ayşe, Mehmet ve Elif'in örnek gönderileri ak
   /* ===================== TARİH YARIŞMASI ===================== */
   var SORULAR = null, yrKat = "Karışık", YR = null, yrSaat = null;
   var YR_SORU = 10, YR_SURE = 20;
-  var YR_KATLAR = ["Karışık", "1. Dünya Savaşı", "2. Dünya Savaşı", "Trablusgarp ve Balkan Savaşları", "Çanakkale Cephesi", "Haçlılar, Sırpsındığı ve Kosova", "Türk Tarihinin Savaşları"];
+  var YR_KATLAR = ["Karışık", "İlk Türk Devletleri ve Türk-İslam", "Osmanlı Tarihi", "Haçlılar, Sırpsındığı ve Kosova", "Türk Tarihinin Savaşları", "Trablusgarp ve Balkan Savaşları", "1. Dünya Savaşı", "Çanakkale Cephesi", "Kurtuluş Savaşı", "Atatürk ve Cumhuriyet", "2. Dünya Savaşı"];
   function soruYukle() { return SORULAR ? Promise.resolve(SORULAR) : getJSON("data/sorular.json").then(function (d) { SORULAR = d; return d; }); }
   function yrRekor(k) { return store.get("tg_yarisma_rekor_" + USER.uid + "_" + k, 0); }
   function yrUnvan(dogru) { return dogru >= 10 ? "Tarih Profesörü" : dogru >= 8 ? "Tarih Kurdu" : dogru >= 6 ? "Meraklı Tarihçi" : dogru >= 4 ? "Yolun Başında" : "Tarih Çırağı"; }

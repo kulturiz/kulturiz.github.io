@@ -213,7 +213,10 @@ S = [
 
 def main():
     kok = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-    out = [{"k": k, "s": s, "c": c, "a": a} for k, s, c, a in S]
+    import sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    from sorular_ek import EK
+    out = [{"k": k, "s": s, "c": c, "a": a} for k, s, c, a in S + EK]
+    assert len({q["s"] for q in out}) == len(out), "aynı soru iki kez"
     for q in out:
         assert len(q["c"]) == 4 and len(set(q["c"])) == 4, q["s"]
     json.dump(out, open(os.path.join(kok, "data", "sorular.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=0)

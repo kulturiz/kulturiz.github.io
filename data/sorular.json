@@ -1043,5 +1043,1017 @@
 "Ankara Antlaşması"
 ],
 "a": "Lozan Barış Antlaşması 24 Temmuz 1923'te imzalandı. Mudanya ise silahlı mücadeleyi bitiren ateşkes antlaşmasıdır (Ekim 1922)."
+},
+{
+"k": "Kurtuluş Savaşı",
+"s": "Mustafa Kemal 19 Mayıs 1919'da Samsun'a hangi vapurla çıktı?",
+"c": [
+"Bandırma",
+"Gülcemal",
+"Ertuğrul",
+"Hamidiye"
+],
+"a": "Mustafa Kemal ve arkadaşları 16 Mayıs'ta İstanbul'dan Bandırma Vapuru'yla yola çıktı ve 19 Mayıs 1919'da Samsun'a ulaştı."
+},
+{
+"k": "Kurtuluş Savaşı",
+"s": "'Milletin istiklalini yine milletin azim ve kararı kurtaracaktır' ifadesi hangi belgede yer alır?",
+"c": [
+"Amasya Genelgesi",
+"Havza Genelgesi",
+"Misak-ı Milli",
+"Erzurum Kongresi bildirisi"
+],
+"a": "22 Haziran 1919'da yayımlanan Amasya Genelgesi, Kurtuluş Savaşı'nın amacını, gerekçesini ve yöntemini ilk kez ortaya koyan belgedir."
+},
+{
+"k": "Kurtuluş Savaşı",
+"s": "'Manda ve himaye kabul olunamaz' kararı ilk kez hangi kongrede alındı?",
+"c": [
+"Erzurum Kongresi",
+"Sivas Kongresi",
+"Balıkesir Kongresi",
+"Alaşehir Kongresi"
+],
+"a": "Erzurum Kongresi (23 Temmuz – 7 Ağustos 1919) bölgesel toplandı ama aldığı kararlar bütün yurdu ilgilendiriyordu; manda ve himaye burada reddedildi."
+},
+{
+"k": "Kurtuluş Savaşı",
+"s": "Bütün milli cemiyetlerin 'Anadolu ve Rumeli Müdafaa-i Hukuk Cemiyeti' adıyla birleştirildiği kongre hangisidir?",
+"c": [
+"Sivas Kongresi",
+"Erzurum Kongresi",
+"Pozantı Kongresi",
+"Balıkesir Kongresi"
+],
+"a": "Sivas Kongresi'nde (4-11 Eylül 1919) bütün yararlı cemiyetler tek çatı altında birleştirildi ve Heyet-i Temsiliye bütün yurdu temsil eder hâle geldi."
+},
+{
+"k": "Kurtuluş Savaşı",
+"s": "Misak-ı Milli (Ulusal Ant) hangi meclis tarafından kabul edildi?",
+"c": [
+"Son Osmanlı Mebusan Meclisi",
+"TBMM",
+"Heyet-i Temsiliye",
+"Sivas Kongresi"
+],
+"a": "Misak-ı Milli 28 Ocak 1920'de İstanbul'da toplanan son Osmanlı Mebusan Meclisi'nde kabul edildi; bu meclis kısa süre sonra İtilaf Devletleri tarafından dağıtıldı."
+},
+{
+"k": "Kurtuluş Savaşı",
+"s": "Türkiye Büyük Millet Meclisi hangi tarihte açıldı?",
+"c": [
+"23 Nisan 1920",
+"29 Ekim 1923",
+"19 Mayıs 1919",
+"20 Ocak 1921"
+],
+"a": "İstanbul'un resmen işgali ve Mebusan Meclisi'nin dağıtılması üzerine Ankara'da toplanan TBMM 23 Nisan 1920'de açıldı."
+},
+{
+"k": "Kurtuluş Savaşı",
+"s": "Düzenli ordunun Yunan kuvvetlerine karşı kazandığı ilk zafer hangisidir?",
+"c": [
+"I. İnönü Muharebesi",
+"II. İnönü Muharebesi",
+"Sakarya Meydan Muharebesi",
+"Başkomutanlık Meydan Muharebesi"
+],
+"a": "I. İnönü Muharebesi (6-10 Ocak 1921) düzenli ordunun ilk zaferidir; ardından ilk anayasa olan Teşkilat-ı Esasiye kabul edildi."
+},
+{
+"k": "Kurtuluş Savaşı",
+"s": "Mustafa Kemal'in İsmet Paşa'ya 'Siz orada yalnız düşmanı değil, milletin makûs talihini de yendiniz' dediği zafer hangisidir?",
+"c": [
+"II. İnönü Muharebesi",
+"I. İnönü Muharebesi",
+"Sakarya Meydan Muharebesi",
+"Dumlupınar"
+],
+"a": "II. İnönü Muharebesi (31 Mart – 1 Nisan 1921) kazanılınca Mustafa Kemal bu ünlü telgrafı gönderdi."
+},
+{
+"k": "Kurtuluş Savaşı",
+"s": "Kütahya-Eskişehir yenilgisinden sonra TBMM'nin bütün yetkilerini üç aylığına Mustafa Kemal'e verdiği kanun hangisidir?",
+"c": [
+"Başkomutanlık Kanunu",
+"Teşkilat-ı Esasiye Kanunu",
+"Hıyanet-i Vataniye Kanunu",
+"Firariler Hakkında Kanun"
+],
+"a": "5 Ağustos 1921'de çıkarılan Başkomutanlık Kanunu'yla Mustafa Kemal, Sakarya Muharebesi öncesinde ordunun başına geçti."
+},
+{
+"k": "Kurtuluş Savaşı",
+"s": "Sakarya öncesi ordunun ihtiyaçlarını halktan karşılamak için Mustafa Kemal'in yayımladığı emirler hangileridir?",
+"c": [
+"Tekalif-i Milliye Emirleri",
+"Amasya Genelgesi",
+"Takrir-i Sükûn Kanunu",
+"Tevhid-i Tedrisat"
+],
+"a": "Tekalif-i Milliye (Ulusal Yükümlülükler) Emirleri ile her aileden bir kat çamaşır, yiyecek, silah ve taşıt gibi ihtiyaçlar toplandı."
+},
+{
+"k": "Kurtuluş Savaşı",
+"s": "TBMM'nin kazandığı ilk askerî ve siyasi başarı olan, Ermenistan ile imzalanan antlaşma hangisidir?",
+"c": [
+"Gümrü Antlaşması",
+"Kars Antlaşması",
+"Moskova Antlaşması",
+"Ankara Antlaşması"
+],
+"a": "Doğu Cephesi'nde Kâzım Karabekir'in başarısından sonra 3 Aralık 1920'de imzalanan Gümrü Antlaşması, TBMM'nin uluslararası alanda imzaladığı ilk antlaşmadır."
+},
+{
+"k": "Kurtuluş Savaşı",
+"s": "Güney Cephesi'nde Fransa ile savaşı sona erdiren 1921 antlaşması hangisidir?",
+"c": [
+"Ankara Antlaşması",
+"Londra Antlaşması",
+"Mudanya Ateşkesi",
+"Kars Antlaşması"
+],
+"a": "20 Ekim 1921 Ankara Antlaşması ile Fransa TBMM'yi tanıdı ve Güney Cephesi kapandı; bu, bir İtilaf devletinin TBMM'yi tanıması demekti."
+},
+{
+"k": "Kurtuluş Savaşı",
+"s": "Kurtuluş Savaşı'ndaki direnişi nedeniyle TBMM tarafından 'Gazi' unvanı verilen şehir hangisidir?",
+"c": [
+"Antep",
+"Konya",
+"Sivas",
+"Bursa"
+],
+"a": "Antep 1921'de 'Gazi' unvanını aldı; Maraş'a 'Kahraman', Urfa'ya ise 'Şanlı' unvanları verildi."
+},
+{
+"k": "Kurtuluş Savaşı",
+"s": "Fransızlara karşı direnişi başlatan 'Sütçü İmam' hangi şehrin kahramanıdır?",
+"c": [
+"Maraş",
+"Antep",
+"Urfa",
+"Adana"
+],
+"a": "Sütçü İmam, Ekim 1919'da Maraş'ta kadınlara saldıran Fransız askerlerine karşı ilk kurşunu attı ve Maraş direnişini başlattı."
+},
+{
+"k": "Kurtuluş Savaşı",
+"s": "İzmir'in işgali sırasında düşmana ilk kurşunu atan gazeteci kimdir?",
+"c": [
+"Hasan Tahsin",
+"Yunus Nadi",
+"Falih Rıfkı",
+"Ahmet Emin Yalman"
+],
+"a": "Gazeteci Hasan Tahsin (Osman Nevres), 15 Mayıs 1919'da İzmir'e çıkan Yunan askerlerine ateş açtı ve orada şehit edildi."
+},
+{
+"k": "Kurtuluş Savaşı",
+"s": "Düzenli ordu kurulmadan önce işgallere karşı halkın oluşturduğu silahlı direniş birliklerine ne denir?",
+"c": [
+"Kuva-yi Milliye",
+"Kuva-yi İnzibatiye",
+"Teşkilat-ı Mahsusa",
+"Hilafet Ordusu"
+],
+"a": "Kuva-yi Milliye (Ulusal Kuvvetler) işgallere karşı kendiliğinden oluşan yerel birliklerdi. Kuva-yi İnzibatiye ise İstanbul hükümetinin Kuva-yi Milliye'ye karşı kurduğu ordudur."
+},
+{
+"k": "Kurtuluş Savaşı",
+"s": "Mudanya Ateşkes Antlaşması sonucunda savaşılmadan Türkiye'ye bırakılan bölge hangisidir?",
+"c": [
+"Doğu Trakya",
+"Musul",
+"Hatay",
+"Batı Trakya"
+],
+"a": "11 Ekim 1922 Mudanya Ateşkesi ile Doğu Trakya, Meriç Nehri'ne kadar savaşılmadan geri alındı."
+},
+{
+"k": "Kurtuluş Savaşı",
+"s": "Saltanat hangi tarihte kaldırıldı?",
+"c": [
+"1 Kasım 1922",
+"29 Ekim 1923",
+"3 Mart 1924",
+"23 Nisan 1920"
+],
+"a": "Lozan Konferansı'na İstanbul hükümetinin de çağrılması üzerine TBMM 1 Kasım 1922'de saltanatı kaldırdı."
+},
+{
+"k": "Kurtuluş Savaşı",
+"s": "Heyet-i Temsiliye'nin Sivas'ta çıkardığı ve Kurtuluş Savaşı'nın sesi olan gazete hangisidir?",
+"c": [
+"İrade-i Milliye",
+"Hâkimiyet-i Milliye",
+"Takvim-i Vekayi",
+"Tanin"
+],
+"a": "İrade-i Milliye Eylül 1919'da Sivas'ta yayımlanmaya başladı. Hâkimiyet-i Milliye ise Ocak 1920'de Ankara'da çıkarıldı."
+},
+{
+"k": "Kurtuluş Savaşı",
+"s": "Kurtuluş Savaşı'nın haberlerini yurda ve dünyaya duyurmak için 6 Nisan 1920'de kurulan kuruluş hangisidir?",
+"c": [
+"Anadolu Ajansı",
+"Türk Tarih Kurumu",
+"İş Bankası",
+"Türk Hava Kurumu"
+],
+"a": "Anadolu Ajansı, TBMM açılmadan iki hafta önce, 6 Nisan 1920'de Mustafa Kemal'in isteğiyle kuruldu."
+},
+{
+"k": "Kurtuluş Savaşı",
+"s": "Lozan Konferansı'nda Türk heyetine kim başkanlık etti?",
+"c": [
+"İsmet Paşa",
+"Rauf Bey",
+"Kâzım Karabekir",
+"Fevzi Paşa"
+],
+"a": "İsmet Paşa (İnönü) başkanlığındaki heyette Dr. Rıza Nur ve Hasan Saka da bulunuyordu."
+},
+{
+"k": "Kurtuluş Savaşı",
+"s": "Mondros Ateşkesi'nin, İtilaf Devletleri'ne güvenliklerini tehdit eden her stratejik noktayı işgal hakkı veren maddesi hangisidir?",
+"c": [
+"7. madde",
+"24. madde",
+"1. madde",
+"14. madde"
+],
+"a": "7. madde, işgallere zemin hazırlayan en tehlikeli maddeydi. 24. madde ise 'altı vilayet'te karışıklık çıkarsa buraların işgal edilebileceğini söylüyordu."
+},
+{
+"k": "Osmanlı Tarihi",
+"s": "Ertuğrul Gazi'ye yurt olarak verilen ve Osmanlı Beyliği'nin ilk merkezi sayılan yer neresidir?",
+"c": [
+"Söğüt",
+"Bursa",
+"Edirne",
+"İznik"
+],
+"a": "Ertuğrul Gazi'nin Söğüt ve Domaniç çevresine yerleştiği kabul edilir. Osmanlı'nın başkentleri sırasıyla Bursa, Edirne ve İstanbul oldu."
+},
+{
+"k": "Osmanlı Tarihi",
+"s": "Osmanlı ile Bizans arasında yapılan ilk savaş hangisidir?",
+"c": [
+"Koyunhisar (Bafeus, 1302)",
+"Palekanon (1329)",
+"Sırpsındığı (1364)",
+"I. Kosova (1389)"
+],
+"a": "Osman Bey 1302'de Koyunhisar'da Bizans ordusunu yendi; bu zafer beyliğin büyümesini hızlandırdı."
+},
+{
+"k": "Osmanlı Tarihi",
+"s": "Osmanlı'nın ilk parasını (akçe) bastıran hükümdar kimdir?",
+"c": [
+"Orhan Bey",
+"Osman Bey",
+"I. Murad",
+"Yıldırım Bayezid"
+],
+"a": "Orhan Bey döneminde ilk Osmanlı gümüş parası olan akçe basıldı; ilk düzenli ordu (yaya ve müsellem) da bu dönemde kuruldu."
+},
+{
+"k": "Osmanlı Tarihi",
+"s": "Osmanlı'nın Rumeli'de aldığı ilk toprak parçası hangisidir?",
+"c": [
+"Çimpe Kalesi",
+"Gelibolu",
+"Edirne",
+"Selanik"
+],
+"a": "Orhan Bey döneminde oğlu Süleyman Paşa, 1353'te Çimpe Kalesi'ni alarak Osmanlı'nın Rumeli'ye geçişini başlattı."
+},
+{
+"k": "Osmanlı Tarihi",
+"s": "Yeniçeri Ocağı hangi padişah döneminde kuruldu?",
+"c": [
+"I. Murad",
+"Orhan Bey",
+"Yıldırım Bayezid",
+"II. Murad"
+],
+"a": "Yeniçeri Ocağı I. Murad (Hüdavendigâr) döneminde, pençik sistemiyle alınan esirlerden kuruldu."
+},
+{
+"k": "Osmanlı Tarihi",
+"s": "İstanbul Boğazı'nın Anadolu yakasındaki Anadolu Hisarı'nı yaptıran padişah kimdir?",
+"c": [
+"Yıldırım Bayezid",
+"Fatih Sultan Mehmed",
+"Orhan Bey",
+"II. Murad"
+],
+"a": "Anadolu Hisarı (Güzelce Hisar) Yıldırım Bayezid'in İstanbul kuşatması sırasında yaptırıldı; Fatih ise karşısına Rumeli Hisarı'nı yaptırdı."
+},
+{
+"k": "Osmanlı Tarihi",
+"s": "Ankara Savaşı'ndan sonra başlayan Fetret Devri'ni sona erdiren padişah kimdir?",
+"c": [
+"Çelebi Mehmed",
+"II. Murad",
+"Musa Çelebi",
+"Süleyman Çelebi"
+],
+"a": "Yıldırım'ın oğulları arasındaki taht kavgası (1402-1413), Çelebi Mehmed'in kardeşlerini yenmesiyle sona erdi."
+},
+{
+"k": "Osmanlı Tarihi",
+"s": "Divan-ı Hümayun toplantılarına başkanlık etmeyi bırakarak bu görevi sadrazama devreden ilk padişah kimdir?",
+"c": [
+"Fatih Sultan Mehmed",
+"Kanuni Sultan Süleyman",
+"Yavuz Sultan Selim",
+"II. Bayezid"
+],
+"a": "Fatih döneminde padişahlar Divan toplantılarına başkanlık etmeyi bıraktı; toplantıları bundan sonra sadrazam yönetti."
+},
+{
+"k": "Osmanlı Tarihi",
+"s": "Devşirme sistemiyle alınan yetenekli çocukların devlet adamı olarak yetiştirildiği saray okulu hangisidir?",
+"c": [
+"Enderun",
+"Sahn-ı Seman",
+"Darülfünun",
+"Mekteb-i Harbiye"
+],
+"a": "Enderun Mektebi Topkapı Sarayı'nda bulunuyordu; birçok sadrazam ve paşa burada yetişti."
+},
+{
+"k": "Osmanlı Tarihi",
+"s": "Avrupalıların Kanuni Sultan Süleyman'a verdiği lakap nedir?",
+"c": [
+"Muhteşem",
+"Fatih",
+"Yavuz",
+"Cihangir"
+],
+"a": "Avrupalılar onu 'Muhteşem Süleyman' (Süleyman the Magnificent) diye andı; 'Kanuni' lakabı ise yaptığı kanun düzenlemeleri nedeniyle Türklerin verdiği addır."
+},
+{
+"k": "Osmanlı Tarihi",
+"s": "Kanuni döneminde kapitülasyon verilen ve Osmanlı'nın Avrupa'daki dostu olan devlet hangisidir?",
+"c": [
+"Fransa",
+"İngiltere",
+"Hollanda",
+"Rusya"
+],
+"a": "Fransa'ya 1535'te kararlaştırılan ve 1569'da resmîleşen kapitülasyonlar verildi; amaç Habsburglara karşı Avrupa'yı bölmekti."
+},
+{
+"k": "Osmanlı Tarihi",
+"s": "Kitab-ı Bahriye adlı denizcilik kitabının yazarı kimdir?",
+"c": [
+"Piri Reis",
+"Seydi Ali Reis",
+"Kâtip Çelebi",
+"Barbaros Hayreddin"
+],
+"a": "Piri Reis, Akdeniz kıyılarını ve limanlarını anlatan Kitab-ı Bahriye'yi 1521'de tamamladı; ünlü dünya haritasını ise 1513'te çizdi."
+},
+{
+"k": "Osmanlı Tarihi",
+"s": "Osmanlı'nın büyük çapta toprak kaybettiği ilk antlaşma hangisidir?",
+"c": [
+"Karlofça (1699)",
+"Pasarofça (1718)",
+"Küçük Kaynarca (1774)",
+"Zitvatorok (1606)"
+],
+"a": "II. Viyana bozgunundan sonra yapılan savaşlar Karlofça Antlaşması'yla bitti; Macaristan'ın büyük bölümü Avusturya'ya bırakıldı."
+},
+{
+"k": "Osmanlı Tarihi",
+"s": "Kırım'ın Osmanlı'dan ayrılıp bağımsız olmasına yol açan antlaşma hangisidir?",
+"c": [
+"Küçük Kaynarca",
+"Yaş",
+"Bükreş",
+"Edirne"
+],
+"a": "1774 Küçük Kaynarca Antlaşması ile Kırım bağımsız oldu; Rusya 1783'te Kırım'ı ilhak etti."
+},
+{
+"k": "Osmanlı Tarihi",
+"s": "Lale Devri'nde İbrahim Müteferrika ile birlikte ilk Türk matbaasının kurulmasında rol oynayan kişi kimdir?",
+"c": [
+"Said Mehmed Efendi",
+"Nevşehirli Damat İbrahim Paşa",
+"Kâtip Çelebi",
+"Nedim"
+],
+"a": "İbrahim Müteferrika ve Yirmisekiz Mehmed Çelebi'nin oğlu Said Mehmed Efendi, 1727'de ilk Türk matbaasını kurdu."
+},
+{
+"k": "Osmanlı Tarihi",
+"s": "Lale Devri'ni sona erdiren isyan hangisidir?",
+"c": [
+"Patrona Halil İsyanı",
+"Kabakçı Mustafa İsyanı",
+"Celali İsyanları",
+"31 Mart Vakası"
+],
+"a": "1730'daki Patrona Halil İsyanı'yla III. Ahmed tahttan indirildi ve Damat İbrahim Paşa öldürüldü."
+},
+{
+"k": "Osmanlı Tarihi",
+"s": "Batılı tarzda Nizam-ı Cedit ordusunu kuran padişah kimdir?",
+"c": [
+"III. Selim",
+"II. Mahmud",
+"I. Abdülhamid",
+"Abdülmecid"
+],
+"a": "III. Selim'in kurduğu Nizam-ı Cedit, 1807'deki Kabakçı Mustafa İsyanı'yla kaldırıldı."
+},
+{
+"k": "Osmanlı Tarihi",
+"s": "Yeniçeri Ocağı'nı 1826'da kaldıran padişah kimdir?",
+"c": [
+"II. Mahmud",
+"III. Selim",
+"Abdülmecid",
+"Abdülaziz"
+],
+"a": "II. Mahmud Yeniçeri Ocağı'nı kaldırdı (Vaka-i Hayriye) ve yerine Asakir-i Mansure-i Muhammediye ordusunu kurdu."
+},
+{
+"k": "Osmanlı Tarihi",
+"s": "Tanzimat Fermanı 1839'da nerede okundu?",
+"c": [
+"Gülhane Parkı",
+"Dolmabahçe Sarayı",
+"Yıldız Sarayı",
+"Beyazıt Meydanı"
+],
+"a": "Tanzimat Fermanı (Gülhane Hatt-ı Hümayunu) Mustafa Reşid Paşa tarafından Topkapı Sarayı'nın Gülhane bahçesinde okundu."
+},
+{
+"k": "Osmanlı Tarihi",
+"s": "Osmanlı'nın ilk anayasası hangisidir?",
+"c": [
+"Kanun-i Esasi (1876)",
+"Teşkilat-ı Esasiye (1921)",
+"Islahat Fermanı (1856)",
+"Sened-i İttifak (1808)"
+],
+"a": "Kanun-i Esasi, II. Abdülhamid döneminde 23 Aralık 1876'da ilan edildi ve I. Meşrutiyet başladı."
+},
+{
+"k": "Osmanlı Tarihi",
+"s": "Osmanlı'da ilk Türk matbaasını kuran kişi kimdir?",
+"c": [
+"İbrahim Müteferrika",
+"Kâtip Çelebi",
+"Evliya Çelebi",
+"Şinasi"
+],
+"a": "İbrahim Müteferrika'nın matbaasında 1729'da basılan ilk kitap Vankulu Lügati'dir."
+},
+{
+"k": "İlk Türk Devletleri ve Türk-İslam",
+"s": "Tarihte bilinen ilk Türk devleti hangisidir?",
+"c": [
+"Asya Hun Devleti",
+"Göktürk Devleti",
+"Uygur Devleti",
+"Avar Kağanlığı"
+],
+"a": "Asya Hun Devleti MÖ 3. yüzyılda Orta Asya'da kuruldu; bilinen ilk Türk devletidir."
+},
+{
+"k": "İlk Türk Devletleri ve Türk-İslam",
+"s": "Asya Hun Devleti'nin en parlak dönemini yaşatan ve orduyu onlu sisteme göre düzenleyen hükümdar kimdir?",
+"c": [
+"Mete Han",
+"Teoman",
+"Attila",
+"Bilge Kağan"
+],
+"a": "Mete Han'ın (MÖ 209-174) orduyu onlu sisteme göre teşkilatlandırması, Türk ordusunun kuruluşu sayılır."
+},
+{
+"k": "İlk Türk Devletleri ve Türk-İslam",
+"s": "375'te batıya göç ederek Kavimler Göçü'nü başlatan Türk topluluğu hangisidir?",
+"c": [
+"Hunlar",
+"Avarlar",
+"Bulgarlar",
+"Peçenekler"
+],
+"a": "Hunların Karadeniz'in kuzeyinden batıya ilerlemesi, Germen kavimlerini yerinden oynattı ve Batı Roma'nın yıkılışını hızlandırdı."
+},
+{
+"k": "İlk Türk Devletleri ve Türk-İslam",
+"s": "Avrupa Hun hükümdarı olup Avrupalıların 'Tanrının Kırbacı' dediği hükümdar kimdir?",
+"c": [
+"Attila",
+"Balamir",
+"Rua",
+"Mete Han"
+],
+"a": "Attila (434-453) Doğu ve Batı Roma'yı vergiye bağladı; ölümünden sonra Avrupa Hun Devleti dağıldı."
+},
+{
+"k": "İlk Türk Devletleri ve Türk-İslam",
+"s": "'Türk' adını devlet adı olarak kullanan ilk Türk devleti hangisidir?",
+"c": [
+"Göktürkler",
+"Hunlar",
+"Uygurlar",
+"Karahanlılar"
+],
+"a": "Göktürk (Kök Türk) Devleti 552'de Bumin Kağan tarafından kuruldu ve 'Türk' adını resmî olarak kullandı."
+},
+{
+"k": "İlk Türk Devletleri ve Türk-İslam",
+"s": "Orhun Yazıtları (Kül Tigin, Bilge Kağan, Tonyukuk) hangi Türk devletine aittir?",
+"c": [
+"Göktürkler (II. Göktürk Devleti)",
+"Uygurlar",
+"Hunlar",
+"Karahanlılar"
+],
+"a": "Orhun Yazıtları 8. yüzyılın başında II. Göktürk Devleti döneminde dikildi; Türk adının geçtiği ilk Türkçe yazılı belgelerdir."
+},
+{
+"k": "İlk Türk Devletleri ve Türk-İslam",
+"s": "Yerleşik hayata geçen ilk Türk devleti hangisidir?",
+"c": [
+"Uygurlar",
+"Göktürkler",
+"Hunlar",
+"Avarlar"
+],
+"a": "Uygurlar şehirler kurdu, tarım ve ticaretle uğraştı; kendi alfabelerini ve matbaa kullanımını geliştirdiler."
+},
+{
+"k": "İlk Türk Devletleri ve Türk-İslam",
+"s": "Uygur Kağanı Bögü Kağan'ın 762'de kabul ederek devlet dini yaptığı din hangisidir?",
+"c": [
+"Maniheizm",
+"İslam",
+"Hristiyanlık",
+"Zerdüştlük"
+],
+"a": "Mani dininin et yemeyi ve savaşmayı yasaklaması, Uygurların savaşçı özelliklerini zayıflattığı yorumuna yol açar."
+},
+{
+"k": "İlk Türk Devletleri ve Türk-İslam",
+"s": "Satuk Buğra Han'ın Müslüman olmasıyla İslamiyet'i resmî din olarak kabul eden Türk devleti hangisidir?",
+"c": [
+"Karahanlılar",
+"Gazneliler",
+"Selçuklular",
+"Harzemşahlar"
+],
+"a": "Karahanlılar 10. yüzyılda İslamiyet'i resmî din olarak kabul etti; bu nedenle Türk-İslam devletlerinin ilki sayılır."
+},
+{
+"k": "İlk Türk Devletleri ve Türk-İslam",
+"s": "Türkçenin ilk sözlüğü olan Divanü Lügati't-Türk'ün yazarı kimdir?",
+"c": [
+"Kaşgarlı Mahmud",
+"Yusuf Has Hacib",
+"Edip Ahmed Yükneki",
+"Ahmed Yesevi"
+],
+"a": "Kaşgarlı Mahmud eserini 1072-1077 arasında Araplara Türkçe öğretmek amacıyla yazdı ve Abbasi halifesine sundu."
+},
+{
+"k": "İlk Türk Devletleri ve Türk-İslam",
+"s": "Karahanlılar döneminde yazılan ve 'Mutluluk veren bilgi' anlamına gelen eser hangisidir?",
+"c": [
+"Kutadgu Bilig",
+"Divanü Lügati't-Türk",
+"Atabetü'l-Hakayık",
+"Divan-ı Hikmet"
+],
+"a": "Kutadgu Bilig'i Yusuf Has Hacib 1069-1070'te yazdı ve Karahanlı hükümdarına sundu; devlet yönetimini anlatan bir siyasetnamedir."
+},
+{
+"k": "İlk Türk Devletleri ve Türk-İslam",
+"s": "Divan-ı Hikmet adlı eserin yazarı olan Türk mutasavvıfı kimdir?",
+"c": [
+"Ahmed Yesevi",
+"Yunus Emre",
+"Mevlana Celaleddin",
+"Hacı Bektaş-ı Veli"
+],
+"a": "Hoca Ahmed Yesevi (12. yüzyıl) hikmet adı verilen şiirlerini Türkçe söyledi; Orta Asya'da İslam'ın yayılmasında büyük rol oynadı."
+},
+{
+"k": "İlk Türk Devletleri ve Türk-İslam",
+"s": "Tarihte 'Sultan' unvanını kullanan ilk Türk hükümdarı kimdir?",
+"c": [
+"Gazneli Mahmud",
+"Tuğrul Bey",
+"Alp Arslan",
+"Satuk Buğra Han"
+],
+"a": "Gazneli Mahmud (998-1030) 'Sultan' unvanını kullanan ilk Türk hükümdarıdır; Hindistan'a 17 sefer düzenledi."
+},
+{
+"k": "İlk Türk Devletleri ve Türk-İslam",
+"s": "Bağdat'a girerek Abbasi halifesini Büveyhoğulları'nın baskısından kurtaran Selçuklu hükümdarı kimdir?",
+"c": [
+"Tuğrul Bey",
+"Alp Arslan",
+"Melikşah",
+"Çağrı Bey"
+],
+"a": "Tuğrul Bey 1055'te Bağdat'a girdi; halife ona 'Doğunun ve Batının Sultanı' unvanını verdi."
+},
+{
+"k": "İlk Türk Devletleri ve Türk-İslam",
+"s": "Selçuklular ile Bizans arasındaki ilk savaş hangisidir?",
+"c": [
+"Pasinler (1048)",
+"Malazgirt (1071)",
+"Miryokefalon (1176)",
+"Dandanakan (1040)"
+],
+"a": "Pasinler Savaşı'nda Selçuklular Bizans-Gürcü ordusunu yendi; Anadolu'ya yapılan akınlar hız kazandı."
+},
+{
+"k": "İlk Türk Devletleri ve Türk-İslam",
+"s": "Malazgirt'ten sonra Anadolu Selçuklu Devleti'ni kuran hükümdar kimdir?",
+"c": [
+"Kutalmışoğlu Süleyman Şah",
+"I. Kılıç Arslan",
+"Alp Arslan",
+"Danişmend Gazi"
+],
+"a": "Süleyman Şah 1075'te İznik'i alıp başkent yaptı ve Anadolu Selçuklu Devleti'ni kurdu."
+},
+{
+"k": "İlk Türk Devletleri ve Türk-İslam",
+"s": "Anadolu Selçuklu Devleti'nin en parlak dönemini yaşatan, Alanya'yı alıp Kubadabad Sarayı'nı yaptıran sultan kimdir?",
+"c": [
+"I. Alaeddin Keykubad",
+"II. Kılıç Arslan",
+"II. Gıyaseddin Keyhüsrev",
+"I. Mesud"
+],
+"a": "I. Alaeddin Keykubad (1220-1237) döneminde Selçuklular denizlere açıldı ve kervansaraylarla ticaret gelişti."
+},
+{
+"k": "İlk Türk Devletleri ve Türk-İslam",
+"s": "Anadolu'da Malazgirt'ten sonra kurulan ilk Türk beyliği hangisidir?",
+"c": [
+"Saltuklular",
+"Danişmentliler",
+"Mengücekliler",
+"Artuklular"
+],
+"a": "Saltuklular Erzurum merkezli kuruldu; Danişmentliler Sivas-Tokat, Mengücekliler Erzincan-Divriği, Artuklular Diyarbakır-Mardin çevresinde hüküm sürdü."
+},
+{
+"k": "İlk Türk Devletleri ve Türk-İslam",
+"s": "Nizamiye Medreselerini kuran Büyük Selçuklu veziri kimdir?",
+"c": [
+"Nizamülmülk",
+"Sadeddin Köpek",
+"Celaleddin Karatay",
+"Amidülmülk Kündüri"
+],
+"a": "Nizamülmülk, Alp Arslan ve Melikşah'ın veziriydi; devlet yönetimini anlatan Siyasetname'yi de yazdı."
+},
+{
+"k": "İlk Türk Devletleri ve Türk-İslam",
+"s": "Hindistan'da Babür İmparatorluğu'nu kuran Türk hükümdarı kimdir?",
+"c": [
+"Babür Şah",
+"Timur",
+"Ekber Şah",
+"Gazneli Mahmud"
+],
+"a": "Timur'un soyundan gelen Babür, 1526 Panipat Savaşı'nı kazanarak Delhi'yi aldı ve devletini kurdu."
+},
+{
+"k": "Atatürk ve Cumhuriyet",
+"s": "Ankara hangi tarihte Türkiye'nin başkenti ilan edildi?",
+"c": [
+"13 Ekim 1923",
+"29 Ekim 1923",
+"23 Nisan 1920",
+"1 Kasım 1922"
+],
+"a": "Ankara 13 Ekim 1923'te başkent oldu; iki hafta sonra, 29 Ekim 1923'te Cumhuriyet ilan edildi."
+},
+{
+"k": "Atatürk ve Cumhuriyet",
+"s": "Halifelik hangi tarihte kaldırıldı?",
+"c": [
+"3 Mart 1924",
+"1 Kasım 1922",
+"29 Ekim 1923",
+"10 Nisan 1928"
+],
+"a": "3 Mart 1924'te halifelik kaldırıldı; aynı gün Tevhid-i Tedrisat Kanunu kabul edildi ve Şeriye ve Evkaf Vekâleti kapatıldı."
+},
+{
+"k": "Atatürk ve Cumhuriyet",
+"s": "Tevhid-i Tedrisat Kanunu ile ne amaçlandı?",
+"c": [
+"Bütün eğitim kurumlarının Milli Eğitim Bakanlığı'na bağlanması",
+"Latin harflerinin kabulü",
+"Kadınlara seçme hakkı verilmesi",
+"Medeni Kanun'un kabulü"
+],
+"a": "Tevhid-i Tedrisat (öğretim birliği) ile bütün okullar tek çatı altında toplandı ve medreseler kapatıldı."
+},
+{
+"k": "Atatürk ve Cumhuriyet",
+"s": "Türk Medeni Kanunu (1926) hangi ülkenin medeni kanunu örnek alınarak hazırlandı?",
+"c": [
+"İsviçre",
+"Fransa",
+"İtalya",
+"Almanya"
+],
+"a": "17 Şubat 1926'da kabul edilen Medeni Kanun İsviçre'den alındı; kadın-erkek eşitliği ve tek eşlilik getirdi."
+},
+{
+"k": "Atatürk ve Cumhuriyet",
+"s": "Şapka Kanunu hangi yıl çıkarıldı?",
+"c": [
+"1925",
+"1923",
+"1928",
+"1934"
+],
+"a": "Şapka Kanunu 25 Kasım 1925'te çıkarıldı. Aynı yıl tekke, zaviye ve türbeler de kapatıldı."
+},
+{
+"k": "Atatürk ve Cumhuriyet",
+"s": "Latin harflerine dayanan yeni Türk alfabesi hangi yıl kabul edildi?",
+"c": [
+"1928",
+"1926",
+"1923",
+"1934"
+],
+"a": "Yeni Türk Harfleri Kanunu 1 Kasım 1928'de kabul edildi; halka okuma-yazma öğretmek için Millet Mektepleri açıldı."
+},
+{
+"k": "Atatürk ve Cumhuriyet",
+"s": "Soyadı Kanunu hangi yıl kabul edildi?",
+"c": [
+"1934",
+"1928",
+"1931",
+"1937"
+],
+"a": "Soyadı Kanunu 21 Haziran 1934'te kabul edildi; 24 Kasım 1934'te Mustafa Kemal'e 'Atatürk' soyadı verildi."
+},
+{
+"k": "Atatürk ve Cumhuriyet",
+"s": "Türk kadınları milletvekili seçme ve seçilme hakkını hangi yıl kazandı?",
+"c": [
+"1934",
+"1930",
+"1923",
+"1946"
+],
+"a": "Kadınlar 1930'da belediye, 1933'te muhtarlık, 5 Aralık 1934'te milletvekili seçme ve seçilme hakkını kazandı; 1935 seçimlerinde 18 kadın milletvekili seçildi."
+},
+{
+"k": "Atatürk ve Cumhuriyet",
+"s": "Cumhuriyet döneminin ilk muhalefet partisi hangisidir?",
+"c": [
+"Terakkiperver Cumhuriyet Fırkası",
+"Serbest Cumhuriyet Fırkası",
+"Demokrat Parti",
+"Milli Kalkınma Partisi"
+],
+"a": "Terakkiperver Cumhuriyet Fırkası 1924'te Kâzım Karabekir ve arkadaşlarınca kuruldu; Şeyh Said İsyanı'ndan sonra 1925'te kapatıldı."
+},
+{
+"k": "Atatürk ve Cumhuriyet",
+"s": "1930'da Atatürk'ün isteğiyle Fethi Okyar'ın kurduğu parti hangisidir?",
+"c": [
+"Serbest Cumhuriyet Fırkası",
+"Terakkiperver Cumhuriyet Fırkası",
+"Ahali Cumhuriyet Fırkası",
+"Demokrat Parti"
+],
+"a": "Serbest Cumhuriyet Fırkası çok partili hayata geçiş denemesiydi; kısa sürede rejim karşıtlarının toplandığı bir yer hâline gelince Fethi Okyar partiyi kapattı."
+},
+{
+"k": "Atatürk ve Cumhuriyet",
+"s": "Atatürk Nutuk'u hangi yıl okudu?",
+"c": [
+"1927",
+"1923",
+"1933",
+"1938"
+],
+"a": "Atatürk Nutuk'u 15-20 Ekim 1927'de CHP'nin II. Kurultayı'nda altı günde, yaklaşık 36,5 saatte okudu."
+},
+{
+"k": "Atatürk ve Cumhuriyet",
+"s": "Boğazlar üzerinde Türkiye'ye tam egemenlik sağlayan 1936 sözleşmesi hangisidir?",
+"c": [
+"Montrö Boğazlar Sözleşmesi",
+"Lozan Boğazlar Sözleşmesi",
+"Londra Boğazlar Sözleşmesi",
+"Sadabat Paktı"
+],
+"a": "Montrö Sözleşmesi ile Lozan'daki uluslararası Boğazlar Komisyonu kaldırıldı ve Boğazların güvenliği Türkiye'ye bırakıldı."
+},
+{
+"k": "Atatürk ve Cumhuriyet",
+"s": "Hatay hangi yıl Türkiye'ye katıldı?",
+"c": [
+"1939",
+"1938",
+"1936",
+"1923"
+],
+"a": "Hatay 1938'de bağımsız Hatay Devleti oldu; 29 Haziran 1939'da Hatay Meclisi'nin kararıyla Türkiye'ye katıldı."
+},
+{
+"k": "Atatürk ve Cumhuriyet",
+"s": "1934'te kurulan Balkan Antantı'na katılmayan ülke hangisidir?",
+"c": [
+"Bulgaristan",
+"Yunanistan",
+"Romanya",
+"Yugoslavya"
+],
+"a": "Balkan Antantı Türkiye, Yunanistan, Romanya ve Yugoslavya arasında imzalandı; Bulgaristan ve Arnavutluk katılmadı."
+},
+{
+"k": "Atatürk ve Cumhuriyet",
+"s": "1937'de imzalanan Sadabat Paktı'nın üyesi olmayan ülke hangisidir?",
+"c": [
+"Suriye",
+"İran",
+"Irak",
+"Afganistan"
+],
+"a": "Sadabat Paktı Türkiye, İran, Irak ve Afganistan arasında Tahran'daki Sadabat Sarayı'nda imzalandı."
+},
+{
+"k": "Atatürk ve Cumhuriyet",
+"s": "Türkiye Milletler Cemiyeti'ne hangi yıl üye oldu?",
+"c": [
+"1932",
+"1923",
+"1926",
+"1938"
+],
+"a": "Türkiye 18 Temmuz 1932'de Milletler Cemiyeti'ne davet üzerine üye oldu."
+},
+{
+"k": "Atatürk ve Cumhuriyet",
+"s": "Musul sorunu 1926 Ankara Antlaşması ile hangi devletlerle çözüme bağlandı?",
+"c": [
+"İngiltere ve Irak",
+"Fransa ve Suriye",
+"İtalya",
+"Yunanistan"
+],
+"a": "Lozan'da çözülemeyen Musul sorunu Milletler Cemiyeti'ne götürüldü; 5 Haziran 1926 Ankara Antlaşması ile Musul Irak'a bırakıldı."
+},
+{
+"k": "Atatürk ve Cumhuriyet",
+"s": "Atatürk'ün 1932'de kurdurduğu ve Türk dilini araştırmakla görevli kurum hangisidir?",
+"c": [
+"Türk Dil Kurumu",
+"Türk Tarih Kurumu",
+"Türkiye İş Bankası",
+"Halkevleri"
+],
+"a": "Türk Dili Tetkik Cemiyeti (bugünkü TDK) 12 Temmuz 1932'de kuruldu. Türk Tarih Kurumu ise 1931'de kurulmuştu."
+},
+{
+"k": "Atatürk ve Cumhuriyet",
+"s": "Türkiye'nin ilk kadın savaş pilotu kimdir?",
+"c": [
+"Sabiha Gökçen",
+"Bedriye Tahir Gökmen",
+"Afet İnan",
+"Halide Edib Adıvar"
+],
+"a": "Atatürk'ün manevi kızı Sabiha Gökçen 1936'da askerî pilot oldu; Türkiye'nin ilk, dünyanın da ilk kadın savaş pilotlarından biridir."
+},
+{
+"k": "Atatürk ve Cumhuriyet",
+"s": "Atatürk 10 Kasım 1938'de hangi sarayda vefat etti?",
+"c": [
+"Dolmabahçe Sarayı",
+"Çankaya Köşkü",
+"Yıldız Sarayı",
+"Beylerbeyi Sarayı"
+],
+"a": "Atatürk 10 Kasım 1938 saat 09.05'te İstanbul'da Dolmabahçe Sarayı'nda vefat etti."
+},
+{
+"k": "Atatürk ve Cumhuriyet",
+"s": "Hafta tatilinin Cuma'dan Pazar'a alındığı yıl hangisidir?",
+"c": [
+"1935",
+"1925",
+"1928",
+"1931"
+],
+"a": "1935'te çıkarılan kanunla hafta tatili Cumartesi öğleden sonra başlayıp Pazar günü sürecek şekilde düzenlendi."
+},
+{
+"k": "1. Dünya Savaşı",
+"s": "Osmanlı Devleti ile Almanya arasındaki gizli ittifak antlaşması hangi yıl imzalandı?",
+"c": [
+"1914",
+"1912",
+"1915",
+"1908"
+],
+"a": "Osmanlı-Alman İttifakı 2 Ağustos 1914'te gizlice imzalandı; Osmanlı birkaç ay sonra savaşa girdi."
+},
+{
+"k": "1. Dünya Savaşı",
+"s": "1916'da İngilizlerle iş birliği yaparak Osmanlı'ya karşı ayaklanan Mekke Emiri kimdir?",
+"c": [
+"Şerif Hüseyin",
+"İbn Suud",
+"İmam Yahya",
+"Ömer Muhtar"
+],
+"a": "Şerif Hüseyin, İngilizlerin Arap krallığı vaadine güvenerek Haziran 1916'da Osmanlı'ya karşı ayaklandı."
+},
+{
+"k": "2. Dünya Savaşı",
+"s": "Türkiye'nin 1939'da İngiltere ve Fransa ile imzaladığı antlaşma hangisidir?",
+"c": [
+"Türk-İngiliz-Fransız Üçlü İttifakı",
+"Türk-Alman Saldırmazlık Paktı",
+"Balkan Antantı",
+"Sadabat Paktı"
+],
+"a": "19 Ekim 1939'daki Ankara Antlaşması ile Akdeniz'de bir saldırı olursa karşılıklı yardım öngörüldü. Türk-Alman Saldırmazlık Paktı ise 1941'de imzalandı."
+},
+{
+"k": "2. Dünya Savaşı",
+"s": "Almanya 2. Dünya Savaşı'nda hangi tarihte teslim oldu?",
+"c": [
+"8 Mayıs 1945",
+"2 Eylül 1945",
+"6 Haziran 1944",
+"30 Nisan 1945"
+],
+"a": "Hitler'in 30 Nisan'da intiharından sonra Almanya 8 Mayıs 1945'te koşulsuz teslim oldu. Japonya ise 2 Eylül 1945'te teslim oldu."
+},
+{
+"k": "Çanakkale Cephesi",
+"s": "Çanakkale Savaşları'nda Mustafa Kemal'in komuta ettiği ve Arıburnu'nda çıkarmayı durduran birlik hangisidir?",
+"c": [
+"19. Tümen",
+"5. Ordu",
+"9. Tümen",
+"3. Kolordu"
+],
+"a": "Mustafa Kemal, 25 Nisan 1915'te 19. Tümen'le Arıburnu'na çıkan ANZAC kuvvetlerini durdurdu."
+},
+{
+"k": "Çanakkale Cephesi",
+"s": "Çanakkale'yi savunan Osmanlı 5. Ordusu'nun komutanı kimdir?",
+"c": [
+"Liman von Sanders",
+"Cevat Paşa",
+"Esat Paşa",
+"Enver Paşa"
+],
+"a": "Alman General Liman von Sanders 5. Ordu'nun komutanıydı; Cevat Paşa ise Çanakkale Boğazı Müstahkem Mevki Komutanı olarak deniz savaşlarını yönetti."
+},
+{
+"k": "Trablusgarp ve Balkan Savaşları",
+"s": "Trablusgarp Savaşı'na gönüllü olarak katılıp Derne'de görev yapan subaylardan biri kimdir?",
+"c": [
+"Enver Bey",
+"Kâzım Karabekir",
+"Fevzi Çakmak",
+"İsmet İnönü"
+],
+"a": "Enver Bey, Mustafa Kemal ve Fethi Bey gibi subaylar Mısır üzerinden gizlice Trablusgarp'a geçerek yerel halkı örgütledi."
+},
+{
+"k": "Haçlılar, Sırpsındığı ve Kosova",
+"s": "Kudüs'ün Haçlılar tarafından 1099'da alınması hangi Haçlı Seferi'nde gerçekleşti?",
+"c": [
+"I. Haçlı Seferi",
+"II. Haçlı Seferi",
+"III. Haçlı Seferi",
+"IV. Haçlı Seferi"
+],
+"a": "I. Haçlı Seferi'nde Haçlılar Kudüs'ü 15 Temmuz 1099'da aldı ve Kudüs Krallığı'nı kurdu."
 }
 ]
