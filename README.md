@@ -153,6 +153,18 @@ Keşfet > **Hâkimiyet**: bugünün dünyasında sıra tabanlı strateji (her tu
 
 Kod: `assets/js/hakimiyet.js`; ortak görünüm: `assets/js/dunya.js`; veri: `tools/eyalet_uret.py` → `data/eyaletler.json` (Natural Earth Admin-1 + Populated Places, kamu malı; shapely gerekir).
 
+### 24. Vakanüvis (canlı, davetli oda oyunu)
+
+Keşfet > **Vakanüvis**: arkadaşlarla canlı oynanan blöf oyunu. Oda sahibi "Oda kur" der, 6 haneli kodu ya da davet bağlantısını (`#vk-KOD`) paylaşır; yalnızca üyeler katılabilir.
+
+- Her turda boşluklu, az bilinen ama gerçek bir tarih bilgisi gelir (111 soru, `tools/vakanuvis_uret.py` → `data/vakanuvis.json`).
+- 60 saniye: herkes boşluğa inandırıcı bir yalan yazar (doğru cevabı ya da küfürlü bir şey yazan uyarılır, aynı yalanlar birleştirilir).
+- 30 saniye: yalanlar ve gerçek karıştırılır; herkes doğru olduğunu düşündüğüne oy verir (kendi yalanına veremez).
+- Sonuç: kim neyi yazdı, kim neye kandı açılır; gerçek bilginin açıklaması gösterilir. Doğruyu bulan +1000, yalanına kanan her oyuncu için +500.
+- 5, 8 ya da 10 tur; sonunda kürsü ve "Aynı odada yeni oyun".
+
+Teknik: Supabase Realtime yayın (broadcast) ve katılım (presence) kanalları; **veritabanına hiçbir şey yazılmaz, SQL güncellemesi gerekmez**. Odayı oda sahibinin cihazı yönetir (soruları seçer, yalanları denetler, puanlar, durumu yayınlar); doğru cevap oylama bitene kadar oyunculara gönderilmez. Oda sahibi ayrılırsa oyun biter. Kod: `assets/js/vakanuvis.js`.
+
 ### Ücretsiz sınırlar
 Supabase ücretsiz planında 500 MB veritabanı ve 1 GB dosya deposu vardır; video başına en fazla 50 MB yüklenebilir. Kullanılmayan ücretsiz projeler bir hafta hareketsiz kalınca duraklatılır, panelden tek tıkla yeniden açılır.
 

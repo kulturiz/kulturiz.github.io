@@ -1250,6 +1250,9 @@ img.ev-ic { width: 18px; height: 18px; vertical-align: -4px; margin-right: 4px; 
 .sn-ic { background: url(assets/oyun-sinir.webp) center / cover !important; }
 .hk-ic { background: url(assets/oyun-hakimiyet.webp) center / cover !important; }
 .sn-ic::after, .hk-ic::after { display: none; }
+/* Vakanüvis: tüy kalem ve mühür (saray tarihçisi) */
+.vk-ic { background: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 44'><defs><linearGradient id='p' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='%23f3e6c4'/><stop offset='1' stop-color='%23d4b97f'/></linearGradient></defs><rect width='44' height='44' fill='url(%23p)'/><path d='M34 6c-9 2-16 9-19 19l-3 10 2 1 3-9c5-1 9-4 11-9-2 1-4 1-6 1 3-2 7-5 9-9-1 0-2 .2-3 .8C30 9 32 7.5 34 6z' fill='%233b2a1a'/><path d='M8 38h17' stroke='%233b2a1a' stroke-width='1.6' stroke-linecap='round'/><circle cx='31' cy='35' r='3.6' fill='%23a3262f'/><circle cx='31' cy='35' r='1.6' fill='none' stroke='%23e9b4b4' stroke-width='.8'/></svg>") center / cover !important; }
+.vk-ic::after { display: none; }
 .kz-hero b { color: var(--accent); }
 .kz-katlar { list-style: none; margin: 4px 0 0; padding: 0; display: grid; gap: 4px; }
 .kz-katlar li { display: flex; justify-content: space-between; gap: 10px; padding: 8px 12px; border-radius: 10px; color: #fff; font-size: .88rem; }
@@ -2110,6 +2113,8 @@ var ORNEK_GONDERILER = true;  // Ayşe, Mehmet ve Elif'in örnek gönderileri ak
     function ext(blob, tur) { var t = blob.type || ""; return /png/.test(t) ? "png" : /webp/.test(t) ? "webp" : /quicktime/.test(t) ? "mov" : /webm/.test(t) ? "webm" : tur === "video" ? "mp4" : "jpg"; }
     return {
       mode: "cloud",
+      // Canlı oda oyunları (Vakanüvis) için Supabase istemcisi: yalnızca Realtime yayın/katılım kanalları kullanılır
+      istemci: function () { return sb; },
       onChange: function (cb) {
         ready.then(function () {
           sb.auth.onAuthStateChange(function (ev, session) {
@@ -2902,6 +2907,7 @@ var ORNEK_GONDERILER = true;  // Ayşe, Mehmet ve Elif'in örnek gönderileri ak
     if (h === "kazi") return renderKazi();
     if (h === "sinir") return disOyun("sinir", "Sınır Çiz", "assets/js/sinir.js");
     if (h === "hakimiyet") return disOyun("hakimiyet", "Hâkimiyet", "assets/js/hakimiyet.js");
+    if (h === "vakanuvis" || h.indexOf("vk-") === 0) return disOyun("vakanuvis", "Vakanüvis", "assets/js/vakanuvis.js");
     if (h.indexOf("bayrakciz-") === 0) return renderBayrakCiz(h.slice(10));
     if (h === "profil") return renderProfile();
     if (h.indexOf("liste-takipci-") === 0) return renderFollowList("takipci", h.slice(14));
@@ -2929,16 +2935,18 @@ var ORNEK_GONDERILER = true;  // Ayşe, Mehmet ve Elif'in örnek gönderileri ak
       document.head.appendChild(e);
     }));
   }
-  var SURUM_OYUN = "2";
+  var SURUM_OYUN = "3";
   window.KulturIz = {
     $: $, esc: esc, store: store, toast: toast, go: go, getJSON: getJSON, errText: errText,
     kullanici: function () { return USER; }, rota: function () { return route; },
+    sb: function () { return Veri.mode === "cloud" && Veri.istemci ? Veri.istemci() : null; },
+    girisIste: function () { girisIste(); }, sansurle: function (t) { return sansurle(t); }, kufurVar: function (t) { return String(t || "").split(/\s+/).some(kufurMu); },
     cikisAyarla: function (f) { disCikis = f; }
   };
   function disOyun(ad, baslik, src) {
     route = ad; setTop("back", baslik);
     $("view").innerHTML = '<div class="page page-pad"><p class="none">Yükleniyor…</p></div>';
-    betikYukle("assets/js/dunya.js").then(function () { return betikYukle(src); }).then(function () {
+    (ad === "vakanuvis" ? Promise.resolve() : betikYukle("assets/js/dunya.js")).then(function () { return betikYukle(src); }).then(function () {
       if (route !== ad) return;
       window.KulturIzOyun[ad]($("view"));
     }).catch(function (err) { if (route === ad) $("view").innerHTML = '<div class="page page-pad"><p class="none">' + esc(errText(err)) + '</p></div>'; });
@@ -4039,6 +4047,7 @@ var ORNEK_GONDERILER = true;  // Ayşe, Mehmet ve Elif'in örnek gönderileri ak
       '<button class="oyun-kutu" type="button" id="ex-bayrak"><span class="oyun-kutu-ic by-ic" aria-hidden="true"></span><span><strong>Bayrak Çiz</strong> <small>1444\'ten günümüze 119 bayrağı paletle, doldurarak çiz</small></span><span class="gm-ok" aria-hidden="true">›</span></button>' +
       '<button class="oyun-kutu" type="button" id="ex-sinir"><span class="oyun-kutu-ic sn-ic" aria-hidden="true"></span><span><strong>Sınır Çiz</strong> <small>Silinen ülke sınırını haritaya parmağınla çiz, gerçeğiyle karşılaştır</small></span><span class="gm-ok" aria-hidden="true">›</span></button>' +
       '<button class="oyun-kutu" type="button" id="ex-hakimiyet"><span class="oyun-kutu-ic hk-ic" aria-hidden="true"></span><span><strong>Hâkimiyet</strong> <small>Bugünün dünyasında bir ülke seç: ekonomi, ordu, diplomasi ve savaş</small></span><span class="gm-ok" aria-hidden="true">›</span></button>' +
+      '<button class="oyun-kutu" type="button" id="ex-vakanuvis"><span class="oyun-kutu-ic vk-ic" aria-hidden="true"></span><span><strong>Vakanüvis</strong> <small>Arkadaşlarınla canlı blöf oyunu: tarihe yalan yaz, gerçeği bul</small></span><span class="gm-ok" aria-hidden="true">›</span></button>' +
       chipsHTML("ex-chips", cats.map(function (c) { return [c, c]; }), exCat) + '<div id="ex-res"></div></div>';
     $("ex-q").addEventListener("input", function () { exQ = this.value; exLimit = 30; drawExplore(); });
     $("ex-oyun").addEventListener("click", function () { go("oyun"); });
@@ -4047,6 +4056,7 @@ var ORNEK_GONDERILER = true;  // Ayşe, Mehmet ve Elif'in örnek gönderileri ak
     $("ex-kazi").addEventListener("click", function () { go("kazi"); });
     $("ex-sinir").addEventListener("click", function () { go("sinir"); });
     $("ex-hakimiyet").addEventListener("click", function () { go("hakimiyet"); });
+    $("ex-vakanuvis").addEventListener("click", function () { go("vakanuvis"); });
     $("ex-res").addEventListener("click", function (e) { if (e.target.closest("#ex-more")) { exLimit += 40; drawExplore(); } });
     $("ex-chips").addEventListener("click", function (e) {
       var b = e.target.closest("[data-c]"); if (!b) return; exCat = b.dataset.c;
@@ -5848,7 +5858,7 @@ var ORNEK_GONDERILER = true;  // Ayşe, Mehmet ve Elif'in örnek gönderileri ak
   $("top-title").addEventListener("click", anaSayfa);
   $("top-title").addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); anaSayfa(); } });
   $("btn-left").addEventListener("click", function () {
-    if (this.dataset.act === "back") { if ((route === "person" || route === "liste" || route === "notifs" || route === "engeller" || route === "ara") && history.length > 1) { history.back(); return; } go(route === "chat" ? "mesajlar" : route === "game" || route === "quiz" || route === "bayrak" || route === "kazi" || route === "sinir" || route === "hakimiyet" ? "kesfet" : route === "bayrakciz" ? "bayrak" : ""); return; }
+    if (this.dataset.act === "back") { if ((route === "person" || route === "liste" || route === "notifs" || route === "engeller" || route === "ara") && history.length > 1) { history.back(); return; } go(route === "chat" ? "mesajlar" : route === "game" || route === "quiz" || route === "bayrak" || route === "kazi" || route === "sinir" || route === "hakimiyet" || route === "vakanuvis" ? "kesfet" : route === "bayrakciz" ? "bayrak" : ""); return; }
     renderMenu(); $("drawer").hidden = false; this.setAttribute("aria-expanded", "true");
   });
   $("drawer").addEventListener("click", function (e) {
