@@ -1151,6 +1151,7 @@ istek("calgi", "Geleneksel bir Türk çalgısı söyle", "Kültür Tarihi", [
 
 # ---------- ek istekler (tools/kazi_ek.py) ----------
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "kazi_ek.py"), encoding="utf-8").read())
+exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "kazi_ek2.py"), encoding="utf-8").read())
 
 # ---------- sık karıştırılan ama yanlış cevaplar (açıklamalı) ----------
 BB = "Başbakandı; hükümdar değildi."

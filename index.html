@@ -4541,7 +4541,7 @@ var ORNEK_GONDERILER = true;  // Ayşe, Mehmet ve Elif'in örnek gönderileri ak
       '<ul class="kz-katlar">' + [10, 30, 60, 85, 100].map(function (p) { return '<li class="' + KZ_KAT[p][1] + '"><b>' + KZ_KAT[p][0] + '</b><span>' + p + ' puan · ' + kzMetre(p) + '</span></li>'; }).join("") + '</ul>' +
       '<p class="hint" style="margin-top:6px">' + KZ_TUR + ' tur. Her puan 1 santim kazdırır; en derin kazı 7 metre. Küçük yazım hatalarında “bunu mu demek istedin?” diye sorulur. Listemizde olmayan cevaplar Vikipedi\'de kontrol edilir; doğruysa nadirliğine göre puan alır.</p>' +
       '<div class="kz-modlar"><div><b>Günün kazısı</b><span>Herkese aynı 7 istek, günde bir kez. Puanı diğer kazıcılar belirler: bugün çok kişinin verdiği cevap az, kimsenin düşünmediği cevap çok puan alır. Seri tut, kaç kişiyi geçtiğini gör.</span></div>' +
-      '<div><b>Sınırsız kazı</b><span>200 istekten her seferinde yeni 7 tanesi; hepsi bitmeden aynı istek tekrar gelmez. Puanlar sabit katmanlara göre verilir; antrenman için ideal.</span></div></div>' +
+      '<div><b>Sınırsız kazı</b><span>228 istekten her seferinde yeni 7 tanesi; hepsi bitmeden aynı istek tekrar gelmez. Puanlar sabit katmanlara göre verilir; antrenman için ideal.</span></div></div>' +
       (g ? '<div class="kz-gunluk-bitti">Bugünün kazısını tamamladın: <b>' + g.puan + ' puan · ' + kzMetre(g.puan) + '</b>. Yarın yeni istekler gelecek.</div>' :
         '<button class="btn btn-primary" type="button" id="kz-gun">Günün kazısı</button>') +
       '<button class="btn' + (g ? ' btn-primary' : '-sec kz-sinirsiz') + '" type="button" id="kz-sinirsiz">Sınırsız kazı</button>' +
