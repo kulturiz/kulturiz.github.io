@@ -306,7 +306,8 @@
     ".vk-soru small{display:block;font-family:inherit;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:#e2c48a;margin-bottom:6px}.vk-bosluk{color:#ffd37a;font-weight:700}" +
     ".vk-ust{display:flex;justify-content:space-between;align-items:baseline;color:var(--muted);font-size:.86rem}.vk-ust b{color:var(--fg)}" +
     ".vk-sure-k{height:6px;border-radius:9px;background:var(--line);overflow:hidden}.vk-sure-k i{display:block;height:100%;background:#c9971a;transition:width .25s linear}.vk-sure-k i.az{background:#d62839}" +
-    ".vk-form{display:flex;gap:8px}.vk-form input{flex:1;min-width:0;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--fg);font:inherit;font-size:1rem}" +
+    ".vk-form{display:flex;gap:8px;align-items:stretch}.vk-form input{flex:1 1 auto;min-width:0;width:100%;padding:13px 14px;border:1.5px solid var(--line);border-radius:12px;background:var(--surface);color:var(--fg);font:inherit;font-size:1.05rem}" +
+    ".vk-form input:focus{outline:none;border-color:var(--accent)}.vk-form .btn{flex:none;width:auto;margin:0;padding-inline:20px}" +
     ".vk-oyuncular{display:flex;flex-wrap:wrap;gap:8px}.vk-oyuncu{display:flex;align-items:center;gap:6px;padding:4px 10px 4px 4px;border:1px solid var(--line);border-radius:999px;background:var(--surface);font-size:.86rem}" +
     ".vk-oyuncu.tamam{border-color:#2e8b57;background:rgba(46,139,87,.12)}.vk-oyuncu.yok{opacity:.45}.vk-av{width:28px;height:28px;border-radius:50%;object-fit:cover;flex:none}" +
     ".vk-av-h{display:inline-grid;place-items:center;background:#8a5a2b;color:#fff;font-weight:700;font-size:.8rem}" +
@@ -398,7 +399,7 @@
     $("vk-yaz-form").innerHTML = (oda.red ? '<div class="vk-uyari">' + esc(oda.red) + '</div>' : '') +
       (gonderdi ? '<div class="vk-kart"><p>Yalanın kaydedildi: <b>' + esc(oda.benimYalan) + '</b></p><p>Diğerleri yazarken bekle. Süre dolmadan değiştirebilirsin.</p><button type="button" class="btn-sec" id="vk-degis">Yalanımı değiştir</button></div>' :
         oda.benimYalan ? '<div class="vk-kart"><p>Gönderiliyor: <b>' + esc(oda.benimYalan) + '</b>…</p></div>' :
-        '<form class="vk-form" id="vk-yalan"><label class="sr" for="vk-m">Yalanın</label><input id="vk-m" maxlength="' + EN_UZUN + '" autocomplete="off" placeholder="Boşluğa inandırıcı bir yalan yaz" value="' + esc(oda.taslak || "") + '"><button class="btn btn-primary" type="submit">Gönder</button></form>');
+        '<form class="vk-form" id="vk-yalan"><label class="sr" for="vk-m">Yalanın</label><input id="vk-m" maxlength="' + EN_UZUN + '" autocomplete="off" autocapitalize="sentences" enterkeyhint="send" placeholder="Boşluğa yalan yaz" value="' + esc(oda.taslak || "") + '"><button class="btn btn-primary" type="submit">Gönder</button></form>');
     yazBagla();
   }
   function lobiHTML() {
