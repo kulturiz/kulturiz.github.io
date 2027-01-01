@@ -166,6 +166,10 @@ Keşfet > **Vakanüvis**: arkadaşlarla canlı oynanan blöf oyunu. Oda sahibi "
 
 Teknik: Supabase Realtime yayın (broadcast) ve katılım (presence) kanalları; **veritabanına hiçbir şey yazılmaz, SQL güncellemesi gerekmez**. Odayı oda sahibinin cihazı yönetir (soruları seçer, yalanları denetler, puanlar, durumu yayınlar); doğru cevap oylama bitene kadar oyunculara gönderilmez. Oda sahibi ayrılırsa oyun biter. Kod: `assets/js/vakanuvis.js`.
 
+### 25. Yorumlarda GIF (GIPHY)
+
+`supabase/guncelleme-17.sql` dosyasını SQL Editor'de çalıştır (yorumlara `gif` sütunu; yalnızca `https://media.giphy.com/media/<kimlik>/200.webp|gif` adresleri kabul edilir, yalnızca GIF'ten oluşan yorum yazılabilir). `index.html` içindeki `GIPHY_ANAHTAR` değişkenine developers.giphy.com'dan alınan ücretsiz API anahtarını yaz; boşsa GIF düğmesi görünmez. Yorum kutusundaki **GIF** düğmesi arama panelini açar (popüler GIF'ler, arama; yalnızca `rating=g`). Seçilen GIF yorumun altında gösterilir; GIF'li yorumlar bildirimde "(GIF)" olarak görünür. GIPHY notu gizlilik ve lisans sayfalarında.
+
 ### Ücretsiz sınırlar
 Supabase ücretsiz planında 500 MB veritabanı ve 1 GB dosya deposu vardır; video başına en fazla 50 MB yüklenebilir. Kullanılmayan ücretsiz projeler bir hafta hareketsiz kalınca duraklatılır, panelden tek tıkla yeniden açılır.
 
